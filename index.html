@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flowdesk — Calm operations for growing teams</title>
+    <meta name="description" content="Flowdesk brings bookings, jobs, inventory and receipts together in one calm workspace. Set up in minutes, invite your team, and get organized without the IT project." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="logo">
+          <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="logo-mark" />
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+          <ul id="nav-list">
+            <li><a href="#features" data-i18n="nav.features">Features</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">How it works</a></li>
+            <li><a href="#benefits" data-i18n="nav.benefits">Benefits</a></li>
+            <li><a href="#get-started" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-right">
+          <div class="lang-dropdown">
+            <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
+              <img class="flag" src="./assets/est.svg" alt="" />
+            </button>
+            <ul class="lang-menu" role="menu">
+              <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button></li>
+              <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero dark">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 data-i18n="hero.title">Work runs smoother with Flowdesk</h1>
+            <p class="lead" data-i18n="hero.lead">All your bookings, work orders, inventory and receipts in one calm workspace. Set it up in minutes, invite your team, and watch everything fall into place.</p>
+            <a class="btn btn--primary" href="#get-started" data-i18n="features.contact">Contact us</a>
+          </div>
+          <div class="hero-media">
+            <img src="./assets/heroflow.png" alt="Flowdesk product preview" class="hero-image" loading="eager" />
+          </div>
+        </div>
+        <img src="./assets/blob.svg" alt="" aria-hidden="true" class="blob-bg" />
+      </section>
+
+      <section id="features" class="section reveal">
+        <div class="container section-header">
+          <h2 data-i18n="features.title">Three reasons teams pick Flowdesk</h2>
+        </div>
+        <div class="container features-grid">
+          <article class="feature">
+            <img class="feature-image" src="./assets/toole.png" alt="" />
+            <h3 data-i18n="features.setup.title">Setup in minutes</h3>
+            <p data-i18n="features.setup.text">Skip the IT project. Create your workspace, invite teammates and you’re rolling. Import what you have, or just start fresh.</p>
+          </article>
+          <article class="feature">
+            <img class="feature-image" src="./assets/koik.png" alt="" />
+            <h3 data-i18n="features.unified.title">Everything in one place</h3>
+            <p data-i18n="features.unified.text">Bookings, work orders, inventory and receipts live together. No scattered spreadsheets, no hunting for updates.</p>
+          </article>
+          <article class="feature">
+            <img class="feature-image" src="./assets/selgus.png" alt="" />
+            <h3 data-i18n="features.clarity.title">Clarity that pays off</h3>
+            <p data-i18n="features.clarity.text">Real‑time dashboards show workload and revenue in one view, so you can staff smarter and grow faster.</p>
+          </article>
+        </div>
+        <a href="#get-started" class="section-cta" data-i18n="features.contact" aria-label="Go to contact form">Contact us for more info</a>
+      </section>
+
+      <section id="how-it-works" class="section alt reveal dark how-bg">
+        <div class="container section-header">
+          <h2 data-i18n="steps.title">Get organized in 3 simple steps</h2>
+          <p class="muted" data-i18n="steps.muted">From zero to fully operational in under 10 minutes.</p>
+        </div>
+        <div class="how-visual">
+          <img src="./assets/dashboard.svg" alt="Product dashboard preview" class="section-visual" loading="lazy" />
+        </div>
+      </section>
+
+      <section id="benefits" class="section reveal">
+        <div class="container section-header">
+          <h2 data-i18n="benefits.title">Tangible benefits from day one</h2>
+          <p class="muted" data-i18n="benefits.muted">Teams tell us they feel calmer by lunch.</p>
+        </div>
+        <div class="container benefits">
+          <div class="benefit">
+            <img class="feature-image" src="./assets/ummik.png" alt="" />
+            <h4 data-i18n="benefits.1.title">Fewer bottlenecks</h4>
+            <p data-i18n="benefits.1.text">Everyone knows what’s next. Tickets move, customers stay happy.</p>
+          </div>
+          <div class="benefit">
+            <img class="feature-image" src="./assets/lao.png" alt="" />
+            <h4 data-i18n="benefits.2.title">Cleaner inventory</h4>
+            <p data-i18n="benefits.2.text">Parts in, parts out—always up to date. No surprises when it’s busy.</p>
+          </div>
+          <div class="benefit">
+            <img class="feature-image" src="./assets/selge.png" alt="" />
+            <h4 data-i18n="benefits.3.title">Clear revenue picture</h4>
+            <p data-i18n="benefits.3.text">Unified reporting across services and products keeps decisions simple.</p>
+          </div>
+        </div>
+        <a href="#get-started" class="section-cta" data-i18n="features.contact" aria-label="Go to contact form">Contact us</a>
+      </section>
+
+      
+
+      <section id="get-started" class="section cta reveal dark">
+        <div class="container cta-inner">
+          <img src="./assets/selgus.png" alt="" class="contact-image" />
+          <h2 data-i18n="ctaBottom.title">Ready to get organized?</h2>
+          <p class="lead" data-i18n="ctaBottom.lead">Start free, invite your team, and feel the difference by this afternoon.</p>
+          <form class="cta-form" id="cta-bottom" action="#" method="post" novalidate>
+            <input type="email" name="email" placeholder="your@email.com" aria-label="Email" required data-i18n-placeholder="form.email" />
+            <button type="submit" class="btn btn--primary" data-i18n="ctaBottom.button">Create my workspace</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <strong>Flowdesk</strong>
+          <span class="muted" data-i18n="footer.tagline">— calm operations for growing teams.</span>
+        </div>
+        <div class="foot-links">
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#how-it-works" data-i18n="nav.how">How it works</a>
+          <a href="#benefits" data-i18n="nav.benefits">Benefits</a>
+          <a href="#get-started" data-i18n="nav.contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
+
+
