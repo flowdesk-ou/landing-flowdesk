@@ -31,15 +31,24 @@
           <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="logo-mark" />
         </a>
         <nav class="main-nav" aria-label="Primary">
-          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
           <ul id="nav-list">
             <li><a href="#features" data-i18n="nav.features">Features</a></li>
             <li><a href="#how-it-works" data-i18n="nav.how">How it works</a></li>
             <li><a href="#benefits" data-i18n="nav.benefits">Benefits</a></li>
             <li><a href="#get-started" data-i18n="nav.contact">Contact</a></li>
+            <li class="nav-lang">
+              <div class="lang-inline">
+                <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button>
+                <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button>
+              </div>
+            </li>
           </ul>
         </nav>
         <div class="header-right">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+            <span class="sr-only">Menu</span>
+            <span class="hamburger" aria-hidden="true"></span>
+          </button>
           <div class="lang-dropdown">
             <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
               <img class="flag" src="./assets/est.svg" alt="" />
@@ -52,20 +61,24 @@
         </div>
       </div>
     </header>
+    <div class="nav-overlay" aria-hidden="true"></div>
 
     <main id="top">
       <section class="hero dark">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <h1 data-i18n="hero.title">Work runs smoother with Flowdesk</h1>
-            <p class="lead" data-i18n="hero.lead">All your bookings, work orders, inventory and receipts in one calm workspace. Set it up in minutes, invite your team, and watch everything fall into place.</p>
-            <a class="btn btn--primary" href="#get-started" data-i18n="features.contact">Contact us</a>
+            <h1 data-i18n="hero.title">Your all in one shop management system</h1>
+            <p class="lead" data-i18n="hero.lead">Complete shop management solution with workshop tracking, inventory management, customer database, receipt generation, and business analytics</p>
+            <form class="cta-form" id="cta-hero" action="#" method="post" novalidate>
+              <input type="email" name="email" placeholder="your@email.com" aria-label="Email" required data-i18n-placeholder="form.email" />
+              <button type="submit" class="btn btn--primary" data-i18n="cta.start">Start free</button>
+            </form>
           </div>
           <div class="hero-media">
-            <img src="./assets/heroflow.png" alt="Flowdesk product preview" class="hero-image" loading="eager" />
+            <img src="./assets/fl-hero-dash.svg" alt="Flowdesk product preview" class="hero-image" loading="eager" />
           </div>
         </div>
-        <img src="./assets/blob.svg" alt="" aria-hidden="true" class="blob-bg" />
+        <div aria-hidden="true" class="blob-bg"></div>
       </section>
 
       <section id="features" class="section reveal">
@@ -75,18 +88,18 @@
         <div class="container features-grid">
           <article class="feature">
             <img class="feature-image" src="./assets/toole.png" alt="" />
-            <h3 data-i18n="features.setup.title">Setup in minutes</h3>
-            <p data-i18n="features.setup.text">Skip the IT project. Create your workspace, invite teammates and you’re rolling. Import what you have, or just start fresh.</p>
+            <h3 data-i18n="features.setup.title">Workshop Management</h3>
+            <p data-i18n="features.setup.text">Kanban board for service tickets, mechanic assignments, and progress tracking from intake to completion.</p>
           </article>
           <article class="feature">
             <img class="feature-image" src="./assets/koik.png" alt="" />
-            <h3 data-i18n="features.unified.title">Everything in one place</h3>
-            <p data-i18n="features.unified.text">Bookings, work orders, inventory and receipts live together. No scattered spreadsheets, no hunting for updates.</p>
+            <h3 data-i18n="features.unified.title">Inventory &amp; Sales</h3>
+            <p data-i18n="features.unified.text">Product catalog, stock tracking, and automated receipt generation with VAT calculation.</p>
           </article>
           <article class="feature">
             <img class="feature-image" src="./assets/selgus.png" alt="" />
-            <h3 data-i18n="features.clarity.title">Clarity that pays off</h3>
-            <p data-i18n="features.clarity.text">Real‑time dashboards show workload and revenue in one view, so you can staff smarter and grow faster.</p>
+            <h3 data-i18n="features.clarity.title">Business Analytics</h3>
+            <p data-i18n="features.clarity.text">Revenue tracking, customer management, and staff scheduling with performance insights.</p>
           </article>
         </div>
         <a href="#get-started" class="section-cta" data-i18n="features.contact" aria-label="Go to contact form">Contact us for more info</a>

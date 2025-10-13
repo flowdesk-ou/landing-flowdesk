@@ -1,13 +1,30 @@
 // Mobile nav toggle
 const nav = document.querySelector('.main-nav');
 const toggle = document.querySelector('.nav-toggle');
+const overlayEl = document.querySelector('.nav-overlay');
+
+function setNavOpen(open){
+  if (!nav || !toggle) return;
+  nav.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-expanded', String(open));
+  document.documentElement.classList.toggle('nav-open', open);
+  if (overlayEl) overlayEl.setAttribute('aria-hidden', String(!open));
+}
+
 if (toggle && nav) {
   toggle.addEventListener('click', () => {
     const expanded = nav.getAttribute('aria-expanded') === 'true';
-    nav.setAttribute('aria-expanded', String(!expanded));
-    toggle.setAttribute('aria-expanded', String(!expanded));
+    setNavOpen(!expanded);
   });
 }
+
+if (overlayEl){
+  overlayEl.addEventListener('click', ()=> setNavOpen(false));
+}
+
+document.addEventListener('keydown', (e)=>{
+  if (e.key === 'Escape') setNavOpen(false);
+});
 
 // Reveal on scroll
 const observer = new IntersectionObserver((entries) => {
@@ -56,6 +73,7 @@ window.addEventListener('scroll', updateActiveLink, { passive: true });
 navLinks.forEach((a) => a.addEventListener('click', () => {
   navLinks.forEach((b) => b.classList.remove('is-active'));
   a.classList.add('is-active');
+  setNavOpen(false);
 }));
 
 // Lightweight i18n
@@ -68,18 +86,18 @@ const translations = {
     'nav.pricing': 'Pricing',
     'nav.contact': 'Contact',
     'cta.start': 'Start free',
-    'hero.title': 'Work feels lighter with Flowdesk',
-    'hero.lead': 'Keep bookings, jobs, inventory and receipts in one calm place. Set it up in minutes, invite your team, and let the day run smoother.',
+    'hero.title': 'Your all in one shop management system',
+    'hero.lead': 'Complete shop management solution with workshop tracking, inventory management, customer database, receipt generation, and business analytics',
     'hero.micro': 'No card needed. 14‑day free trial.',
     'form.email': 'your@email.com',
-    'features.title': 'Why teams switch to Flowdesk',
+    'features.title': 'Everything your service business needs',
     'features.muted': 'Easy to use, serious about outcomes.',
-    'features.setup.title': 'Up and running fast',
-    'features.setup.text': 'Skip the IT project. Create your workspace, invite the team, and get going. Import what you have or start fresh.',
-    'features.unified.title': 'Everything in one place',
-    'features.unified.text': 'Bookings, work orders, inventory and receipts live together. No scattered spreadsheets, no hunting for updates.',
-    'features.clarity.title': 'Clarity that pays off',
-    'features.clarity.text': 'Live dashboards show workload and revenue in one view, so you can staff smarter and grow faster.',
+    'features.setup.title': 'Workshop Management',
+    'features.setup.text': 'Kanban board for service tickets, mechanic assignments, and progress tracking from intake to completion.',
+    'features.unified.title': 'Inventory & Sales',
+    'features.unified.text': 'Product catalog, stock tracking, and automated receipt generation with VAT calculation.',
+    'features.clarity.title': 'Business Analytics',
+    'features.clarity.text': 'Revenue tracking, customer management, and staff scheduling with performance insights.',
     'steps.title': 'Organize in 3 simple steps',
     'steps.muted': 'From zero to fully working in under 10 minutes.',
     'steps.1.title': 'Create your workspace',
@@ -128,18 +146,18 @@ const translations = {
     'nav.pricing': 'Hinnakiri',
     'nav.contact': 'Kontakt',
     'cta.start': 'Alusta tasuta',
-    'hero.title': 'Flowdeskiga läheb päev kergemalt',
-    'hero.lead': 'Broneeringud, töökäsud, laoseis ja arved on ühes rahulikus kohas. Seadista minutitega, kutsu tiim ja töö läheb sujuvamalt.',
+    'hero.title': 'Kõik ühes töökoja halduse süsteem',
+    'hero.lead': 'Täielik töökoja haldus: tööde jälgimine, laohaldus, kliendibaas, kviitungid ja ärianalüütika',
     'hero.micro': 'Kaarti pole vaja. 14‑päevane prooviperiood.',
     'form.email': 'sinu@email.com',
     'features.title': 'Miks tiimid liituvad Flowdeskiga?',
     'features.muted': 'Lihtne kasutada, tõsine tulemus.',
-    'features.setup.title': 'Tööle kiiresti',
-    'features.setup.text': 'Pole IT‑projekti. Loo töölaud, kutsu tiim ja alusta. Vajadusel impordi andmed või alusta puhtalt lehelt.',
-    'features.unified.title': 'Kõik ühes kohas',
-    'features.unified.text': 'Broneeringud, töökäsud, laoseis ja arved on koos. Ei mingeid laialipillatud tabeleid ega kaduma läinud uuendusi.',
-    'features.clarity.title': 'Selgus, mis toob tulu',
-    'features.clarity.text': 'Reaalajas vaated näitavad töökoormust ja käivet ühes kohas — planeeri tiimi targemalt ja kasva.',
+    'features.setup.title': 'Töökoja haldus',
+    'features.setup.text': 'Töökäsu kanban, mehaanikute jaotus ja edenemise jälgimine alates vastuvõtust kuni lõpetamiseni.',
+    'features.unified.title': 'Ladu ja müük',
+    'features.unified.text': 'Tootekataloog, laoseisu jälgimine ja automaatsed kviitungid koos KM arvutusega.',
+    'features.clarity.title': 'Ärianalüütika',
+    'features.clarity.text': 'Käibe jälgimine, kliendibaas ja tööjaotus koos tulemusnäitajatega.',
     'steps.title': 'Kord majja 3 sammuga',
     'steps.muted': 'Nullist töövalmis alla 10 minuti.',
     'steps.1.title': 'Loo töölaud',
@@ -273,5 +291,7 @@ async function handleSubmit(e){
 document.querySelectorAll('form').forEach((f)=>{
   f.addEventListener('submit', handleSubmit);
 });
+
+// Blob animation handled via CSS only for performance; no JS positioning or timing needed.
 
 
