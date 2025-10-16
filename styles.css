@@ -150,7 +150,7 @@ body{
 .features-grid{display:grid;grid-template-columns:repeat(3,340px);gap:54px;justify-content:center}
 .feature{background:#F5F7FB;border:1px solid rgba(16,24,51,.14);border-radius:20px;padding:100px 18px 80px;box-shadow:0 4px 40px 4px rgba(0,0,0,.1);text-align:center}
 .feature-image{height:110px;width:auto;max-width:100%;display:block;margin:8px auto 12px}
-.feature h3{margin:18px 0 8px;color:#4E7CFF;font-weight:900;}
+.feature h3{margin:18px 0 8px;color:#4E7CFF;font-weight:900;font-size:26px;line-height:1.25}
 
 
 .steps{display:none}
@@ -159,7 +159,7 @@ body{
 
 .benefits{display:grid;grid-template-columns:repeat(3,340px);gap:54px;justify-content:center}
 .benefit{background:#F5F7FB;border:1px solid rgba(16,24,51,.14);border-radius:20px;padding:100px 18px 80px;box-shadow:0 4px 40px 4px rgba(0,0,0,.1);text-align:center}
-.benefit h4{margin:18px 0 8px;color:#4E7CFF;font-weight:900}
+.benefit h4{margin:18px 0 8px;color:#4E7CFF;font-weight:900;font-size:24px;line-height:1.25}
 
 /* Section visual full-width style */
 .benefits-visual{display:none}
