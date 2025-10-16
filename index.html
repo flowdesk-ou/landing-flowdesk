@@ -75,7 +75,10 @@
             </form>
           </div>
           <div class="hero-media">
-            <img src="./assets/fl-hero-dash.svg" alt="Flowdesk product preview" class="hero-image" loading="eager" />
+            <picture>
+              <source media="(max-width: 880px)" srcset="./assets/mob-dash.svg" />
+              <img src="./assets/fd-dashb.svg" alt="Flowdesk product preview" class="hero-image" loading="eager" />
+            </picture>
           </div>
         </div>
         <div aria-hidden="true" class="blob-bg"></div>
@@ -107,18 +110,93 @@
 
       <section id="how-it-works" class="section alt reveal dark how-bg">
         <div class="container section-header">
-          <h2 data-i18n="steps.title">Get organized in 3 simple steps</h2>
-          <p class="muted" data-i18n="steps.muted">From zero to fully operational in under 10 minutes.</p>
+          <h2 data-i18n="steps.title">Kuidas meie protsess töötab</h2>
         </div>
-        <div class="how-visual">
-          <img src="./assets/dashboard.svg" alt="Product dashboard preview" class="section-visual" loading="lazy" />
+        <div class="container journeys">
+          <div class="journey">
+            <h3 class="journey-title" data-i18n="journeys.client.title">Kliendi teekond</h3>
+            <ol class="steps-flow">
+              <li class="step-flow">
+                <img src="./assets/bell.svg" alt="" class="step-icon" />
+                <div class="step-content">
+                  <h4 data-i18n="journeys.client.1.title">Päring</h4>
+                  <ul class="step-bullets">
+                    <li data-i18n="journeys.client.1.b1">Klient helistab/tuleb/kirjutab</li>
+                    <li data-i18n="journeys.client.1.b2">Kirjeldab muret või vajadust</li>
+                    <li data-i18n="journeys.client.1.b3">Kontakt salvestatakse</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="step-flow">
+                <img src="./assets/doc.svg" alt="" class="step-icon" />
+                <div class="step-content">
+                  <h4 data-i18n="journeys.client.2.title">Vastuvõtt ja tööleht</h4>
+                  <ul class="step-bullets">
+                    <li data-i18n="journeys.client.2.b1">Aeg broneeritakse või lisatakse järjekorda</li>
+                    <li data-i18n="journeys.client.2.b2">Avatakse/printitakse tööleht</li>
+                    <li data-i18n="journeys.client.2.b3">Seotakse konkreetse varustusega</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="step-flow">
+                <img src="./assets/check.svg" alt="" class="step-icon" />
+                <div class="step-content">
+                  <h4 data-i18n="journeys.client.3.title">Valmis, üleandmine ja tasumine</h4>
+                  <ul class="step-bullets">
+                    <li data-i18n="journeys.client.3.b1">Töö liigub „Valmis”</li>
+                    <li data-i18n="journeys.client.3.b2">Klienti teavitatakse</li>
+                    <li data-i18n="journeys.client.3.b3">Võtab üle, kontrollib ja tasub</li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="journey">
+            <h3 class="journey-title" data-i18n="journeys.workshop.title">Töökoja teekond</h3>
+            <ol class="steps-flow">
+              <li class="step-flow">
+                <img src="./assets/doc.svg" alt="" class="step-icon" />
+                <div class="step-content">
+                  <h4 data-i18n="journeys.workshop.1.title">Varustus võetakse töössse</h4>
+                  <ul class="step-bullets">
+                    <li data-i18n="journeys.workshop.1.b1">Varustus võetakse vastu</li>
+                    <li data-i18n="journeys.workshop.1.b2">Skannitakse töölehe QR</li>
+                    <li data-i18n="journeys.workshop.1.b3">Märgitakse töö algus</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="step-flow">
+                <img src="./assets/gear.svg" alt="" class="step-icon" />
+                <div class="step-content">
+                  <h4 data-i18n="journeys.workshop.2.title">Varustus on töös</h4>
+                  <ul class="step-bullets">
+                    <li data-i18n="journeys.workshop.2.b1">Edenemine staatustega</li>
+                    <li data-i18n="journeys.workshop.2.b2">Ootab varuosa/kinnitust/testimisel</li>
+                    <li data-i18n="journeys.workshop.2.b3">Märkmed ja pildid soovi korral</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="step-flow">
+                <img src="./assets/check.svg" alt="" class="step-icon" />
+                <div class="step-content">
+                  <h4 data-i18n="journeys.workshop.3.title">Varustus on valmis</h4>
+                  <ul class="step-bullets">
+                    <li data-i18n="journeys.workshop.3.b1">Lisatakse tehtud tööd ja varuosad</li>
+                    <li data-i18n="journeys.workshop.3.b2">Koostatakse arve</li>
+                    <li data-i18n="journeys.workshop.3.b3">Kliendile teavitus; võtab üle ja tasub</li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+          </div>
         </div>
+        <div aria-hidden="true" class="how-blob"></div>
       </section>
 
       <section id="benefits" class="section reveal">
         <div class="container section-header">
           <h2 data-i18n="benefits.title">Tangible benefits from day one</h2>
-          <p class="muted" data-i18n="benefits.muted">Teams tell us they feel calmer by lunch.</p>
+          <p data-i18n="benefits.muted">Teams tell us they feel calmer by lunch.</p>
         </div>
         <div class="container benefits">
           <div class="benefit">
@@ -156,17 +234,28 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="brand">
-          <strong>Flowdesk</strong>
-          <span class="muted" data-i18n="footer.tagline">— calm operations for growing teams.</span>
+      <div class="container footer-top">
+        <div class="footer-left">
+          <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />
+          <p class="footer-tagline" data-i18n="footer.tagline">Bookings, jobs, inventory and analytics — all in one place.</p>
         </div>
-        <div class="foot-links">
-          <a href="#features" data-i18n="nav.features">Features</a>
-          <a href="#how-it-works" data-i18n="nav.how">How it works</a>
-          <a href="#benefits" data-i18n="nav.benefits">Benefits</a>
-          <a href="#get-started" data-i18n="nav.contact">Contact</a>
+        <div class="footer-right">
+          <a class="footer-contact" href="mailto:info@flowdesk.ee">
+            <span class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2 8 5 8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>info@flowdesk.ee</span>
+          </a>
+          <a class="footer-contact" href="tel:+37256861763">
+            <span class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 17.5v2a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3.1 18.5 18.5 0 0 1-6-6A19 19 0 0 1 2.4 4.1 2 2 0 0 1 4.3 2h2a2 2 0 0 1 2 1.7c.1.8.3 1.6.6 2.3a2 2 0 0 1-.4 2.1l-1 1a16 16 0 0 0 6 6l1-1a2 2 0 0 1 2.1-.4c.7.3 1.5.5 2.3.6A2 2 0 0 1 22 17.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>+372 5686 1763</span>
+          </a>
         </div>
+      </div>
+      <div class="container footer-bottom">
+        <div class="footer-copy">flowdesk 2025</div>
       </div>
     </footer>
 
