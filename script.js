@@ -45,7 +45,7 @@ const onScrollHeader = () => {
   if (logoImg) {
     logoImg.src = scrolled ? './assets/flowdesk.svg' : './assets/flowdesk-white.svg';
   }
-};
+}
 onScrollHeader();
 window.addEventListener('scroll', onScrollHeader, { passive: true });
 
@@ -76,8 +76,9 @@ navLinks.forEach((a) => a.addEventListener('click', () => {
   setNavOpen(false);
 }));
 
-// Lightweight i18n
-const translations = {
+// Lightweight i18n (loaded from YAML file)
+let translations = {};
+const defaultTranslations = {
   en: {
     'nav.features': 'Features',
     'nav.how': 'How it works',
@@ -254,6 +255,24 @@ const translations = {
   }
 };
 
+// Fetch content from YAML file (JSON inside YAML for easy parsing)
+async function loadContent(){
+  try{
+    const res = await fetch('./assets/content.yaml', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    try{
+      translations = JSON.parse(text);
+    }catch(parseErr){
+      console.warn('content.yaml parse failed, using defaults', parseErr);
+      translations = defaultTranslations;
+    }
+  }catch(err){
+    console.error('Failed to load content.yaml', err);
+    translations = defaultTranslations;
+  }
+}
+
 function applyTranslations(lang){
   const dict = translations[lang] || translations.en;
   document.querySelectorAll('[data-i18n]').forEach((el)=>{
@@ -265,7 +284,7 @@ function applyTranslations(lang){
     if (dict[key]) el.setAttribute('placeholder', dict[key]);
   });
   document.documentElement.setAttribute('lang', lang);
-  document.querySelectorAll('.lang-option').forEach((b)=>{
+  document.querySelectorAll('.lang-item').forEach((b)=>{
     const active = b.dataset.lang === lang;
     b.classList.toggle('is-active', active);
     b.setAttribute('aria-pressed', String(active));
@@ -310,9 +329,12 @@ if (langDropdown && langButton) {
 
 // Initialize language (default ET)
 const initialLang = localStorage.getItem('flowdesk_lang') || 'et';
-applyTranslations(initialLang);
-if (langFlag) langFlag.setAttribute('src', initialLang === 'et' ? './assets/est.svg' : './assets/eng.svg');
-refreshLanguageMenuVisibility(initialLang);
+(async () => {
+  await loadContent();
+  applyTranslations(initialLang);
+  if (langFlag) langFlag.setAttribute('src', initialLang === 'et' ? './assets/est.svg' : './assets/eng.svg');
+  refreshLanguageMenuVisibility(initialLang);
+})();
 
 // PHP mail endpoint integration
 async function sendContactEmail(toEmail){
