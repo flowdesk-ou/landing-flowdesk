@@ -27,8 +27,10 @@ if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
   exit;
 }
 
-$to = 'aigarsild@gmail.com'; // recipient address
-$subject = 'New contact from Flowdesk landing';
+require_once 'config.php';
+
+$to = $CONTACT_EMAIL; // recipient address
+$subject = $CONTACT_SUBJECT;
 $message = "New contact request from: {$email}\n" .
            'Time: ' . date('c') . "\n" .
            'Page: ' . ($_SERVER['HTTP_REFERER'] ?? 'unknown');

@@ -1,0 +1,25 @@
+<svg width="63" height="72" viewBox="0 0 63 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_3419_585)">
+<path d="M43.6081 7.02217L19.6081 13.4701C13.0551 15.2306 8.5 21.171 8.5 27.9564V51.5356C8.5 61.4026 17.8628 68.582 27.392 66.0219L51.392 59.5739C57.9449 57.8134 62.5 51.873 62.5 45.0876V21.5085C62.5 11.6414 53.1372 4.46206 43.6081 7.02217Z" fill="url(#paint0_linear_3419_585)" shape-rendering="crispEdges"/>
+<path d="M43.6081 7.02217L19.6081 13.4701C13.0551 15.2306 8.5 21.171 8.5 27.9564V51.5356C8.5 61.4026 17.8628 68.582 27.392 66.0219L51.392 59.5739C57.9449 57.8134 62.5 51.873 62.5 45.0876V21.5085C62.5 11.6414 53.1372 4.46206 43.6081 7.02217Z" stroke="white" stroke-linecap="round" shape-rendering="crispEdges"/>
+</g>
+<path d="M17.5 34.8429L53.5 25.1968" stroke="white" stroke-width="6" stroke-linecap="round"/>
+<path d="M17.5 43.0486L34 38.6274" stroke="white" stroke-width="4" stroke-linecap="round"/>
+<path d="M17.5 48.299L45.25 40.8631" stroke="white" stroke-width="4" stroke-linecap="round"/>
+<path d="M39.25 37.131L49.4896 34.3872" stroke="white" stroke-width="4" stroke-linecap="round"/>
+<defs>
+<filter id="filter0_d_3419_585" x="0" y="0" width="63" height="67.0439" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-8" dy="-6"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_3419_585"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_3419_585" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_3419_585" x1="35.5" y1="1.94678" x2="35.5" y2="100.197" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="#101833" stop-opacity="0.74"/>
+</linearGradient>
+</defs>
+</svg>
