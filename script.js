@@ -344,3 +344,59 @@ if (document.readyState === 'loading') {
 } else {
   initPricing();
 }
+
+// ============================================
+// FAQ Accordion
+// ============================================
+function initFAQAccordion() {
+  const faqItems = document.querySelectorAll('.faq-item');
+  
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    
+    if (!question || !answer) return;
+    
+    // Handle click
+    question.addEventListener('click', () => {
+      const isExpanded = question.getAttribute('aria-expanded') === 'true';
+      
+      // Toggle current item
+      toggleFAQItem(item, question, answer, !isExpanded);
+    });
+    
+    // Handle keyboard navigation
+    question.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        question.click();
+      }
+    });
+  });
+}
+
+function toggleFAQItem(item, question, answer, shouldExpand) {
+  if (shouldExpand) {
+    // Expand
+    question.setAttribute('aria-expanded', 'true');
+    item.classList.add('active');
+    
+    // Calculate and set max-height for smooth animation
+    const content = answer.querySelector('.faq-answer-content');
+    if (content) {
+      answer.style.maxHeight = content.scrollHeight + 40 + 'px';
+    }
+  } else {
+    // Collapse
+    question.setAttribute('aria-expanded', 'false');
+    item.classList.remove('active');
+    answer.style.maxHeight = '0';
+  }
+}
+
+// Initialize FAQ accordion when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initFAQAccordion);
+} else {
+  initFAQAccordion();
+}
