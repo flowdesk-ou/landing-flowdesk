@@ -951,7 +951,7 @@ html.nav-open .logo {
   background: var(--primary-900)
 }
 
-/* FlowdDesk Features Section */
+/* Flowdesk Features Section */
 .flowdesk-section {
   position: relative;
   background: radial-gradient(55.48% 55.48% at 125.46% 79.3%, rgba(135, 58, 225, 0.2) 0%, #FFFFFF 100%);
@@ -2619,7 +2619,7 @@ html.nav-open .logo {
     gap: 36px
   }
 
-  /* FlowdDesk features mobile */
+  /* Flowdesk features mobile */
   .flowdesk-section {
     padding: 80px 0;
   }
