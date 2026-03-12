@@ -44,6 +44,11 @@ html {
   scroll-padding-top: 0;
 }
 
+/* Account for fixed header + sticky anchor nav on features page */
+body[data-page="features"] {
+  scroll-padding-top: 120px;
+}
+
 html,
 body {
   height: 100%
@@ -3313,12 +3318,15 @@ html.nav-open .logo {
    Pricing Page
    ============================================ */
 .pricing-page-cards {
+  padding: 60px 0;
+}
+
+.pricing-page-cards-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
   max-width: 900px;
   margin: 0 auto;
-  padding: 60px 0;
 }
 
 .pricing-page-card {
@@ -3608,7 +3616,7 @@ html.nav-open .logo {
     direction: ltr;
   }
 
-  .pricing-page-cards {
+  .pricing-page-cards-grid {
     grid-template-columns: 1fr;
   }
 
