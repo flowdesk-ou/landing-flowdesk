@@ -48,28 +48,41 @@ document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 // Scrollspy for Navigation Active State
 // ============================================
 const navLinks = Array.from(document.querySelectorAll('.main-nav a'));
-const sections = navLinks
-  .map((a) => {
-    try { return document.querySelector(a.getAttribute('href')); } catch { return null; }
-  })
-  .filter(Boolean);
+const currentPage = document.body.dataset.page;
 
-function updateActiveLink() {
-  const header = document.querySelector('.site-header');
-  const offset = header ? header.offsetHeight + 20 : 84;
-  const scrollPos = window.scrollY + offset;
-  let currentId = sections[0] ? sections[0].id : '';
-  sections.forEach((sec) => {
-    if (sec && sec.offsetTop <= scrollPos) currentId = sec.id;
-  });
+if (currentPage) {
+  // Sub-pages: highlight nav link matching the current page
   navLinks.forEach((a) => {
-    const isActive = a.getAttribute('href') === `#${currentId}`;
+    const isActive = a.getAttribute('href') === `./${currentPage}.html`;
     a.classList.toggle('is-active', isActive);
   });
+} else {
+  // Homepage: hash-anchor scrollspy
+  const sections = navLinks
+    .map((a) => {
+      try { return document.querySelector(a.getAttribute('href')); } catch { return null; }
+    })
+    .filter(Boolean);
+
+  function updateActiveLink() {
+    const header = document.querySelector('.site-header');
+    const offset = header ? header.offsetHeight + 20 : 84;
+    const scrollPos = window.scrollY + offset;
+    let currentId = sections[0] ? sections[0].id : '';
+    sections.forEach((sec) => {
+      if (sec && sec.offsetTop <= scrollPos) currentId = sec.id;
+    });
+    navLinks.forEach((a) => {
+      const isActive = a.getAttribute('href') === `#${currentId}`;
+      a.classList.toggle('is-active', isActive);
+    });
+  }
+
+  updateActiveLink();
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
 }
 
-updateActiveLink();
-window.addEventListener('scroll', updateActiveLink, { passive: true });
+// Nav link click handler — works on all pages
 navLinks.forEach((a) => a.addEventListener('click', () => {
   navLinks.forEach((b) => b.classList.remove('is-active'));
   a.classList.add('is-active');
