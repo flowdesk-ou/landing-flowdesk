@@ -1,0 +1,12 @@
+{
+  "planPath": "docs/plans/2026-03-13-hero-redesign.md",
+  "tasks": [
+    {"id": 0, "subject": "Task 1: Add animated mesh gradient background CSS", "status": "pending"},
+    {"id": 1, "subject": "Task 2: Add mesh blob HTML to index.html", "status": "pending", "blockedBy": [0]},
+    {"id": 2, "subject": "Task 3: Add dual CTA and social proof trust line", "status": "pending"},
+    {"id": 3, "subject": "Task 4: Add hero-proof CSS and entrance animation", "status": "pending", "blockedBy": [2]},
+    {"id": 4, "subject": "Task 5: Add translation keys", "status": "pending", "blockedBy": [2]},
+    {"id": 5, "subject": "Task 6: Visual QA", "status": "pending", "blockedBy": [0, 1, 2, 3, 4]}
+  ],
+  "lastUpdated": "2026-03-13T12:00:00Z"
+}
