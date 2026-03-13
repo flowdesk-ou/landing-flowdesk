@@ -82,6 +82,56 @@ if (currentPage) {
   window.addEventListener('scroll', updateActiveLink, { passive: true });
 }
 
+// Hero screenshot parallax on scroll
+const heroScreenshot = document.querySelector('.hero-screenshot');
+if (heroScreenshot) {
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const speed = 0.15;
+    const translateY = scrollY * speed;
+    heroScreenshot.style.transform = `translateX(-50%) translateY(${translateY}px)`;
+  }, { passive: true });
+}
+
+// ============================================
+// Header Theme Switching (section-aware)
+// ============================================
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+  const themedSections = document.querySelectorAll('[data-header-theme]');
+
+  // Observer triggers when sections cross the header zone (top 72px)
+  const headerObserver = new IntersectionObserver((entries) => {
+    // Find the topmost visible themed section (closest to header)
+    let topSection = null;
+    let topDistance = Infinity;
+
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const rect = entry.target.getBoundingClientRect();
+        // Distance from top of viewport — smaller = closer to header
+        const distance = Math.abs(rect.top);
+        if (distance < topDistance) {
+          topDistance = distance;
+          topSection = entry.target;
+        }
+      }
+    });
+
+    if (topSection) {
+      const theme = topSection.dataset.headerTheme;
+      siteHeader.classList.remove('header-on-light', 'header-on-dark');
+      siteHeader.classList.add(`header-on-${theme}`);
+    }
+  }, {
+    // Only observe intersections within the header zone at the top
+    rootMargin: '0px 0px -95% 0px',
+    threshold: 0
+  });
+
+  themedSections.forEach((section) => headerObserver.observe(section));
+}
+
 // Nav link click handler — works on all pages
 navLinks.forEach((a) => a.addEventListener('click', () => {
   navLinks.forEach((b) => b.classList.remove('is-active'));
@@ -224,10 +274,10 @@ const i18n = {
       btn.setAttribute('aria-pressed', String(isActive));
     });
 
-    // Update flag icons in dropdown button
-    const flagSrc = `./assets/${lang === 'et' ? 'est' : 'eng'}.svg`;
-    document.querySelectorAll('.lang-button .flag').forEach(flag => {
-      flag.src = flagSrc;
+    // Update language label in dropdown button (show opposite language)
+    const label = lang === 'et' ? 'Eng' : 'Est';
+    document.querySelectorAll('.lang-button .lang-label').forEach(el => {
+      el.textContent = label;
     });
 
     // Close any open dropdowns
