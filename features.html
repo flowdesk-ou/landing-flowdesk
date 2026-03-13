@@ -34,7 +34,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="./index.html" class="logo">
-        <img src="./assets/flowdesk.svg" alt="Flowdesk" class="logo-mark" />
+        <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="logo-mark" />
       </a>
       <nav class="main-nav" aria-label="Primary">
         <ul id="nav-list">
@@ -43,23 +43,23 @@
           <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
           <li class="nav-lang">
             <div class="lang-inline">
-              <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button>
-              <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button>
+              <button class="lang-item" data-lang="et" aria-label="Eesti">Est</button>
+              <button class="lang-item" data-lang="en" aria-label="English">Eng</button>
             </div>
           </li>
         </ul>
       </nav>
       <div class="header-right">
-        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <div class="lang-dropdown">
           <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
-            <img class="flag" src="./assets/est.svg" alt="" />
+            <span class="lang-label">Eng</span>
           </button>
           <ul class="lang-menu" role="menu">
-            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button></li>
-            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti">Est</button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English">Eng</button></li>
           </ul>
         </div>
+        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
           <span class="sr-only">Menu</span>
           <span class="hamburger" aria-hidden="true"></span>
@@ -71,7 +71,7 @@
 
   <main>
     <!-- Page Hero -->
-    <section class="page-hero">
+    <section class="page-hero" data-header-theme="light">
       <div class="container">
         <h1 data-i18n="pages.features.hero.title">Kõik, mida su töökoda vajab</h1>
         <p class="page-hero-subtitle" data-i18n="pages.features.hero.subtitle">Vastuvõtust arveni, üks platvorm teeb kõik ära.</p>
@@ -92,7 +92,7 @@
     </nav>
 
     <!-- Section 1: Tickets — text left, image right, white bg (odd) -->
-    <section id="tickets" class="section reveal">
+    <section id="tickets" class="section reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row">
           <div class="feature-text">
@@ -115,7 +115,7 @@
     </section>
 
     <!-- Section 2: Receipts — image left, text right, surface bg (even) -->
-    <section id="receipts" class="section section--surface reveal">
+    <section id="receipts" class="section section--surface reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row feature-row--reverse">
           <div class="feature-text">
@@ -138,7 +138,7 @@
     </section>
 
     <!-- Section 3: Inventory — text left, image right, white bg (odd) -->
-    <section id="inventory" class="section reveal">
+    <section id="inventory" class="section reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row">
           <div class="feature-text">
@@ -161,7 +161,7 @@
     </section>
 
     <!-- Section 4: Bookings — image left, text right, surface bg (even) -->
-    <section id="bookings" class="section section--surface reveal">
+    <section id="bookings" class="section section--surface reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row feature-row--reverse">
           <div class="feature-text">
@@ -182,7 +182,7 @@
     </section>
 
     <!-- Section 5: Customers — text left, image right, white bg (odd) -->
-    <section id="customers" class="section reveal">
+    <section id="customers" class="section reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row">
           <div class="feature-text">
@@ -204,7 +204,7 @@
     </section>
 
     <!-- Section 6: Team — image left, text right, surface bg (even) -->
-    <section id="team" class="section section--surface reveal">
+    <section id="team" class="section section--surface reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row feature-row--reverse">
           <div class="feature-text">
@@ -225,7 +225,7 @@
     </section>
 
     <!-- Section 7: Analytics — text left, image right, white bg (odd) -->
-    <section id="analytics" class="section reveal">
+    <section id="analytics" class="section reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row">
           <div class="feature-text">
@@ -246,7 +246,7 @@
     </section>
 
     <!-- Bottom CTA Band -->
-    <section class="cta-band reveal">
+    <section class="cta-band reveal" data-header-theme="light">
       <div class="container">
         <h2 data-i18n="pages.features.bottomCta.title">Vaata kõike päriselt</h2>
         <p data-i18n="pages.features.bottomCta.text">15-minutiline tutvustus, kohandatud su töökojale.</p>
@@ -255,7 +255,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-header-theme="dark">
     <div class="container footer-top">
       <div class="footer-left">
         <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />

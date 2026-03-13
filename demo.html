@@ -35,7 +35,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="./index.html" class="logo">
-        <img src="./assets/flowdesk.svg" alt="Flowdesk" class="logo-mark" />
+        <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="logo-mark" />
       </a>
       <nav class="main-nav" aria-label="Primary">
         <ul id="nav-list">
@@ -44,27 +44,23 @@
           <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
           <li class="nav-lang">
             <div class="lang-inline">
-              <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg"
-                  alt="" /></button>
-              <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg"
-                  alt="" /></button>
+              <button class="lang-item" data-lang="et" aria-label="Eesti">Est</button>
+              <button class="lang-item" data-lang="en" aria-label="English">Eng</button>
             </div>
           </li>
         </ul>
       </nav>
       <div class="header-right">
-        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <div class="lang-dropdown">
           <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
-            <img class="flag" src="./assets/est.svg" alt="" />
+            <span class="lang-label">Eng</span>
           </button>
           <ul class="lang-menu" role="menu">
-            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag"
-                  src="./assets/est.svg" alt="" /></button></li>
-            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag"
-                  src="./assets/eng.svg" alt="" /></button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti">Est</button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English">Eng</button></li>
           </ul>
         </div>
+        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
           <span class="sr-only">Menu</span>
           <span class="hamburger" aria-hidden="true"></span>
@@ -76,7 +72,7 @@
 
   <main>
     <!-- Page Hero -->
-    <section class="page-hero">
+    <section class="page-hero" data-header-theme="light">
       <div class="container">
         <h1 data-i18n="pages.demo.hero.title">Vaata Flowdeski töös</h1>
         <p data-i18n="pages.demo.hero.subtitle">15 minutit, mis võivad muuta su töökoja tööd</p>
@@ -84,7 +80,7 @@
     </section>
 
     <!-- Demo Layout: Expect + Calendly -->
-    <section class="section reveal">
+    <section class="section reveal" data-header-theme="light">
       <div class="container">
         <div class="demo-layout">
           <!-- Left: What to expect -->
@@ -116,7 +112,7 @@
     </section>
 
     <!-- Alternative Contact -->
-    <section class="section section--surface reveal">
+    <section class="section section--surface reveal" data-header-theme="light">
       <div class="container">
         <div class="demo-alt">
           <h3 data-i18n="pages.demo.alt.title">Eelistad e-maili või telefoni?</h3>
@@ -126,7 +122,7 @@
     </section>
 
     <!-- Bottom CTA -->
-    <section class="section cta-band reveal">
+    <section class="section cta-band reveal" data-header-theme="light">
       <div class="container cta-inner">
         <h2 data-i18n="pages.features.bottomCta.title">Vaata kõike päriselt</h2>
         <p class="lead" data-i18n="pages.features.bottomCta.text">15-minutiline tutvustus, kohandatud su töökojale.</p>
@@ -135,7 +131,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-header-theme="dark">
     <div class="container footer-top">
       <div class="footer-left">
         <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />

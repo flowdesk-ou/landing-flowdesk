@@ -34,7 +34,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="./" class="logo">
-        <img src="./assets/flowdesk.svg" alt="Flowdesk" class="logo-mark" />
+        <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="logo-mark" />
       </a>
       <nav class="main-nav" aria-label="Primary">
         <ul id="nav-list">
@@ -43,23 +43,23 @@
           <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
           <li class="nav-lang">
             <div class="lang-inline">
-              <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button>
-              <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button>
+              <button class="lang-item" data-lang="et" aria-label="Eesti">Est</button>
+              <button class="lang-item" data-lang="en" aria-label="English">Eng</button>
             </div>
           </li>
         </ul>
       </nav>
       <div class="header-right">
-        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <div class="lang-dropdown">
           <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
-            <img class="flag" src="./assets/est.svg" alt="" />
+            <span class="lang-label">Eng</span>
           </button>
           <ul class="lang-menu" role="menu">
-            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button></li>
-            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti">Est</button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English">Eng</button></li>
           </ul>
         </div>
+        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
           <span class="sr-only">Menu</span>
           <span class="hamburger" aria-hidden="true"></span>
@@ -71,14 +71,14 @@
 
   <main>
     <!-- Page Hero -->
-    <section class="page-hero reveal">
+    <section class="page-hero reveal" data-header-theme="light">
       <div class="container">
         <h1 data-i18n="pages.about.hero.title">Ehitatud töökoja omaniku poolt, töökoja omanikele</h1>
       </div>
     </section>
 
     <!-- Story Section -->
-    <section class="story-section reveal">
+    <section class="story-section reveal" data-header-theme="light">
       <div class="container">
         <h2 data-i18n="pages.about.story.title">Lugu</h2>
         <p data-i18n="pages.about.story.p1">Ma olen Aigar. Juhin Tallinnas jalgratta töökoda nimega Kauplusrattapood. Mõned aastad tagasi oli mu töökoda segaduses. Tööd kirjutatud paberilipikutele. Kliendi andmed laiali WhatsAppi vestlustes. Unustasin remonditöid, kaotasin varuosade tellimused silmist ja veetsin õhtud paberimajandusega.</p>
@@ -88,7 +88,7 @@
     </section>
 
     <!-- Proof Section -->
-    <section class="section section--surface about-proof reveal">
+    <section class="section section--surface about-proof reveal" data-header-theme="light">
       <div class="container">
         <h2 data-i18n="pages.about.proof.title">Tulemus</h2>
         <p data-i18n="pages.about.proof.p1">Pärast Flowdeski kasutuselevõttu Kauplusrattapoes kasvas meie käive 50 000 eurolt üle 100 000 euro. Mitte sellepärast, et saime üleöö rohkem kliente, vaid sest lõpetasime tööde kaotamise, hakkasime kõike jälgima ja saime lõpuks teha otsuseid päris numbrite põhjal.</p>
@@ -97,7 +97,7 @@
     </section>
 
     <!-- Mission Section -->
-    <section class="mission-section reveal">
+    <section class="mission-section reveal" data-header-theme="light">
       <div class="container">
         <h2 data-i18n="pages.about.mission.title">Missioon</h2>
         <p data-i18n="pages.about.mission.p1">Tahan tuua sama muutuse igasse remondi- ja teenindustöökotta. Sul ei peaks vaja olema IT-osakonda ega kuuekohalise eelarvega projekti, et korrastatud töökoda pidada. Flowdesk on ehitatud lihtsaks, praktiliseks ja taskukohaseks.</p>
@@ -105,7 +105,7 @@
     </section>
 
     <!-- Bottom CTA Band -->
-    <section class="cta-band reveal">
+    <section class="cta-band reveal" data-header-theme="light">
       <div class="container">
         <h2 data-i18n="pages.about.cta.title">Lase mul näidata, mida Flowdesk su töökoja jaoks teha saab</h2>
         <a href="./demo.html" class="btn btn--accent" data-i18n="pages.about.cta.button">Broneeri demo</a>
@@ -113,7 +113,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-header-theme="dark">
     <div class="container footer-top">
       <div class="footer-left">
         <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />

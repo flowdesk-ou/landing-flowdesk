@@ -34,7 +34,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="./index.html" class="logo">
-        <img src="./assets/flowdesk.svg" alt="Flowdesk" class="logo-mark" />
+        <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="logo-mark" />
       </a>
       <nav class="main-nav" aria-label="Primary">
         <ul id="nav-list">
@@ -43,27 +43,23 @@
           <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
           <li class="nav-lang">
             <div class="lang-inline">
-              <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg"
-                  alt="" /></button>
-              <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg"
-                  alt="" /></button>
+              <button class="lang-item" data-lang="et" aria-label="Eesti">Est</button>
+              <button class="lang-item" data-lang="en" aria-label="English">Eng</button>
             </div>
           </li>
         </ul>
       </nav>
       <div class="header-right">
-        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <div class="lang-dropdown">
           <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
-            <img class="flag" src="./assets/est.svg" alt="" />
+            <span class="lang-label">Eng</span>
           </button>
           <ul class="lang-menu" role="menu">
-            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag"
-                  src="./assets/est.svg" alt="" /></button></li>
-            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag"
-                  src="./assets/eng.svg" alt="" /></button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti">Est</button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English">Eng</button></li>
           </ul>
         </div>
+        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
           <span class="sr-only">Menu</span>
           <span class="hamburger" aria-hidden="true"></span>
@@ -75,7 +71,7 @@
 
   <main>
     <!-- Page Hero -->
-    <section class="page-hero">
+    <section class="page-hero" data-header-theme="light">
       <div class="container">
         <h1 data-i18n="pages.pricing.hero.title">Lihtne hinnakiri. Üllatusi ei ole.</h1>
         <p data-i18n="pages.pricing.hero.subtitle">Üks kindel hind asukoha kohta. Kõik kaasas.</p>
@@ -83,7 +79,7 @@
     </section>
 
     <!-- Pricing Cards -->
-    <section class="section reveal">
+    <section class="section reveal" data-header-theme="light">
       <div class="container">
         <div class="pricing-cards-grid">
           <!-- Standard Card -->
@@ -121,7 +117,7 @@
     </section>
 
     <!-- Value Reframe -->
-    <section class="section section--surface reveal">
+    <section class="section section--surface reveal" data-header-theme="light">
       <div class="container">
         <div class="value-section">
           <p class="value-quote" data-i18n="pages.pricing.value.text">Üks ununenud remont siin, üks kaotatud klient seal. &euro;75 on vähem kui ühe kaotatud töö hind.</p>
@@ -130,7 +126,7 @@
     </section>
 
     <!-- What's Included -->
-    <section class="section reveal">
+    <section class="section reveal" data-header-theme="light">
       <div class="container">
         <h2 data-i18n="pages.pricing.includes.title">Kõik kaasas</h2>
         <ul class="includes-grid">
@@ -151,7 +147,7 @@
     </section>
 
     <!-- Pricing FAQ -->
-    <section class="section faq-section reveal">
+    <section class="section faq-section reveal" data-header-theme="light">
       <div class="container faq-container">
         <div class="faq-header">
           <h2 data-i18n="pages.pricing.faq.title">Küsimused hindade kohta</h2>
@@ -288,7 +284,7 @@
     </section>
 
     <!-- Bottom CTA Band -->
-    <section class="cta-band reveal">
+    <section class="cta-band reveal" data-header-theme="light">
       <div class="container cta-inner">
         <h2 data-i18n="pages.pricing.bottomCta.title">Alusta 14-päevast tasuta prooviperioodi</h2>
         <a href="./demo.html" class="btn btn--accent" data-i18n="pages.pricing.bottomCta.button">Broneeri demo</a>
@@ -296,7 +292,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-header-theme="dark">
     <div class="container footer-top">
       <div class="footer-left">
         <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />
