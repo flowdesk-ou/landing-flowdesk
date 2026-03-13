@@ -18,9 +18,7 @@
   --text-light: #9CA3AF;
   --border: #E5E7EB;
 
-  /* Gradients — ported from original */
-  --gradient-hero: radial-gradient(102.71% 126.37% at 15.53% 3.68%,
-    #FFFFFF 0%, #ACBDFB 29.57%, #0F1629 97.12%);
+  /* Gradients — hero uses animated mesh now */
 
   /* Shadows — ported from original (heavier) */
   --shadow-text: 5px 5px 20px rgba(78,106,255,0.31);
@@ -498,12 +496,12 @@ html.nav-open .nav-overlay {
 .hero {
   min-height: 100vh;
   padding: calc(var(--header-h) + 60px) 20px 0;
-  background: var(--gradient-hero);
+  background-color: var(--ink);
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
-  overflow: visible;
+  overflow: hidden;
 }
 
 /* Noise texture overlay */
@@ -515,7 +513,7 @@ html.nav-open .nav-overlay {
   background-size: 600px 500px;
   opacity: 0.3;
   mix-blend-mode: hard-light;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -524,12 +522,87 @@ html.nav-open .nav-overlay {
   display: none;
 }
 
+/* Animated mesh gradient blobs */
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-mesh .blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.hero-mesh .blob--1 {
+  width: 60vw;
+  height: 60vw;
+  top: -10%;
+  left: -15%;
+  background: radial-gradient(circle, rgba(78,106,255,0.6) 0%, transparent 70%);
+  filter: blur(100px);
+  animation: meshDrift1 20s ease-in-out infinite alternate;
+}
+
+.hero-mesh .blob--2 {
+  width: 50vw;
+  height: 50vw;
+  top: 20%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(172,189,251,0.5) 0%, transparent 70%);
+  filter: blur(120px);
+  animation: meshDrift2 25s ease-in-out infinite alternate;
+}
+
+.hero-mesh .blob--3 {
+  width: 35vw;
+  height: 35vw;
+  bottom: 5%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(16,185,129,0.4) 0%, transparent 70%);
+  filter: blur(100px);
+  animation: meshDrift3 18s ease-in-out infinite alternate;
+}
+
+.hero-mesh .blob--4 {
+  width: 40vw;
+  height: 40vw;
+  top: -5%;
+  left: 30%;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: meshDrift4 22s ease-in-out infinite alternate;
+}
+
+@keyframes meshDrift1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(10vw, 5vh) scale(1.15); }
+}
+
+@keyframes meshDrift2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-8vw, 8vh) scale(1.1); }
+}
+
+@keyframes meshDrift3 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-5vw, -6vh) scale(1.2); }
+}
+
+@keyframes meshDrift4 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(6vw, 4vh) scale(1.05); }
+}
+
 .hero-content {
   text-align: center;
   max-width: 720px;
   margin: 0 auto;
   position: relative;
   z-index: 2;
+  animation: heroFadeIn 0.8s ease-out both;
 }
 
 .hero-title {
@@ -600,6 +673,20 @@ html.nav-open .nav-overlay {
   gap: 16px;
   justify-content: center;
   flex-wrap: wrap;
+}
+
+.hero-proof {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 16px;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .hero-screenshot {
