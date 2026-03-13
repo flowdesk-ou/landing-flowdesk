@@ -9,15 +9,12 @@
     content="Flowdesk brings bookings, jobs, inventory and receipts together in one calm workspace. Set up in minutes, invite your team, and get organized without the IT project." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,900&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="./assets/favv.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Flowdesk" />
   <meta property="og:title" content="Flowdesk — Calm operations for growing teams" />
-  <meta property="og:description"
-    content="Flowdesk brings bookings, jobs, inventory and receipts together in one calm workspace. Set up in minutes, invite your team, and get organized without the IT project." />
+  <meta property="og:description" content="Flowdesk brings bookings, jobs, inventory and receipts together in one calm workspace." />
   <link rel="canonical" href="https://www.flowdesk.ee/" />
   <meta property="og:url" content="https://www.flowdesk.ee/" />
   <meta property="og:image" content="https://www.flowdesk.ee/assets/imga.png" />
@@ -25,8 +22,7 @@
   <meta property="og:image:alt" content="Flowdesk preview" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Flowdesk — Calm operations for growing teams" />
-  <meta name="twitter:description"
-    content="Flowdesk brings bookings, jobs, inventory and receipts together in one calm workspace." />
+  <meta name="twitter:description" content="Flowdesk brings bookings, jobs, inventory and receipts together in one calm workspace." />
   <meta name="twitter:image" content="https://www.flowdesk.ee/assets/imga.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -34,569 +30,183 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="logo">
+      <a href="./" class="logo">
         <img src="./assets/flowdesk.svg" alt="Flowdesk" class="logo-mark" />
       </a>
       <nav class="main-nav" aria-label="Primary">
         <ul id="nav-list">
-          <li><a href="#flowdesk-features" class="is-active" data-i18n="nav.features">Funktsionaalsus</a></li>
-          <li><a href="#platform" data-i18n="nav.platform">Platvorm</a></li>
-          <li><a href="#security" data-i18n="nav.security">Turvalisus</a></li>
-          <li><a href="#pricing" data-i18n="nav.pricing">Hinnakiri</a></li>
-          <li><a href="#faq" data-i18n="nav.faq">KKK</a></li>
-          <li><a href="#get-started" data-i18n="nav.contact">Kontakt</a></li>
+          <li><a href="./features.html" data-i18n="nav.features">Funktsionaalsus</a></li>
+          <li><a href="./pricing.html" data-i18n="nav.pricing">Hinnakiri</a></li>
+          <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
           <li class="nav-lang">
             <div class="lang-inline">
-              <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg"
-                  alt="" /></button>
-              <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg"
-                  alt="" /></button>
+              <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button>
+              <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button>
             </div>
           </li>
         </ul>
       </nav>
       <div class="header-right">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
-          <span class="sr-only">Menu</span>
-          <span class="hamburger" aria-hidden="true"></span>
-        </button>
+        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <div class="lang-dropdown">
           <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
             <img class="flag" src="./assets/est.svg" alt="" />
           </button>
           <ul class="lang-menu" role="menu">
-            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag"
-                  src="./assets/est.svg" alt="" /></button></li>
-            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag"
-                  src="./assets/eng.svg" alt="" /></button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button></li>
           </ul>
         </div>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only">Menu</span>
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
   <div class="nav-overlay" aria-hidden="true"></div>
 
-  <main id="top">
-    <!-- Hero Section — New Gradient Design -->
+  <main>
+    <!-- Hero -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title">
-            <span data-i18n="hero.title">Lihtne ja mugav</span>
-            <span class="rotating-wrapper">
-              <span class="rotating-text">
-                <span class="word" data-i18n="hero.word1">teenusehaldus</span>
-                <span class="word" data-i18n="hero.word2">ladu ja müük</span>
-                <span class="word" data-i18n="hero.word3">ärianalüütika ja CRM</span>
-              </span>
-            </span>
-          </h1>
-          <p class="hero-description" data-i18n-html="hero.lead">
-            Flowdesk on <strong>kiiresti seadistatav</strong>, <strong>kerge</strong> ja <strong>praktiline
-              teenusehalduse töölaud</strong>, mis aitab töid vastu võtta, hallata ja jälgida ühes vaates
-          </p>
-          <form class="hero-form" id="cta-hero" action="#" method="post" novalidate>
-            <input type="email" name="email" placeholder="Sinu email" aria-label="Email" required
-              data-i18n-placeholder="form.email" />
-            <button type="submit" class="btn-cta" data-i18n="cta.start">Proovi Flowdeski</button>
-          </form>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title" data-i18n="hero.title">Lihtne ja mugav teenusehaldus</h1>
+          <p class="hero-subtitle" data-i18n-html="hero.lead">Flowdesk on <strong>kiiresti seadistatav</strong>, <strong>kerge</strong> ja <strong>praktiline teenusehalduse töölaud</strong>, mis aitab töid vastu võtta, hallata ja jälgida ühes vaates</p>
+          <div class="hero-actions">
+            <a href="./demo.html" class="btn btn--accent btn--lg" data-i18n="nav.demo">Broneeri demo</a>
+          </div>
         </div>
-        <div class="hero-media">
+        <div class="hero-screenshot">
           <picture>
             <source media="(max-width: 768px)" srcset="./assets/mob.svg" />
-            <img src="./assets/dashb.svg" alt="Flowdesk dashboard preview" class="hero-image" loading="eager" />
+            <img src="./assets/fd-dashb.svg" alt="Flowdesk dashboard preview" loading="eager" />
           </picture>
         </div>
       </div>
     </section>
 
-    <!-- Flowdesk Features Section -->
-    <section id="flowdesk-features" class="section flowdesk-section reveal">
-      <div class="container section-header">
-        <h2 data-i18n="flowdesk-features.title">Flowdesk sisaldab</h2>
-      </div>
-      <div class="container flowdesk-features-grid">
-        <article class="flowdesk-feature">
-          <div class="flowdesk-feature-content">
+    <!-- Feature Highlights -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="flowdesk-features.title">Flowdesk sisaldab</h2>
+        </div>
+        <div class="feature-row">
+          <div class="feature-text">
             <h3 data-i18n="flowdesk-features.service.title">Teenuse haldus</h3>
-            <p data-i18n="flowdesk-features.service.text">Töökäsu kanban, ressursi planeerimine ja edenemise jälgimine
-              alates vastuvõtust kuni lõpetamiseni.</p>
-            <button class="flowdesk-cta">
-              <span data-i18n="flowdesk-features.cta">Lohista töökaasud sujuvalt tulpa</span>
-              <img src="./assets/teenus-icon.svg" alt="" class="cta-icon" />
-            </button>
+            <p data-i18n="flowdesk-features.service.text">Töökäsu kanban, ressursi planeerimine ja edenemise jälgimine alates vastuvõtust kuni lõpetamiseni.</p>
           </div>
-          <div class="flowdesk-feature-image">
-            <img src="./assets/worksh.svg" alt="Teenuse haldus" />
+          <div class="feature-media">
+            <img src="./assets/worksh.svg" alt="Teenuse haldus" loading="lazy" />
           </div>
-        </article>
-
-        <article class="flowdesk-feature flowdesk-feature-reverse">
-          <div class="flowdesk-feature-content">
+        </div>
+        <div class="feature-row feature-row--reverse">
+          <div class="feature-text">
             <h3 data-i18n="flowdesk-features.warehouse.title">Ladu ja müük</h3>
             <p data-i18n="flowdesk-features.warehouse.text">Tootekataloog, laoseisu jälgimine ja arveldamine</p>
-            <button class="flowdesk-cta">
-              <span data-i18n="flowdesk-features.cta2">Halda mugavalt kõike</span>
-              <img src="./assets/ladu-icon.svg" alt="" class="cta-icon" />
-            </button>
           </div>
-          <div class="flowdesk-feature-image">
-            <img src="./assets/ladu.svg" alt="Ladu ja müük" />
+          <div class="feature-media">
+            <img src="./assets/ladu.svg" alt="Ladu ja müük" loading="lazy" />
           </div>
-        </article>
-
-        <article class="flowdesk-feature">
-          <div class="flowdesk-feature-content">
+        </div>
+        <div class="feature-row">
+          <div class="feature-text">
             <h3 data-i18n="flowdesk-features.analytics.title">Ärianalüütika ja CRM</h3>
-            <p data-i18n="flowdesk-features.analytics.text">Andmete jälgimine reaalajas, kliendibaas ja tööjaotus. CRM
-              süsteem klienditeeninduseks.</p>
-            <button class="flowdesk-cta">
-              <span data-i18n="flowdesk-features.cta3">Jälgi mugavalt kõike</span>
-              <img src="./assets/ladu-icon.svg" alt="" class="cta-icon" />
-            </button>
+            <p data-i18n="flowdesk-features.analytics.text">Andmete jälgimine reaalajas, kliendibaas ja tööjaotus. CRM süsteem klienditeeninduseks.</p>
           </div>
-          <div class="flowdesk-feature-image">
-            <img src="./assets/analyyt.svg" alt="Ärianalüütika ja CRM" />
+          <div class="feature-media">
+            <img src="./assets/analyyt.svg" alt="Ärianalüütika ja CRM" loading="lazy" />
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Flowdesk Platform Section -->
-    <section id="platform" class="section platform-section reveal">
-      <div class="container platform-container">
-        <div class="platform-header">
-          <h2 class="platform-title"><span class="platform-title-bold"
-              data-i18n="platform.title.bold">Flowdesk</span><br><span class="platform-title-medium"
-              data-i18n="platform.title.rest">Üks platvorm - palju võimalusi</span></h2>
-        </div>
-        <div class="platform-grid">
-          <article class="platform-card">
-            <div class="platform-icon">
-              <img src="./assets/box-icon.svg" alt="" />
-            </div>
-            <div class="platform-card-content">
-              <h3 data-i18n="platform.service.title">Sobib igale teenusele</h3>
-              <p data-i18n="platform.service.text">Flowdesk on arendatud spetsiaalselt teenust pakkuvate ettevõtete
-                vajadusi silmas pidades</p>
-            </div>
-          </article>
-
-          <article class="platform-card">
-            <div class="platform-icon">
-              <img src="./assets/chartsandash-icon.svg" alt="" />
-            </div>
-            <div class="platform-card-content">
-              <h3 data-i18n="platform.easy.title">Lihtne ja kiire alustada</h3>
-              <p data-i18n="platform.easy.text">Flowdeskiga alustamine ei eelda keerukaid juurutusi, koolitusi ning
-                arendusi.</p>
-            </div>
-          </article>
-
-          <article class="platform-card">
-            <div class="platform-icon">
-              <img src="./assets/charts-icon.svg" alt="" />
-            </div>
-            <div class="platform-card-content">
-              <h3 data-i18n="platform.data.title">Vähem andmete sisestamist</h3>
-              <p data-i18n="platform.data.text">Klikipõhine teenusehaldus - vähem andmesisestamist, vähem vigu</p>
-            </div>
-          </article>
-
-          <article class="platform-card">
-            <div class="platform-icon">
-              <img src="./assets/clients-icon.svg" alt="" />
-            </div>
-            <div class="platform-card-content">
-              <h3 data-i18n="platform.loyalty.title">Kliendi lojaalsussüsteem</h3>
-              <p data-i18n="platform.loyalty.text">Hida kliendibaasi. Loo/seadista erinevaid kliendiprogramme</p>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- Security Partner Section -->
-    <section id="security" class="section security-section reveal">
-      <div class="container security-container">
-        <div class="security-grid">
-          <article class="security-card">
-            <div class="security-icon">
-              <img src="./assets/hinnapoliitika.svg" alt="" />
-            </div>
-            <div class="security-card-content">
-              <h3 data-i18n="security.pricing.title">Läbipaistev hinnapoliitika</h3>
-              <p data-i18n="security.pricing.text">Lihte hinnakiri - selge tasustamine</p>
-            </div>
-          </article>
+    <!-- Founder Proof Strip -->
+    <section class="section section--surface reveal">
+      <div class="container proof-strip">
+        <div class="proof-stat">€50 000 <span class="proof-arrow">&rarr;</span> €100 000</div>
+        <p class="proof-text" data-i18n="pages.about.proof.p1">Pärast Flowdeski kasutuselevõttu kasvas meie käive üle kahekordse.</p>
+        <a href="https://kauplusrattapood.ee" target="_blank" rel="noopener" class="proof-link" data-i18n="pages.about.proof.link">Vaata päris poodi: kauplusrattapood.ee</a>
+      </div>
+    </section>
 
-          <article class="security-card">
-            <div class="security-icon">
-              <img src="./assets/pilv.svg" alt="" />
-            </div>
-            <div class="security-card-content">
-              <h3 data-i18n="security.cloud.title">Pilvepõhine lahendus</h3>
-              <p data-i18n="security.cloud.text">Ligipääs igast seadmest - Flowdeski saad kasutada arvuti, tableti ja
-                mobiilliga</p>
-            </div>
-          </article>
-
-          <article class="security-card">
-            <div class="security-icon">
-              <img src="./assets/analytic.svg" alt="" />
-            </div>
-            <div class="security-card-content">
-              <h3 data-i18n="security.analytics.title">Reaalajas analüütika</h3>
-              <p data-i18n="security.analytics.text">jaigi tulemuslikkust igal hetkel</p>
-            </div>
-          </article>
-
-          <article class="security-card">
-            <div class="security-icon">
-              <img src="./assets/andmehald.svg" alt="" />
-            </div>
-            <div class="security-card-content">
-              <h3 data-i18n="security.data.title">Turvaline andmehaldus</h3>
-              <p data-i18n="security.data.text">Andmed on krüpteeritud hoitud turvalistes Postgres-andmebaasides ning
-                neid varundatakse regulaarselt pilvekeskondades</p>
-            </div>
-          </article>
+    <!-- Pricing Teaser -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="pages.pricing.hero.title">Lihtne hinnakiri. Üllatusi ei ole.</h2>
         </div>
-        <div class="security-header">
-          <h2 class="security-title"><span class="security-title-bold" data-i18n="security.title.bold">Kindel ja
-              turvaline</span><br><span class="security-title-medium" data-i18n="security.title.rest">partner</span>
-          </h2>
+        <div class="pricing-teaser">
+          <div class="pricing-teaser-card">
+            <div class="pricing-teaser-price" data-i18n="pages.pricing.standard.price">€75</div>
+            <div class="pricing-teaser-period" data-i18n="pages.pricing.standard.period">/kuu asukoha kohta</div>
+            <ul class="pricing-teaser-features">
+              <li data-i18n="pages.pricing.standard.f1">Kõik funktsioonid kaasas</li>
+              <li data-i18n="pages.pricing.standard.f2">Piiramatu arv kasutajaid</li>
+              <li data-i18n="pages.pricing.standard.f3">100 SMS/kuus kaasa arvatud</li>
+              <li data-i18n="pages.pricing.standard.f6">14 päeva tasuta, kaarti pole vaja</li>
+            </ul>
+            <a href="./pricing.html" class="btn btn--primary" data-i18n="nav.pricing">Hinnakiri</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="section pricing-section reveal">
-      <div class="container pricing-header">
-        <h2 data-i18n="pricing.title">Hinnad</h2>
-      </div>
-      <div class="container pricing-cards">
-        <!-- Baas Card -->
-        <article class="pricing-card pricing-card-light">
-          <div class="pricing-card-header">
-            <h3 data-i18n="pricing.baas.title">Baas</h3>
-            <img src="./assets/baas-icon.svg" alt="" class="pricing-icon" />
-          </div>
-          <p class="pricing-subtitle" data-i18n="pricing.baas.subtitle">Kõik-ühes töökoja ja müügi haldus – valmis
-            skaleerimiseks.</p>
-
-          <div class="pricing-divider"></div>
-
-          <ul class="pricing-features">
-            <li data-i18n-html="pricing.baas.feature1"><strong>Töökoja haldus</strong> (kanban, töölehed, staatused,
-              vastutaja/töölised)</li>
-            <li data-i18n-html="pricing.baas.feature2"><strong>Kliendid ja ajalugu</strong> (varasemad tööd, märkmed)
-            </li>
-            <li data-i18n-html="pricing.baas.feature3"><strong>Pakkumised, kviitungid/arved</strong></li>
-            <li data-i18n-html="pricing.baas.feature4"><strong>Lao- ja tootearvestus</strong> (laoseis, liikumised,
-              müük)</li>
-            <li data-i18n-html="pricing.baas.feature5"><strong>Planeerimine ja koormuse ülevaade</strong> (tööde maht,
-              tiimi võimekus)</li>
-            <li data-i18n-html="pricing.baas.feature6"><strong>Rollid ja õigused + tegevuslogi</strong></li>
-            <li data-i18n-html="pricing.baas.feature7"><strong>Teavitused ja automaatsed olekumuutused</strong> (nt
-              "valmis", "ootab varuosa")</li>
-          </ul>
-
-          <div class="pricing-divider"></div>
-
-          <p class="pricing-addons-title" data-i18n="pricing.baas.addons">Vali lisaks:</p>
-
-          <div class="pricing-addons">
-            <label class="pricing-addon">
-              <input type="checkbox" class="pricing-checkbox" data-price="5" />
-              <div class="pricing-addon-content">
-                <div class="pricing-addon-text">
-                  <h4 data-i18n="pricing.baas.addon1.title">Ärianalüütika</h4>
-                  <p data-i18n="pricing.baas.addon1.text">Jälgi tulemuslikkust igal hetkel</p>
-                </div>
-                <span class="pricing-addon-price">+ 5€</span>
-              </div>
-            </label>
-
-            <div class="pricing-divider"></div>
-
-            <label class="pricing-addon">
-              <input type="checkbox" class="pricing-checkbox" data-price="5" />
-              <div class="pricing-addon-content">
-                <div class="pricing-addon-text">
-                  <h4 data-i18n="pricing.baas.addon2.title">Kliendibaas</h4>
-                  <p data-i18n="pricing.baas.addon2.text">Loo/seadista erinevaid kliendiprogramme</p>
-                </div>
-                <span class="pricing-addon-price">+ 5€</span>
-              </div>
-            </label>
-
-            <div class="pricing-divider"></div>
-
-            <label class="pricing-addon">
-              <input type="checkbox" class="pricing-checkbox" data-price="5" />
-              <div class="pricing-addon-content">
-                <div class="pricing-addon-text">
-                  <h4 data-i18n="pricing.baas.addon3.title">Lojaalsusprogramm</h4>
-                  <p data-i18n="pricing.baas.addon3.text">Loo/seadista lojaalsusprogramme</p>
-                </div>
-                <span class="pricing-addon-price">+ 5€</span>
-              </div>
-            </label>
-          </div>
-
-          <div class="pricing-divider-short"></div>
-
-          <div class="pricing-price-display">
-            <div class="pricing-bars-icon">
-              <span class="bar bar-1"></span>
-              <span class="bar bar-2"></span>
-              <span class="bar bar-3"></span>
-              <span class="bar bar-4"></span>
-            </div>
-            <div class="pricing-amount">
-              <span class="price-number" id="baas-price">€15</span>
-              <div class="price-period">
-                <span data-i18n="pricing.period">kasutaja/</span><br><span data-i18n="pricing.month">kuu</span>
-              </div>
-            </div>
-          </div>
-          <p class="pricing-note" data-i18n="pricing.note">Hinnale lisandub käibemaks</p>
-        </article>
-
-        <!-- Enterprise Card -->
-        <article class="pricing-card pricing-card-dark">
-          <div class="pricing-card-header">
-            <h3 data-i18n="pricing.enterprise.title">Enterprise</h3>
-            <img src="./assets/enter.svg" alt="" class="pricing-icon pricing-icon-white" />
-          </div>
-          <p class="pricing-subtitle" data-i18n="pricing.enterprise.subtitle">Säilita kasumlikkus ka kasvades, tänu
-            detailsele protsessikontrollile ja paindlikele, edasijõudnud kohandamisvõimalustele.</p>
-
-          <div class="pricing-divider"></div>
-
-          <p class="pricing-enterprise-intro" data-i18n="pricing.enterprise.intro">Suurematele tiimidele ja
-            keerukamatele protsessidele.</p>
-
-          <p class="pricing-enterprise-label" data-i18n="pricing.enterprise.label">Kõik Performance'is, lisaks:</p>
-          <ul class="pricing-features">
-            <li data-i18n="pricing.enterprise.feature1">Mitme filiaali / mitme üksuse haldus</li>
-            <li data-i18n="pricing.enterprise.feature2">SSO (Single Sign-On), kasutajate provisioning</li>
-            <li data-i18n="pricing.enterprise.feature3">Kohandatud integratsioonid ja erilahendused (raamatupidamine,
-              POS, e-pood jne)</li>
-            <li data-i18n="pricing.enterprise.feature4">SLA, prioriteetne tugi, eraldi onboarding ja koolitus</li>
-            <li data-i18n="pricing.enterprise.feature5">Täiendavad turva- ja vastavusnõuded (auditid, poliitikad)</li>
-          </ul>
-
-          <div class="pricing-divider"></div>
-
-          <p class="pricing-enterprise-extra-title" data-i18n="pricing.enterprise.extra">Selle valikuga saab töötukassa
-            toetust</p>
-
-          <div class="pricing-enterprise-extras">
-            <div class="pricing-enterprise-item">
-              <img src="./assets/cloud.svg" alt="" class="pricing-enterprise-icon" />
-              <div>
-                <h4 data-i18n="pricing.enterprise.extra1.title">Eraldatud pilvepõhine andmebaas</h4>
-                <p data-i18n="pricing.enterprise.extra1.text">Jälgi tulemuslikkust igal hetkel</p>
-              </div>
-            </div>
-
-            <div class="pricing-enterprise-item">
-              <img src="./assets/padlock.svg" alt="" class="pricing-enterprise-icon" />
-              <div>
-                <h4 data-i18n="pricing.enterprise.extra2.title">Turvaline andmehaldus</h4>
-                <p data-i18n="pricing.enterprise.extra2.text">Loo/seadista erinevaid kliendiprogramme</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="pricing-divider-short"></div>
-
-          <div class="pricing-custom">
-            <div class="pricing-custom-text">
-              <h4 data-i18n="pricing.enterprise.custom">Custom</h4>
-              <p data-i18n="pricing.enterprise.contact">Võta ühendust</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-
-
-
-
-    <!-- FAQ Section -->
-    <section id="faq" class="section faq-section reveal">
-      <div class="container faq-container">
-        <div class="faq-header">
-          <h2 data-i18n="faq.title">Korduma kippuvad küsimused (KKK)</h2>
+    <!-- FAQ -->
+    <section class="section section--surface reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="faq.title">Korduma kippuvad küsimused</h2>
         </div>
-        <div class="faq-accordion">
-          <!-- FAQ Item 1 -->
+        <div class="faq-grid">
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="faq.q1">Mis on Flowdesk?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a1">Flowdesk on pilvepõhine teenusehalduse tööriist, mis aitab ettevõtetel hallata oma tööd, automatiseerida töövooge ja parandada kliendirahulolu, seda kõike ühes kohas.</p>
-              </div>
-            </div>
+            <div class="faq-answer"><div class="faq-answer-content"><p data-i18n="faq.a1">Flowdesk on pilvepõhine teenusehalduse tööriist.</p></div></div>
           </article>
-
-          <!-- FAQ Item 2 -->
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="faq.q2">Kes saab Flowdeskist kasu?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a2">Flowdesk sobib kõikidele SME tüüpi teenusettevõtetele, kelle äri sisuks on pakkuda kliendile mingit teenust pakkuda. Remonditöökojad, müügi ja rendiettevõtted, puhastus ja iluteenindusettevõtted jne.</p>
-              </div>
-            </div>
+            <div class="faq-answer"><div class="faq-answer-content"><p data-i18n="faq.a2">Flowdesk sobib kõikidele SME tüüpi teenusettevõtetele.</p></div></div>
           </article>
-
-          <!-- FAQ Item 3 -->
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="faq.q3">Kas Flowdesk on pilvepõhine?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a3">Flowdesk on täielikult pilvepõhine, mis tähendab, et puudub vajadus tarkvara paigutamiseks, uuendused ning varundamine toimuvad automaatselt ning süsteemile pääseb turvaliselt ligi kõikjalt – nii lauaarvutist, läpakast kui mobiilist.</p>
-              </div>
-            </div>
+            <div class="faq-answer"><div class="faq-answer-content"><p data-i18n="faq.a3">Flowdesk on täielikult pilvepõhine.</p></div></div>
           </article>
-
-          <!-- FAQ Item 4 -->
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="faq.q4">Kas Flowdeski saab teiste tööriistadega integreerida?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <span class="faq-question-text" data-i18n="faq.q5">Kui turvaline on minu andmete hoiustamine?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a4">Jah! Flowdesk toetab integratsioone, kui neid on vaja, võimaldades hõlpsalt ühendada olemasolevate platvormidega. Soovi korral võta meiega ühendust: support@flowdesk.ee</p>
-              </div>
-            </div>
+            <div class="faq-answer"><div class="faq-answer-content"><p data-i18n="faq.a5">Flowdesk toetub kõikidele EU-nõuetele.</p></div></div>
           </article>
-
-          <!-- FAQ Item 5 -->
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="faq.q5">Kui turvaline on minu andmete hoiustamine Flowdeskis?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <span class="faq-question-text" data-i18n="faq.q10">Kuidas hinnakujundus töötab?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a5">Flowdesk toetub andmete hoiustamisel kõikidele EU-nõuetele ja direktiividele.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- FAQ Item 6 -->
-          <article class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="faq.q6">Kui kaua võtab kasutuselevõtt aega?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a6">Flowdeskiga alustamine on kiire ja lihtne, sisesta vajalikud andmed ja oledki valmis.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- FAQ Item 7 -->
-          <article class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="faq.q7">Kas Flowdeskil on tasuta prooviperiood?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a7">Flowdeskil tasuta prooviperioodi ei ole. Kuid saate tellimuse igal ajal lõpetada.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- FAQ Item 8 -->
-          <article class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="faq.q8">Millist tuge Flowdesk pakub?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a8">Flowdesk pakub 24/7 parimat tuge läbi vestluse ja e-posti.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- FAQ Item 9 -->
-          <article class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="faq.q9">Kas töölauda saab Flowdeskis kohandada?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a9">Jah! Kuigi oleme esmase seadistuse ära teinud, võimaldab Flowdesk kõike kiirelt ja lihtsalt kohandada.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- FAQ Item 10 -->
-          <article class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="faq.q10">Kuidas Flowdeski hinnakujundus töötab?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="faq.a10">Flowdesk pakub lihtsat hinnastamist. Valikus on täispakett, millele on võimalik hankida juurde moodulid ning enterprise ehk rätseplahenduspakett suurematele või keerukamate vajadustega ettevõtetele. Hinnad on läbipaistvad ja varjatud tasusid pole. Tellimust saab igal ajal muuta või lõpetada.</p>
-              </div>
-            </div>
+            <div class="faq-answer"><div class="faq-answer-content"><p data-i18n="faq.a10">Flowdesk pakub lihtsat hinnastamist.</p></div></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="get-started" class="section cta reveal dark">
-      <div class="cta-bg-decoration"></div>
-      <div class="container cta-inner">
-        <img src="./assets/contact-section-icon.svg" alt="" class="contact-image" />
+    <!-- Bottom CTA -->
+    <section class="cta-band">
+      <div class="container">
         <h2 data-i18n="ctaBottom.title">Alusta Flowdeski kasutamist juba täna</h2>
-        <p class="lead" data-i18n="ctaBottom.lead">Broneeringud, töökäsud, laoseis ja arved on ühes rahulikus kohas. Seadista minutitega, kutsu tiim ja töö läheb sujuvamalt.</p>
-        <form class="cta-form" id="cta-bottom" action="#" method="post" novalidate>
-          <input type="email" name="email" placeholder="Sinu email" aria-label="Email" required
-            data-i18n-placeholder="form.email" />
-          <button type="submit" class="btn btn--primary" data-i18n="ctaBottom.button">Proovi Flowdeski</button>
+        <p data-i18n="ctaBottom.lead">Broneeringud, töökäsud, laoseis ja arved on ühes rahulikus kohas.</p>
+        <form class="cta-form" action="#" method="post" novalidate>
+          <input type="email" name="email" placeholder="Sinu email" aria-label="Email" required data-i18n-placeholder="form.email" />
+          <button type="submit" class="btn btn--accent" data-i18n="cta.start">Proovi Flowdeski</button>
         </form>
       </div>
     </section>
@@ -606,33 +216,21 @@
     <div class="container footer-top">
       <div class="footer-left">
         <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />
-        <p class="footer-tagline" data-i18n="footer.tagline">Broneeringud, töölehed, laoseis ja analüütika - kõik ühes
-          kohas.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Broneeringud, töölehed, laoseis ja analüütika - kõik ühes kohas.</p>
       </div>
       <div class="footer-right">
         <a class="footer-contact" href="mailto:info@flowdesk.ee">
-          <span class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2 8 5 8-5"
-                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
+          <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2 8 5 8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span>info@flowdesk.ee</span>
         </a>
         <a class="footer-contact" href="tel:+37256861763">
-          <span class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M22 17.5v2a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3.1 18.5 18.5 0 0 1-6-6A19 19 0 0 1 2.4 4.1 2 2 0 0 1 4.3 2h2a2 2 0 0 1 2 1.7c.1.8.3 1.6.6 2.3a2 2 0 0 1-.4 2.1l-1 1a16 16 0 0 0 6 6l1-1a2 2 0 0 1 2.1-.4c.7.3 1.5.5 2.3.6A2 2 0 0 1 22 17.5z"
-                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
+          <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 17.5v2a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3.1 18.5 18.5 0 0 1-6-6A19 19 0 0 1 2.4 4.1 2 2 0 0 1 4.3 2h2a2 2 0 0 1 2 1.7c.1.8.3 1.6.6 2.3a2 2 0 0 1-.4 2.1l-1 1a16 16 0 0 0 6 6l1-1a2 2 0 0 1 2.1-.4c.7.3 1.5.5 2.3.6A2 2 0 0 1 22 17.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span>+372 5686 1763</span>
         </a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <div class="footer-copy">flowdesk 2025</div>
+      <div class="footer-copy">Flowdesk 2025</div>
     </div>
   </footer>
 

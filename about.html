@@ -9,9 +9,7 @@
     content="Built by Aigar Sild, owner of Kauplusrattapood.ee. The workshop management tool a shop owner built for shop owners." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,900&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="./assets/favv.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Flowdesk" />
@@ -32,43 +30,40 @@
 </head>
 
 <body data-page="about">
+  <!-- Header: logo left, nav center, CTA + lang + hamburger right -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="./index.html" class="logo">
+      <a href="./" class="logo">
         <img src="./assets/flowdesk.svg" alt="Flowdesk" class="logo-mark" />
       </a>
       <nav class="main-nav" aria-label="Primary">
         <ul id="nav-list">
           <li><a href="./features.html" data-i18n="nav.features">Funktsionaalsus</a></li>
           <li><a href="./pricing.html" data-i18n="nav.pricing">Hinnakiri</a></li>
-          <li><a href="./about.html" class="is-active" data-i18n="nav.about">Meist</a></li>
-          <li><a href="./demo.html" data-i18n="nav.demo">Broneeri demo</a></li>
+          <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
           <li class="nav-lang">
             <div class="lang-inline">
-              <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg"
-                  alt="" /></button>
-              <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg"
-                  alt="" /></button>
+              <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button>
+              <button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button>
             </div>
           </li>
         </ul>
       </nav>
       <div class="header-right">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
-          <span class="sr-only">Menu</span>
-          <span class="hamburger" aria-hidden="true"></span>
-        </button>
+        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <div class="lang-dropdown">
           <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
             <img class="flag" src="./assets/est.svg" alt="" />
           </button>
           <ul class="lang-menu" role="menu">
-            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag"
-                  src="./assets/est.svg" alt="" /></button></li>
-            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag"
-                  src="./assets/eng.svg" alt="" /></button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg" alt="" /></button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English"><img class="flag" src="./assets/eng.svg" alt="" /></button></li>
           </ul>
         </div>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only">Menu</span>
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -76,35 +71,44 @@
 
   <main>
     <!-- Page Hero -->
-    <section class="page-hero">
+    <section class="page-hero reveal">
       <div class="container">
         <h1 data-i18n="pages.about.hero.title">Ehitatud töökoja omaniku poolt, töökoja omanikele</h1>
       </div>
     </section>
 
     <!-- Story Section -->
-    <section class="section about-story reveal">
-      <div class="container about-story-inner">
+    <section class="story-section reveal">
+      <div class="container">
         <h2 data-i18n="pages.about.story.title">Lugu</h2>
         <p data-i18n="pages.about.story.p1">Ma olen Aigar. Juhin Tallinnas jalgratta töökoda nimega Kauplusrattapood. Mõned aastad tagasi oli mu töökoda segaduses. Tööd kirjutatud paberilipikutele. Kliendi andmed laiali WhatsAppi vestlustes. Unustasin remonditöid, kaotasin varuosade tellimused silmist ja veetsin õhtud paberimajandusega.</p>
         <p data-i18n="pages.about.story.p2">Otsisin tarkvara, mis aitaks, aga kõik oli kas liiga keeruline, liiga kallis või ehitatud tööstustele, millel polnud remonditöökojaga midagi pistmist. Nii hakkasin ise ehitama.</p>
         <p data-i18n="pages.about.story.p3">Flowdesk sai alguse lihtsast kanban-tahvlist jalgrattaremontide jälgimiseks. Siis tulid arved, ladu, kliendikaardid, broneeringud, analüütika. Iga funktsioon on olemas sellepärast, et mul oli seda enda töökojasse esmalt vaja.</p>
+      </div>
+    </section>
 
+    <!-- Proof Section -->
+    <section class="section section--surface about-proof reveal">
+      <div class="container">
         <h2 data-i18n="pages.about.proof.title">Tulemus</h2>
         <p data-i18n="pages.about.proof.p1">Pärast Flowdeski kasutuselevõttu Kauplusrattapoes kasvas meie käive 50 000 eurolt üle 100 000 euro. Mitte sellepärast, et saime üleöö rohkem kliente, vaid sest lõpetasime tööde kaotamise, hakkasime kõike jälgima ja saime lõpuks teha otsuseid päris numbrite põhjal.</p>
-        <a href="https://kauplusrattapood.ee" target="_blank" rel="noopener" class="about-proof-link" data-i18n="pages.about.proof.link">Vaata päris poodi: kauplusrattapood.ee</a>
+        <a href="https://kauplusrattapood.ee" target="_blank" rel="noopener" data-i18n="pages.about.proof.link">Vaata päris poodi: kauplusrattapood.ee</a>
+      </div>
+    </section>
 
+    <!-- Mission Section -->
+    <section class="mission-section reveal">
+      <div class="container">
         <h2 data-i18n="pages.about.mission.title">Missioon</h2>
         <p data-i18n="pages.about.mission.p1">Tahan tuua sama muutuse igasse remondi- ja teenindustöökotta. Sul ei peaks vaja olema IT-osakonda ega kuuekohalise eelarvega projekti, et korrastatud töökoda pidada. Flowdesk on ehitatud lihtsaks, praktiliseks ja taskukohaseks.</p>
       </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section class="section cta reveal dark">
-      <div class="cta-bg-decoration"></div>
-      <div class="container cta-inner">
+    <!-- Bottom CTA Band -->
+    <section class="cta-band reveal">
+      <div class="container">
         <h2 data-i18n="pages.about.cta.title">Lase mul näidata, mida Flowdesk su töökoja jaoks teha saab</h2>
-        <a href="./demo.html" class="btn btn--primary" data-i18n="pages.about.cta.button">Broneeri demo</a>
+        <a href="./demo.html" class="btn btn--accent" data-i18n="pages.about.cta.button">Broneeri demo</a>
       </div>
     </section>
   </main>
@@ -113,33 +117,21 @@
     <div class="container footer-top">
       <div class="footer-left">
         <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />
-        <p class="footer-tagline" data-i18n="footer.tagline">Broneeringud, töölehed, laoseis ja analüütika - kõik ühes
-          kohas.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Broneeringud, töölehed, laoseis ja analüütika - kõik ühes kohas.</p>
       </div>
       <div class="footer-right">
         <a class="footer-contact" href="mailto:info@flowdesk.ee">
-          <span class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2 8 5 8-5"
-                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
+          <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2 8 5 8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span>info@flowdesk.ee</span>
         </a>
         <a class="footer-contact" href="tel:+37256861763">
-          <span class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M22 17.5v2a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3.1 18.5 18.5 0 0 1-6-6A19 19 0 0 1 2.4 4.1 2 2 0 0 1 4.3 2h2a2 2 0 0 1 2 1.7c.1.8.3 1.6.6 2.3a2 2 0 0 1-.4 2.1l-1 1a16 16 0 0 0 6 6l1-1a2 2 0 0 1 2.1-.4c.7.3 1.5.5 2.3.6A2 2 0 0 1 22 17.5z"
-                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
+          <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 17.5v2a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3.1 18.5 18.5 0 0 1-6-6A19 19 0 0 1 2.4 4.1 2 2 0 0 1 4.3 2h2a2 2 0 0 1 2 1.7c.1.8.3 1.6.6 2.3a2 2 0 0 1-.4 2.1l-1 1a16 16 0 0 0 6 6l1-1a2 2 0 0 1 2.1-.4c.7.3 1.5.5 2.3.6A2 2 0 0 1 22 17.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span>+372 5686 1763</span>
         </a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <div class="footer-copy">flowdesk 2025</div>
+      <div class="footer-copy">Flowdesk 2025</div>
     </div>
   </footer>
 

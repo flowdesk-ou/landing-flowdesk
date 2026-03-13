@@ -9,8 +9,7 @@
     content="€75/month per location. Unlimited users, all features included. 14-day free trial, no credit card required." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,900&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="./assets/favv.svg" />
   <meta property="og:type" content="website" />
@@ -40,9 +39,8 @@
       <nav class="main-nav" aria-label="Primary">
         <ul id="nav-list">
           <li><a href="./features.html" data-i18n="nav.features">Funktsionaalsus</a></li>
-          <li><a href="./pricing.html" class="is-active" data-i18n="nav.pricing">Hinnakiri</a></li>
+          <li><a href="./pricing.html" data-i18n="nav.pricing">Hinnakiri</a></li>
           <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
-          <li><a href="./demo.html" data-i18n="nav.demo">Broneeri demo</a></li>
           <li class="nav-lang">
             <div class="lang-inline">
               <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg"
@@ -54,10 +52,7 @@
         </ul>
       </nav>
       <div class="header-right">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
-          <span class="sr-only">Menu</span>
-          <span class="hamburger" aria-hidden="true"></span>
-        </button>
+        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <div class="lang-dropdown">
           <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
             <img class="flag" src="./assets/est.svg" alt="" />
@@ -69,6 +64,10 @@
                   src="./assets/eng.svg" alt="" /></button></li>
           </ul>
         </div>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only">Menu</span>
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -84,72 +83,70 @@
     </section>
 
     <!-- Pricing Cards -->
-    <section class="section pricing-page-cards reveal">
+    <section class="section reveal">
       <div class="container">
-        <div class="pricing-page-cards-grid">
+        <div class="pricing-cards-grid">
           <!-- Standard Card -->
-          <article class="pricing-page-card is-featured">
+          <div class="pricing-card pricing-card--standard">
             <h3 data-i18n="pages.pricing.standard.title">Standard</h3>
-            <div class="pricing-page-price">
-              <span class="pricing-page-amount" data-i18n="pages.pricing.standard.price">€75</span>
-              <span class="pricing-page-period" data-i18n="pages.pricing.standard.period">/kuu asukoha kohta</span>
-            </div>
-            <ul class="pricing-page-features">
+            <div class="pricing-card-price" data-i18n="pages.pricing.standard.price">&euro;75</div>
+            <div class="pricing-card-period" data-i18n="pages.pricing.standard.period">/kuu asukoha kohta</div>
+            <ul class="features-list">
               <li data-i18n="pages.pricing.standard.f1">Kõik funktsioonid kaasas</li>
               <li data-i18n="pages.pricing.standard.f2">Piiramatu arv kasutajaid</li>
               <li data-i18n="pages.pricing.standard.f3">100 SMS/kuus kaasa arvatud</li>
-              <li data-i18n="pages.pricing.standard.f4">Lisa-SMS €0.10/tk</li>
+              <li data-i18n="pages.pricing.standard.f4">Lisa-SMS &euro;0.10/tk</li>
               <li data-i18n="pages.pricing.standard.f5">E-posti tugi</li>
               <li data-i18n="pages.pricing.standard.f6">14 päeva tasuta, kaarti pole vaja</li>
             </ul>
-            <a href="./demo.html" class="pricing-page-cta primary" data-i18n="pages.pricing.standard.cta">Broneeri demo</a>
-          </article>
+            <a href="./demo.html" class="btn btn--accent" data-i18n="pages.pricing.standard.cta">Broneeri demo</a>
+          </div>
 
           <!-- Enterprise Card -->
-          <article class="pricing-page-card">
+          <div class="pricing-card pricing-card--enterprise">
             <h3 data-i18n="pages.pricing.enterprise.title">Enterprise</h3>
-            <div class="pricing-page-price">
-              <span class="pricing-page-amount" data-i18n="pages.pricing.enterprise.price">Kohandatud</span>
-            </div>
-            <ul class="pricing-page-features">
+            <div class="pricing-card-price" data-i18n="pages.pricing.enterprise.price">Kohandatud</div>
+            <ul class="features-list">
               <li data-i18n="pages.pricing.enterprise.f1">Mitme asukoha haldus (5+)</li>
               <li data-i18n="pages.pricing.enterprise.f2">Prioriteetne tugi</li>
               <li data-i18n="pages.pricing.enterprise.f3">Kohandatud integratsioonid</li>
               <li data-i18n="pages.pricing.enterprise.f4">Eraldi onboarding</li>
               <li data-i18n="pages.pricing.enterprise.f5">SLA garantii</li>
             </ul>
-            <a href="mailto:info@flowdesk.ee" class="pricing-page-cta secondary" data-i18n="pages.pricing.enterprise.cta">Võta ühendust</a>
-          </article>
+            <a href="mailto:info@flowdesk.ee" class="btn btn--outline"
+              data-i18n="pages.pricing.enterprise.cta">Võta ühendust</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Value Reframe -->
-    <section class="section pricing-value reveal">
+    <section class="section section--surface reveal">
       <div class="container">
-        <h2 data-i18n="pages.pricing.value.title">Mida maksab sulle töökoja kaos?</h2>
-        <p data-i18n="pages.pricing.value.text">Üks ununenud remont siin, üks kaotatud klient seal. €75 on vähem kui ühe kaotatud töö hind.</p>
+        <div class="value-section">
+          <p class="value-quote" data-i18n="pages.pricing.value.text">Üks ununenud remont siin, üks kaotatud klient seal. &euro;75 on vähem kui ühe kaotatud töö hind.</p>
+        </div>
       </div>
     </section>
 
-    <!-- What's Included Grid -->
-    <section class="section pricing-includes reveal">
+    <!-- What's Included -->
+    <section class="section reveal">
       <div class="container">
         <h2 data-i18n="pages.pricing.includes.title">Kõik kaasas</h2>
-        <div class="pricing-includes-grid">
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i1">Töölehed ja kanban</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i2">Arved ja arveldamine</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i3">Laohaldus</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i4">Broneeringud ja kalender</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i5">Kliendibaas</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i6">Kliendiportaal</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i7">Analüütika ja aruandlus</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i8">SMS-teavitused</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i9">QR-koodi skaneerimine</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i10">Tiimihaldus</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i11">Vahetuste graafik</div>
-          <div class="pricing-includes-item" data-i18n="pages.pricing.includes.i12">Mitmekeelne (ET/EN)</div>
-        </div>
+        <ul class="includes-grid">
+          <li data-i18n="pages.pricing.includes.i1">Töölehed ja kanban</li>
+          <li data-i18n="pages.pricing.includes.i2">Arved ja arveldamine</li>
+          <li data-i18n="pages.pricing.includes.i3">Laohaldus</li>
+          <li data-i18n="pages.pricing.includes.i4">Broneeringud ja kalender</li>
+          <li data-i18n="pages.pricing.includes.i5">Kliendibaas</li>
+          <li data-i18n="pages.pricing.includes.i6">Kliendiportaal</li>
+          <li data-i18n="pages.pricing.includes.i7">Analüütika ja aruandlus</li>
+          <li data-i18n="pages.pricing.includes.i8">SMS-teavitused</li>
+          <li data-i18n="pages.pricing.includes.i9">QR-koodi skaneerimine</li>
+          <li data-i18n="pages.pricing.includes.i10">Tiimihaldus</li>
+          <li data-i18n="pages.pricing.includes.i11">Vahetuste graafik</li>
+          <li data-i18n="pages.pricing.includes.i12">Mitmekeelne (ET/EN)</li>
+        </ul>
       </div>
     </section>
 
@@ -164,13 +161,16 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q1">Mis on "asukoht"?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-content">
-                <p data-i18n="pages.pricing.faq.a1">Asukoht on üks füüsiline töökoda või poe aadress. Kui sul on kaks poodi eri kohtades, on see kaks asukohta.</p>
+                <p data-i18n="pages.pricing.faq.a1">Asukoht on üks füüsiline töökoda või poe aadress. Kui sul on kaks
+                  poodi eri kohtades, on see kaks asukohta.</p>
               </div>
             </div>
           </article>
@@ -179,13 +179,16 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q2">Kas saan igal ajal tühistada?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-content">
-                <p data-i18n="pages.pricing.faq.a2">Jah. Pikaajalisi lepinguid ei ole. Tühista tellimus, millal soovid, su andmed jäävad kättesaadavaks kuni arveldusperioodi lõpuni.</p>
+                <p data-i18n="pages.pricing.faq.a2">Jah. Pikaajalisi lepinguid ei ole. Tühista tellimus, millal soovid,
+                  su andmed jäävad kättesaadavaks kuni arveldusperioodi lõpuni.</p>
               </div>
             </div>
           </article>
@@ -193,14 +196,18 @@
           <!-- FAQ Item 3 -->
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="pages.pricing.faq.q3">Mis juhtub pärast 14-päevast prooviperioodi?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <span class="faq-question-text" data-i18n="pages.pricing.faq.q3">Mis juhtub pärast 14-päevast
+                prooviperioodi?</span>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-content">
-                <p data-i18n="pages.pricing.faq.a3">Vali, kas tellid edasi, või su konto peatub. Automaatseid makseid ei ole, krediitkaarti pole vaja ette anda.</p>
+                <p data-i18n="pages.pricing.faq.a3">Vali, kas tellid edasi, või su konto peatub. Automaatseid makseid
+                  ei ole, krediitkaarti pole vaja ette anda.</p>
               </div>
             </div>
           </article>
@@ -209,13 +216,16 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q4">Kuidas SMS arveldamine töötab?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-content">
-                <p data-i18n="pages.pricing.faq.a4">100 SMS kuus on kaasas. Iga lisa-SMS maksab €0.10. Kasutust näed seadetes.</p>
+                <p data-i18n="pages.pricing.faq.a4">100 SMS kuus on kaasas. Iga lisa-SMS maksab &euro;0.10. Kasutust
+                  näed seadetes.</p>
               </div>
             </div>
           </article>
@@ -224,13 +234,16 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q5">Kas mu andmed on turvalised?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-content">
-                <p data-i18n="pages.pricing.faq.a5">Su andmed on krüpteeritud ja hoitud turvalistes EU-põhistes andmebaasides. Regulaarsed varundused, täielik andmete eraldatus tööruumide vahel.</p>
+                <p data-i18n="pages.pricing.faq.a5">Su andmed on krüpteeritud ja hoitud turvalistes EU-põhistes
+                  andmebaasides. Regulaarsed varundused, täielik andmete eraldatus tööruumide vahel.</p>
               </div>
             </div>
           </article>
@@ -239,13 +252,16 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q6">Kas pean midagi paigaldama?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-content">
-                <p data-i18n="pages.pricing.faq.a6">Ei. Flowdesk töötab brauseris. Toimib arvutis, tahvlis ja telefonis.</p>
+                <p data-i18n="pages.pricing.faq.a6">Ei. Flowdesk töötab brauseris. Toimib arvutis, tahvlis ja
+                  telefonis.</p>
               </div>
             </div>
           </article>
@@ -254,13 +270,16 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q7">Mis keeltes Flowdesk töötab?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-content">
-                <p data-i18n="pages.pricing.faq.a7">Eesti ja inglise keeles. Nii liidese kui arvete keel on eraldi seadistatav.</p>
+                <p data-i18n="pages.pricing.faq.a7">Eesti ja inglise keeles. Nii liidese kui arvete keel on eraldi
+                  seadistatav.</p>
               </div>
             </div>
           </article>
@@ -268,12 +287,11 @@
       </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section class="section cta reveal dark">
-      <div class="cta-bg-decoration"></div>
+    <!-- Bottom CTA Band -->
+    <section class="cta-band reveal">
       <div class="container cta-inner">
         <h2 data-i18n="pages.pricing.bottomCta.title">Alusta 14-päevast tasuta prooviperioodi</h2>
-        <a href="./demo.html" class="btn btn--primary" data-i18n="pages.pricing.bottomCta.button">Broneeri demo</a>
+        <a href="./demo.html" class="btn btn--accent" data-i18n="pages.pricing.bottomCta.button">Broneeri demo</a>
       </div>
     </section>
   </main>

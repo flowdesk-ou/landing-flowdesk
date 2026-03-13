@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="./assets/favv.svg" />
   <meta property="og:type" content="website" />
@@ -29,7 +29,6 @@
     content="Book a free 15-minute demo. See how Flowdesk can organize your workshop." />
   <meta name="twitter:image" content="https://www.flowdesk.ee/assets/imga.png" />
   <link rel="stylesheet" href="./styles.css" />
-  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
 </head>
 
 <body data-page="demo">
@@ -43,7 +42,6 @@
           <li><a href="./features.html" data-i18n="nav.features">Funktsionaalsus</a></li>
           <li><a href="./pricing.html" data-i18n="nav.pricing">Hinnakiri</a></li>
           <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
-          <li><a href="./demo.html" class="is-active" data-i18n="nav.demo">Broneeri demo</a></li>
           <li class="nav-lang">
             <div class="lang-inline">
               <button class="lang-item" data-lang="et" aria-label="Eesti"><img class="flag" src="./assets/est.svg"
@@ -55,10 +53,7 @@
         </ul>
       </nav>
       <div class="header-right">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
-          <span class="sr-only">Menu</span>
-          <span class="hamburger" aria-hidden="true"></span>
-        </button>
+        <a href="./demo.html" class="header-cta" data-i18n="nav.demo">Broneeri demo</a>
         <div class="lang-dropdown">
           <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
             <img class="flag" src="./assets/est.svg" alt="" />
@@ -70,6 +65,10 @@
                   src="./assets/eng.svg" alt="" /></button></li>
           </ul>
         </div>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only">Menu</span>
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -84,36 +83,54 @@
       </div>
     </section>
 
-    <!-- Demo Content -->
-    <section class="section demo-content reveal">
+    <!-- Demo Layout: Expect + Calendly -->
+    <section class="section reveal">
       <div class="container">
-        <div class="demo-expect">
-          <h2 data-i18n="pages.demo.expect.title">Mida oodata</h2>
-          <ol class="demo-steps">
-            <li>
-              <span class="demo-step-number">1</span>
-              <span data-i18n="pages.demo.expect.step1">Vaatame su praegust töövoogu koos</span>
-            </li>
-            <li>
-              <span class="demo-step-number">2</span>
-              <span data-i18n="pages.demo.expect.step2">Näitan, kuidas Flowdesk seda lahendab</span>
-            </li>
-            <li>
-              <span class="demo-step-number">3</span>
-              <span data-i18n="pages.demo.expect.step3">Küsi mida tahad — survet ei ole</span>
-            </li>
-          </ol>
+        <div class="demo-layout">
+          <!-- Left: What to expect -->
+          <div class="demo-expect">
+            <h2 data-i18n="pages.demo.expect.title">Mida oodata</h2>
+            <div class="demo-steps">
+              <div class="demo-step">
+                <span class="demo-step-number">1</span>
+                <p data-i18n="pages.demo.expect.step1">Vaatame su praegust töövoogu koos</p>
+              </div>
+              <div class="demo-step">
+                <span class="demo-step-number">2</span>
+                <p data-i18n="pages.demo.expect.step2">Näitan, kuidas Flowdesk seda lahendab</p>
+              </div>
+              <div class="demo-step">
+                <span class="demo-step-number">3</span>
+                <p data-i18n="pages.demo.expect.step3">Küsi mida tahad — survet ei ole</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Calendly embed -->
+          <div class="demo-calendly">
+            <div class="calendly-inline-widget" data-url="https://calendly.com/aigarsild/30min"
+              style="min-width:280px;height:100%;"></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Calendly Inline Embed -->
-        <div class="demo-calendly" id="calendly-embed"></div>
-
-        <!-- Alternative Contact -->
-        <div class="demo-alt-contact">
+    <!-- Alternative Contact -->
+    <section class="section section--surface reveal">
+      <div class="container">
+        <div class="demo-alt">
           <h3 data-i18n="pages.demo.alt.title">Eelistad e-maili või telefoni?</h3>
           <p data-i18n="pages.demo.alt.text">Pole probleemi. Võta otse ühendust ja leiame sobiva aja.</p>
-          <a href="mailto:info@flowdesk.ee">info@flowdesk.ee</a> · <a href="tel:+37256861763">+372 5686 1763</a>
         </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section cta-band reveal">
+      <div class="container cta-inner">
+        <h2 data-i18n="pages.features.bottomCta.title">Vaata kõike päriselt</h2>
+        <p class="lead" data-i18n="pages.features.bottomCta.text">15-minutiline tutvustus, kohandatud su töökojale.</p>
+        <a href="./demo.html" class="btn btn--primary" data-i18n="pages.features.bottomCta.button">Broneeri demo</a>
       </div>
     </section>
   </main>
@@ -153,26 +170,7 @@
   </footer>
 
   <script src="./script.js"></script>
-  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <script>
-    function initCalendly() {
-      if (typeof Calendly !== 'undefined') {
-        Calendly.initInlineWidget({
-          url: 'https://calendly.com/aigarsild/30min',
-          parentElement: document.getElementById('calendly-embed'),
-          prefill: {},
-          utm: {}
-        });
-      } else {
-        setTimeout(initCalendly, 200);
-      }
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initCalendly);
-    } else {
-      initCalendly();
-    }
-  </script>
+  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 
 </html>
