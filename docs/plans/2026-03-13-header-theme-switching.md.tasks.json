@@ -1,0 +1,10 @@
+{
+  "planPath": "docs/plans/2026-03-13-header-theme-switching.md",
+  "tasks": [
+    {"id": 1, "subject": "Task 1: Add data-header-theme attributes to all HTML pages", "status": "pending"},
+    {"id": 2, "subject": "Task 2: Replace header-scrolled CSS with header-on-light/dark classes", "status": "pending", "blockedBy": [1]},
+    {"id": 3, "subject": "Task 3: Replace scroll listener with IntersectionObserver", "status": "pending", "blockedBy": [2]},
+    {"id": 4, "subject": "Task 4: Visual QA and edge case fixes", "status": "pending", "blockedBy": [3]}
+  ],
+  "lastUpdated": "2026-03-13T00:00:00Z"
+}
