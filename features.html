@@ -9,7 +9,7 @@
     content="Service tickets, inventory, receipts, bookings, analytics and more. See everything Flowdesk can do for your workshop." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="./assets/favv.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Flowdesk" />
@@ -71,182 +71,105 @@
 
   <main>
     <!-- Page Hero -->
-    <section class="page-hero" data-header-theme="light">
+    <section class="page-hero" data-header-theme="dark">
       <div class="container">
         <h1 data-i18n="pages.features.hero.title">Kõik, mida su töökoda vajab</h1>
         <p class="page-hero-subtitle" data-i18n="pages.features.hero.subtitle">Vastuvõtust arveni, üks platvorm teeb kõik ära.</p>
       </div>
     </section>
 
-    <!-- Sticky Sub-Nav -->
-    <nav class="features-subnav" aria-label="Feature sections">
-      <div class="container">
-        <a href="#tickets" data-i18n="pages.features.nav.tickets">Töölehed</a>
-        <a href="#receipts" data-i18n="pages.features.nav.receipts">Arved</a>
-        <a href="#inventory" data-i18n="pages.features.nav.inventory">Ladu</a>
-        <a href="#bookings" data-i18n="pages.features.nav.bookings">Broneeringud</a>
-        <a href="#customers" data-i18n="pages.features.nav.customers">Kliendid</a>
-        <a href="#team" data-i18n="pages.features.nav.team">Tiim</a>
-        <a href="#analytics" data-i18n="pages.features.nav.analytics">Analüütika</a>
-      </div>
-    </nav>
-
-    <!-- Section 1: Tickets — text left, image right, white bg (odd) -->
+    <!-- Spotlight 1: Tickets — stacked: text top, video bottom -->
     <section id="tickets" class="section reveal" data-header-theme="light">
       <div class="container">
-        <div class="feature-row">
-          <div class="feature-text">
-            <h3 data-i18n="pages.features.tickets.title">Iga töö jälgitud, mitte midagi ei unune</h3>
-            <p data-i18n="pages.features.tickets.text">Loo töölehed sekunditega. Lohista neid kanban-tahvlil vastavalt töö edenemisele. Kinnita prinditud QR-kviitung eseme külge, et iga tiimiliige saaks skannida ja kogu pilti näha.</p>
-            <div class="feature-bullets">
-              <span class="feature-bullet" data-i18n="pages.features.tickets.bullet1">Täielik vastuvõtuvorm kliendi ja seadme andmetega</span>
-              <span class="feature-bullet" data-i18n="pages.features.tickets.bullet2">Lohistatav kanban-tahvel kohandatavate tulpadega</span>
-              <span class="feature-bullet" data-i18n="pages.features.tickets.bullet3">QR-kood igal kviitungil kiireks mobiilseks otsinguks</span>
-              <span class="feature-bullet" data-i18n="pages.features.tickets.bullet4">Kommentaarid ja märkmed iga töölehe juures</span>
-              <span class="feature-bullet" data-i18n="pages.features.tickets.bullet5">Mehaaniku määramine ja töökoormuse ülevaade</span>
-              <span class="feature-bullet" data-i18n="pages.features.tickets.bullet6">Arhiveeri lõpetatud tööd, et tahvel oleks puhas</span>
-            </div>
+        <div class="feature-stacked">
+          <div class="feature-stacked-text">
+            <h3 data-i18n="pages.features.tickets.title">Iga töö jälgitud</h3>
+            <p data-i18n="pages.features.tickets.text">Loo töölehed sekunditega, lohista kanban-tahvlil vastavalt edenemisele.</p>
           </div>
-          <div class="feature-media">
-            <img src="./assets/worksh.svg" alt="Kanban board" loading="lazy" />
+          <div class="feature-media feature-media--screen feature-media--wide">
+            <img src="./assets/screen-back.svg" alt="" class="screen-back" aria-hidden="true" />
+            <video src="./assets/kanban2.mp4" autoplay muted loop playsinline class="feature-video" aria-label="Ticket workflow demo" tabindex="0" role="button"></video>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Receipts — image left, text right, surface bg (even) -->
-    <section id="receipts" class="section section--surface reveal" data-header-theme="light">
+    <!-- Spotlight 2: Customers — image left, text right -->
+    <section id="customers" class="section section--surface reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row feature-row--reverse">
           <div class="feature-text">
-            <h3 data-i18n="pages.features.receipts.title">Arved ja kviitungid, valmis klikkidega</h3>
-            <p data-i18n="pages.features.receipts.text">Koosta arved oma tootekataloogist. Prindi termoprinteriga või A4-le. Saada kliendile SMS, kui töö on valmis. Letimüük toimib ka ilma tööleheta.</p>
-            <div class="feature-bullets">
-              <span class="feature-bullet" data-i18n="pages.features.receipts.bullet1">Otsi ja lisa tooteid oma kataloogist</span>
-              <span class="feature-bullet" data-i18n="pages.features.receipts.bullet2">Termoprinter (80mm) ja A4 vormingud</span>
-              <span class="feature-bullet" data-i18n="pages.features.receipts.bullet3">Automaatne käibemaksu arvutus</span>
-              <span class="feature-bullet" data-i18n="pages.features.receipts.bullet4">SMS-teavitus kliendile ühe klikiga</span>
-              <span class="feature-bullet" data-i18n="pages.features.receipts.bullet5">Seo arved töölehtedega või müü eraldiseisvalt</span>
-              <span class="feature-bullet" data-i18n="pages.features.receipts.bullet6">Kinnita sageli kasutatavad tooted kiireks ligipääsuks</span>
-            </div>
+            <h3 data-i18n="pages.features.customers.title">Tunne oma kliente</h3>
+            <p data-i18n="pages.features.customers.text">Täielik teenuste ajalugu, kliendiportaal ja automaatsed kaardid — vähem kõnesid sulle.</p>
           </div>
-          <div class="feature-media">
-            <img src="./assets/ladu.svg" alt="Receipts and invoices" loading="lazy" />
+          <div class="feature-media feature-media--screen">
+            <video src="./assets/klient.mov" autoplay muted loop playsinline class="feature-video" aria-label="Customer management demo" tabindex="0" role="button"></video>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Inventory — text left, image right, white bg (odd) -->
-    <section id="inventory" class="section reveal" data-header-theme="light">
-      <div class="container">
-        <div class="feature-row">
-          <div class="feature-text">
-            <h3 data-i18n="pages.features.inventory.title">Laoseis, mis jälgib ennast ise</h3>
-            <p data-i18n="pages.features.inventory.text">Lisa tooted hindade, tarnijate ja triipkoodidega. Laoseis uueneb automaatselt, kui arve koostad. Saa töölaualt hoiatus, kui midagi otsa saab.</p>
-            <div class="feature-bullets">
-              <span class="feature-bullet" data-i18n="pages.features.inventory.bullet1">Tsentraalne toodete ja teenuste kataloog</span>
-              <span class="feature-bullet" data-i18n="pages.features.inventory.bullet2">Automaatne mahaarvamine arve koostamisel</span>
-              <span class="feature-bullet" data-i18n="pages.features.inventory.bullet3">Madala laoseisu hoiatused töölaual</span>
-              <span class="feature-bullet" data-i18n="pages.features.inventory.bullet4">Otsi nime, triipkoodi või märksõna järgi</span>
-              <span class="feature-bullet" data-i18n="pages.features.inventory.bullet5">Filtreeri tüübi, kategooria, tarnija, laoseisu järgi</span>
-              <span class="feature-bullet" data-i18n="pages.features.inventory.bullet6">Kategooriate haldus korrastatud kataloogi jaoks</span>
-            </div>
-          </div>
-          <div class="feature-media">
-            <img src="./assets/ladu.svg" alt="Inventory management" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Bookings — image left, text right, surface bg (even) -->
-    <section id="bookings" class="section section--surface reveal" data-header-theme="light">
-      <div class="container">
-        <div class="feature-row feature-row--reverse">
-          <div class="feature-text">
-            <h3 data-i18n="pages.features.bookings.title">Broneeringud, millest saavad tööd</h3>
-            <p data-i18n="pages.features.bookings.text">Planeeri hooldusajad kuupäeva, kellaaja ja kestusega. Kui klient saabub, muuda broneering tööleheks ühe klikiga. Kõik andmed kanduvad üle.</p>
-            <div class="feature-bullets">
-              <span class="feature-bullet" data-i18n="pages.features.bookings.bullet1">Kuupäeva, kellaaja ja kestuse valik</span>
-              <span class="feature-bullet" data-i18n="pages.features.bookings.bullet2">Kalendrivaade avatud ja broneeritud aegadega</span>
-              <span class="feature-bullet" data-i18n="pages.features.bookings.bullet3">Muuda broneering tööleheks ühe klikiga</span>
-              <span class="feature-bullet" data-i18n="pages.features.bookings.bullet4">Töömahu valik: väike, keskmine, suur</span>
-            </div>
-          </div>
-          <div class="feature-media">
-            <img src="./assets/dashb.svg" alt="Bookings calendar" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: Customers — text left, image right, white bg (odd) -->
-    <section id="customers" class="section reveal" data-header-theme="light">
-      <div class="container">
-        <div class="feature-row">
-          <div class="feature-text">
-            <h3 data-i18n="pages.features.customers.title">Tunne oma kliente, too nad tagasi</h3>
-            <p data-i18n="pages.features.customers.text">Iga klient saab kaardi koos täieliku teenuste ajalooga. Nad saavad ka ise sisse logida, et remondi seisu vaadata ja arveid alla laadida. Vähem telefonikõnesid sulle.</p>
-            <div class="feature-bullets">
-              <span class="feature-bullet" data-i18n="pages.features.customers.bullet1">Automaatne kliendi loomine vastuvõtul</span>
-              <span class="feature-bullet" data-i18n="pages.features.customers.bullet2">Täielik teenuste ajalugu kliendi kaupa</span>
-              <span class="feature-bullet" data-i18n="pages.features.customers.bullet3">Kliendiportaal remondi seisu jälgimisega</span>
-              <span class="feature-bullet" data-i18n="pages.features.customers.bullet4">Duplikaatide tuvastamine e-posti või nime järgi</span>
-              <span class="feature-bullet" data-i18n="pages.features.customers.bullet5">Turunduse nõusoleku jälgimine</span>
-            </div>
-          </div>
-          <div class="feature-media">
-            <img src="./assets/dashb.svg" alt="Customer management" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 6: Team — image left, text right, surface bg (even) -->
-    <section id="team" class="section section--surface reveal" data-header-theme="light">
-      <div class="container">
-        <div class="feature-row feature-row--reverse">
-          <div class="feature-text">
-            <h3 data-i18n="pages.features.team.title">Su tiim, korras</h3>
-            <p data-i18n="pages.features.team.text">Kutsu tiimiliikmeid, määra rolle, planeeri vahetusi. Igaüks näeb seda, mida peab, mitte rohkem. Jälgi, kes mida tegi ja kui palju teenis.</p>
-            <div class="feature-bullets">
-              <span class="feature-bullet" data-i18n="pages.features.team.bullet1">Neli rolli: Admin, Juht, Töötaja, Klient</span>
-              <span class="feature-bullet" data-i18n="pages.features.team.bullet2">Nädalane vahetuste graafik</span>
-              <span class="feature-bullet" data-i18n="pages.features.team.bullet3">Töölaud näitab, kes täna tööl on</span>
-              <span class="feature-bullet" data-i18n="pages.features.team.bullet4">Tulemuslikkuse jälgimine mehaaniku kaupa</span>
-            </div>
-          </div>
-          <div class="feature-media">
-            <img src="./assets/dashb.svg" alt="Team management" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 7: Analytics — text left, image right, white bg (odd) -->
+    <!-- Spotlight 3: Analytics — text left, image right -->
     <section id="analytics" class="section reveal" data-header-theme="light">
       <div class="container">
         <div class="feature-row">
           <div class="feature-text">
-            <h3 data-i18n="pages.features.analytics.title">Numbrid, mis aitavad otsustada</h3>
-            <p data-i18n="pages.features.analytics.text">Vaata käivet päeva, nädala või kuu kaupa. Jaota teenuse tüübi või tootemüügi järgi. Tea täpselt, kui palju iga mehaaniku teenis ja mitu tööd ta lõpetas.</p>
-            <div class="feature-bullets">
-              <span class="feature-bullet" data-i18n="pages.features.analytics.bullet1">Käive jälgimine: päeva, nädala, kuu kaupa</span>
-              <span class="feature-bullet" data-i18n="pages.features.analytics.bullet2">Teenuste ja toodete käive eraldi</span>
-              <span class="feature-bullet" data-i18n="pages.features.analytics.bullet3">Mehaaniku teenistus ja tööde arv</span>
-              <span class="feature-bullet" data-i18n="pages.features.analytics.bullet4">Prognoositav käive hetke järjekorrast</span>
-            </div>
+            <h3 data-i18n="pages.features.analytics.title">Numbrid, mis otsustavad</h3>
+            <p data-i18n="pages.features.analytics.text">Käive, tulemuslikkus ja prognoosid — päeva, nädala või kuu kaupa.</p>
           </div>
-          <div class="feature-media">
-            <img src="./assets/analyyt.svg" alt="Analytics dashboard" loading="lazy" />
+          <div class="feature-media feature-media--screen feature-media--wide">
+            <video src="./assets/analytics.mov" autoplay muted loop playsinline class="feature-video" aria-label="Analytics dashboard demo" tabindex="0" role="button"></video>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Spotlight 4: Invoicing — image left, text right -->
+    <section id="receipts" class="section section--surface reveal" data-header-theme="light">
+      <div class="container">
+        <div class="feature-row feature-row--reverse">
+          <div class="feature-text">
+            <h3 data-i18n="pages.features.receipts.title">Arved klikkidega</h3>
+            <p data-i18n="pages.features.receipts.text">Koosta arved kataloogist, prindi või saada SMS — valmis.</p>
+          </div>
+          <div class="feature-media feature-media--screen">
+            <video src="./assets/arved.mov" autoplay muted loop playsinline class="feature-video" aria-label="Invoicing demo" tabindex="0" role="button"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Feature Grid: Inventory, Bookings, Team -->
+    <section class="section reveal" data-header-theme="light">
+      <div class="container">
+        <div class="feature-grid">
+          <div class="feature-card">
+            <img src="./assets/ladu-icon.svg" alt="" class="feature-card-icon" />
+            <h4 data-i18n="pages.features.inventory.title">Ladu</h4>
+            <p data-i18n="pages.features.inventory.text">Laoseis uueneb automaatselt, hoiatused kui midagi otsa saab.</p>
+          </div>
+          <div class="feature-card">
+            <img src="./assets/icons/kiire seadsitada.svg" alt="" class="feature-card-icon" />
+            <h4 data-i18n="pages.features.bookings.title">Broneeringud</h4>
+            <p data-i18n="pages.features.bookings.text">Planeeri ajad, muuda broneering tööleheks ühe klikiga.</p>
+          </div>
+          <div class="feature-card">
+            <img src="./assets/icons/kliendi lojaalsus.svg" alt="" class="feature-card-icon" />
+            <h4 data-i18n="pages.features.team.title">Tiim</h4>
+            <p data-i18n="pages.features.team.text">Rollid, vahetused ja tulemuslikkus — igaüks näeb seda, mida peab.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Lightbox -->
+    <div class="video-lightbox" id="videoLightbox" aria-hidden="true" role="dialog" aria-label="Video preview">
+      <button class="video-lightbox-close" aria-label="Close">&times;</button>
+      <video class="video-lightbox-player" playsinline></video>
+    </div>
+
     <!-- Bottom CTA Band -->
-    <section class="cta-band reveal" data-header-theme="light">
+    <section class="cta-band reveal" data-header-theme="dark">
       <div class="container">
         <h2 data-i18n="pages.features.bottomCta.title">Vaata kõike päriselt</h2>
         <p data-i18n="pages.features.bottomCta.text">15-minutiline tutvustus, kohandatud su töökojale.</p>

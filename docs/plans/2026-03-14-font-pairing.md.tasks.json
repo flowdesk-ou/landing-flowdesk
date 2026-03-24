@@ -1,0 +1,13 @@
+{
+  "planPath": "docs/plans/2026-03-14-font-pairing.md",
+  "tasks": [
+    {"id": 0, "subject": "Task 0: Update Google Fonts imports in all HTML files", "status": "pending"},
+    {"id": 1, "subject": "Task 1: Update CSS — body font-family to Inter", "status": "pending", "blockedBy": [0]},
+    {"id": 2, "subject": "Task 2: Update CSS — heading font assignments", "status": "pending", "blockedBy": [1]},
+    {"id": 3, "subject": "Task 3: Update CSS — display elements keep Poppins", "status": "pending", "blockedBy": [2]},
+    {"id": 4, "subject": "Task 4: Update CSS — FAQ question weight adjustment", "status": "pending", "blockedBy": [2]},
+    {"id": 5, "subject": "Task 5: Audit remaining font-weight values for Inter compatibility", "status": "pending", "blockedBy": [3, 4]},
+    {"id": 6, "subject": "Task 6: Visual QA across all pages", "status": "pending", "blockedBy": [5]}
+  ],
+  "lastUpdated": "2026-03-14T00:00:00Z"
+}

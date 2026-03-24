@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowdesk Color Schemes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; background: #f0f2f5; padding: 40px 20px; }
+  h1 { text-align: center; font-size: 28px; color: #111; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #666; margin-bottom: 48px; font-size: 15px; }
+
+  .schemes { display: flex; gap: 32px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+
+  .scheme {
+    flex: 1; min-width: 340px; max-width: 380px;
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  .scheme.recommended { box-shadow: 0 4px 24px rgba(78,106,255,0.25); border: 2px solid #4E6AFF; }
+  .scheme-header { padding: 24px 24px 16px; }
+  .scheme-header h2 { font-size: 20px; font-weight: 700; }
+  .scheme-header p { font-size: 13px; color: #666; margin-top: 4px; }
+  .badge { display: inline-block; background: #4E6AFF; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
+
+  .swatches { display: flex; height: 120px; }
+  .swatch { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; }
+  .swatch span { font-size: 11px; font-weight: 600; padding: 3px 6px; border-radius: 4px; }
+  .swatch.light span { background: rgba(0,0,0,0.15); color: #fff; }
+  .swatch.dark span { background: rgba(255,255,255,0.2); color: #fff; }
+
+  .preview { padding: 24px; }
+  .preview-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: 12px; font-weight: 600; }
+
+  /* Mini preview components */
+  .mini-hero { border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 16px; }
+  .mini-hero h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .mini-hero p { font-size: 12px; opacity: 0.8; margin-bottom: 12px; }
+  .mini-btn { display: inline-block; padding: 8px 20px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; }
+
+  .mini-section { border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  .mini-section h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .mini-section p { font-size: 11px; line-height: 1.5; }
+
+  .mini-card { border-radius: 10px; padding: 16px; margin-bottom: 12px; border: 1px solid #eee; }
+  .mini-card .price { font-size: 28px; font-weight: 800; }
+  .mini-card .period { font-size: 11px; opacity: 0.6; }
+
+  .mini-nav { display: flex; gap: 12px; padding: 10px 16px; border-radius: 8px; margin-bottom: 16px; align-items: center; }
+  .mini-nav .logo { font-weight: 800; font-size: 14px; }
+  .mini-nav .links { font-size: 11px; margin-left: auto; display: flex; gap: 10px; }
+  .mini-nav .cta-nav { font-size: 10px; padding: 5px 12px; border-radius: 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>Flowdesk Color Schemes</h1>
+<p class="subtitle">Pick the palette that feels right for your brand. Each shown with swatches + mini page preview.</p>
+
+<div class="schemes">
+
+  <!-- OPTION A: Clean Blue -->
+  <div class="scheme recommended">
+    <div class="swatches">
+      <div class="swatch dark" style="background:#4E6AFF"><span>#4E6AFF</span></div>
+      <div class="swatch dark" style="background:#0F1629"><span>#0F1629</span></div>
+      <div class="swatch light" style="background:#F4F6FA"><span>#F4F6FA</span></div>
+      <div class="swatch dark" style="background:#10B981"><span>#10B981</span></div>
+      <div class="swatch light" style="background:#FFFFFF; border-right: 1px solid #eee"><span>#FFFFFF</span></div>
+    </div>
+    <div class="scheme-header">
+      <span class="badge">Recommended</span>
+      <h2>A. Clean Blue</h2>
+      <p>Professional trust. Blue signals reliability, green for CTAs that pop. Cool gray backgrounds keep it airy.</p>
+    </div>
+    <div class="preview">
+      <div class="preview-label">Preview</div>
+      <div class="mini-nav" style="background:#0F1629; color:#fff">
+        <div class="logo" style="color:#4E6AFF">Flowdesk</div>
+        <div class="links" style="color:rgba(255,255,255,0.7)">Features &nbsp; Pricing &nbsp; About</div>
+        <div class="cta-nav" style="background:#4E6AFF; color:#fff">Book a Demo</div>
+      </div>
+      <div class="mini-hero" style="background: linear-gradient(135deg, #0F1629 0%, #1a2440 50%, #4E6AFF 100%); color:#fff">
+        <h3>Kõik, mida su töökoda vajab</h3>
+        <p>Vastuvõtust arveni, üks platvorm teeb kõik ära.</p>
+        <span class="mini-btn" style="background:#10B981; color:#fff">Broneeri demo</span>
+      </div>
+      <div class="mini-section" style="background:#F4F6FA">
+        <h4 style="color:#0F1629">Iga töö jälgitud</h4>
+        <p style="color:#555">Loo töölehed sekunditega. Lohista neid kanban-tahvlil.</p>
+      </div>
+      <div class="mini-card" style="background:#fff">
+        <div class="price" style="color:#0F1629">€75</div>
+        <div class="period">/kuu asukoha kohta</div>
+        <div style="margin-top:8px"><span class="mini-btn" style="background:#4E6AFF; color:#fff">Broneeri demo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTION B: Warm Contrast -->
+  <div class="scheme">
+    <div class="swatches">
+      <div class="swatch dark" style="background:#2D3A8C"><span>#2D3A8C</span></div>
+      <div class="swatch dark" style="background:#4E7CFF"><span>#4E7CFF</span></div>
+      <div class="swatch light" style="background:#FBF8F4"><span>#FBF8F4</span></div>
+      <div class="swatch dark" style="background:#F59E0B"><span>#F59E0B</span></div>
+      <div class="swatch dark" style="background:#1A1A2E"><span>#1A1A2E</span></div>
+    </div>
+    <div class="scheme-header">
+      <h2>B. Warm Contrast</h2>
+      <p>Approachable energy. Warm cream backgrounds feel inviting, amber accents draw the eye to CTAs.</p>
+    </div>
+    <div class="preview">
+      <div class="preview-label">Preview</div>
+      <div class="mini-nav" style="background:#1A1A2E; color:#fff">
+        <div class="logo" style="color:#4E7CFF">Flowdesk</div>
+        <div class="links" style="color:rgba(255,255,255,0.7)">Features &nbsp; Pricing &nbsp; About</div>
+        <div class="cta-nav" style="background:#F59E0B; color:#1A1A2E">Book a Demo</div>
+      </div>
+      <div class="mini-hero" style="background: linear-gradient(135deg, #1A1A2E 0%, #2D3A8C 60%, #4E7CFF 100%); color:#fff">
+        <h3>Kõik, mida su töökoda vajab</h3>
+        <p>Vastuvõtust arveni, üks platvorm teeb kõik ära.</p>
+        <span class="mini-btn" style="background:#F59E0B; color:#1A1A2E">Broneeri demo</span>
+      </div>
+      <div class="mini-section" style="background:#FBF8F4">
+        <h4 style="color:#1A1A2E">Iga töö jälgitud</h4>
+        <p style="color:#555">Loo töölehed sekunditega. Lohista neid kanban-tahvlil.</p>
+      </div>
+      <div class="mini-card" style="background:#fff">
+        <div class="price" style="color:#2D3A8C">€75</div>
+        <div class="period">/kuu asukoha kohta</div>
+        <div style="margin-top:8px"><span class="mini-btn" style="background:#4E7CFF; color:#fff">Broneeri demo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTION C: Bold & Fresh -->
+  <div class="scheme">
+    <div class="swatches">
+      <div class="swatch dark" style="background:#3B5BFF"><span>#3B5BFF</span></div>
+      <div class="swatch dark" style="background:#111833"><span>#111833</span></div>
+      <div class="swatch light" style="background:#EEF2FF"><span>#EEF2FF</span></div>
+      <div class="swatch dark" style="background:#FF6B5A"><span>#FF6B5A</span></div>
+      <div class="swatch light" style="background:#FAFBFF; border-right: 1px solid #eee"><span>#FAFBFF</span></div>
+    </div>
+    <div class="scheme-header">
+      <h2>C. Bold & Fresh</h2>
+      <p>Modern SaaS energy. Coral accent is bold and memorable, ice-blue sections feel spacious and clean.</p>
+    </div>
+    <div class="preview">
+      <div class="preview-label">Preview</div>
+      <div class="mini-nav" style="background:#111833; color:#fff">
+        <div class="logo" style="color:#3B5BFF">Flowdesk</div>
+        <div class="links" style="color:rgba(255,255,255,0.7)">Features &nbsp; Pricing &nbsp; About</div>
+        <div class="cta-nav" style="background:#FF6B5A; color:#fff">Book a Demo</div>
+      </div>
+      <div class="mini-hero" style="background: linear-gradient(135deg, #111833 0%, #1a2445 50%, #3B5BFF 100%); color:#fff">
+        <h3>Kõik, mida su töökoda vajab</h3>
+        <p>Vastuvõtust arveni, üks platvorm teeb kõik ära.</p>
+        <span class="mini-btn" style="background:#FF6B5A; color:#fff">Broneeri demo</span>
+      </div>
+      <div class="mini-section" style="background:#EEF2FF">
+        <h4 style="color:#111833">Iga töö jälgitud</h4>
+        <p style="color:#555">Loo töölehed sekunditega. Lohista neid kanban-tahvlil.</p>
+      </div>
+      <div class="mini-card" style="background:#fff">
+        <div class="price" style="color:#111833">€75</div>
+        <div class="period">/kuu asukoha kohta</div>
+        <div style="margin-top:8px"><span class="mini-btn" style="background:#3B5BFF; color:#fff">Broneeri demo</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

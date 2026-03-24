@@ -1,4 +1,13 @@
 // ============================================
+// Randomize colorflow background position on each load
+// ============================================
+document.querySelectorAll('.cta-band, .page-hero').forEach(el => {
+  const x = Math.floor(Math.random() * 100);
+  const y = Math.floor(Math.random() * 100);
+  el.style.backgroundPosition = `${x}% ${y}%`;
+});
+
+// ============================================
 // Configuration
 // ============================================
 const BASE_PRICE = 15;
@@ -463,3 +472,68 @@ if (document.readyState === 'loading') {
 } else {
   initFAQAccordion();
 }
+
+// ============================================
+// Video Lightbox
+// ============================================
+(function initVideoLightbox() {
+  const lightbox = document.getElementById('videoLightbox');
+  if (!lightbox) return;
+
+  const player = lightbox.querySelector('.video-lightbox-player');
+  const closeBtn = lightbox.querySelector('.video-lightbox-close');
+
+  function openLightbox(src) {
+    player.src = src;
+    player.muted = false;
+    player.loop = true;
+    lightbox.classList.add('is-active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    player.play();
+    player.playbackRate = 1;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    player.pause();
+    player.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+
+  // Set 1x playback speed on all feature videos
+  document.querySelectorAll('.feature-video').forEach(function (video) {
+    video.playbackRate = 1;
+    video.addEventListener('ratechange', function () {
+      if (video.playbackRate !== 1) video.playbackRate = 1;
+    });
+  });
+
+  // Click on any .feature-video to open lightbox
+  document.querySelectorAll('.feature-video').forEach(function (video) {
+    video.addEventListener('click', function () {
+      openLightbox(video.src);
+    });
+    video.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(video.src);
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+
+  // Close on backdrop click
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-active')) {
+      closeLightbox();
+    }
+  });
+})();
