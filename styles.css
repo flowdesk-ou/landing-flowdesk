@@ -617,6 +617,26 @@ html.nav-open .nav-overlay {
   .nav-overlay { display: none; }
 }
 
+/* When nav is open — keep logo & hamburger white on dark glass */
+html.nav-open .site-header .hamburger,
+html.nav-open .site-header .hamburger::before,
+html.nav-open .site-header .hamburger::after {
+  background: var(--white);
+}
+html.nav-open .site-header .nav-toggle[aria-expanded="true"] .hamburger {
+  background: transparent;
+}
+html.nav-open .site-header .logo-mark {
+  filter: none;
+}
+/* Hide nav overlay when using fullscreen nav */
+html.nav-open .nav-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Lock scroll when nav is open */
+html.nav-open { overflow: hidden; }
+
 /* Language switcher */
 .nav-lang { display: none; }
 
@@ -729,20 +749,20 @@ html.nav-open .nav-overlay {
 /* Shared gradient mesh canvas */
 .mesh-canvas {
   position: absolute;
-  top: -20%;
+  top: -50%;
   left: -20%;
   width: 140%;
-  height: 140%;
+  height: 200%;
   z-index: 0;
   pointer-events: none;
 }
 
 .hero-bg-canvas {
   position: absolute;
-  top: -20%;
+  top: -50%;
   left: -20%;
   width: 140%;
-  height: 140%;
+  height: 200%;
   z-index: 0;
   pointer-events: none;
 }
@@ -1049,9 +1069,9 @@ html.nav-open .nav-overlay {
 }
 
 .feature-card-icon {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 20px;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 20px;
 }
 
 .feature-card-icon--sm {
@@ -1222,10 +1242,10 @@ html.nav-open .nav-overlay {
 /* Gradient mesh canvas background for proof section — oversized to hide dark edges */
 .proof-bg-canvas {
   position: absolute;
-  top: -20%;
-  left: -20%;
-  width: 140%;
-  height: 140%;
+  top: -50%;
+  left: -30%;
+  width: 160%;
+  height: 200%;
   z-index: 0;
   pointer-events: none;
 }
@@ -2454,45 +2474,111 @@ html.nav-open .nav-overlay {
   .section { padding: 64px 0; }
   .container { width: min(1200px, 92vw); }
 
-  /* Mobile nav */
+  /* Mobile nav — fullscreen dark glass overlay */
   .main-nav {
     position: fixed;
     top: 0;
-    right: 0;
-    bottom: 0;
-    width: 280px;
-    background: var(--white);
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    flex: none;
+    display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    padding: 80px 24px 32px;
-    transform: translateX(100%);
-    transition: transform 0.3s ease;
-    box-shadow: -4px 0 24px rgba(0,0,0,0.1);
-    z-index: 50;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 24px;
+    background: rgba(8, 12, 34, 1);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
   }
 
-  html.nav-open .main-nav { transform: translateX(0); }
+  html.nav-open .main-nav {
+    opacity: 1;
+    pointer-events: auto;
+  }
 
   .main-nav ul {
     flex-direction: column;
     gap: 4px;
+    align-items: center;
   }
 
+  /* Staggered entrance for each nav item */
+  .main-nav li {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition-delay: 0s;
+  }
+
+  html.nav-open .main-nav li:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.05s; }
+  html.nav-open .main-nav li:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.10s; }
+  html.nav-open .main-nav li:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.15s; }
+  html.nav-open .main-nav li:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.22s; }
+
   .main-nav a {
-    font-size: var(--text-base);
-    padding: 12px 16px;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    padding: 16px 32px;
+    border-radius: 12px;
+    color: var(--white);
+  }
+
+  /* Override header theme colors inside glass nav */
+  html.nav-open .site-header .main-nav a,
+  html.nav-open .site-header .main-nav a:hover,
+  html.nav-open .site-header .main-nav a.is-active {
+    color: var(--white);
+  }
+
+  .main-nav a:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .main-nav a.is-active {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.10);
   }
 
   .nav-lang {
     display: block;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    margin-top: 16px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 28px;
+  }
+
+  .nav-lang .lang-item {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .nav-lang .lang-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+  }
+
+  .nav-lang .lang-item.is-active {
+    color: var(--white);
+    opacity: 1;
   }
 
   .nav-toggle { display: block; }
   .header-cta { display: none; }
   .lang-dropdown { display: none; }
+
+  /* Header stays on top of fullscreen nav */
+  .site-header { z-index: 200; }
+  html.nav-open .site-header { background: transparent; }
+
+  /* Hamburger always right-aligned */
+  .header-right {
+    margin-left: auto;
+  }
 
   /* Hero responsive */
   .hero { min-height: auto; padding: calc(var(--header-h) + 48px) 20px 32px; }
@@ -2552,6 +2638,39 @@ html.nav-open .nav-overlay {
   .impact-grid { grid-template-columns: 1fr; }
   .feature-grid--4 { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr; gap: 32px; }
+
+  /* Buttons fullwidth with icon pushed to the right */
+  .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cta-contact-form .btn {
+    align-self: auto;
+  }
+
+  /* Form labels always left-aligned */
+  .form-field label {
+    text-align: left;
+  }
+
+  /* Icon boxes: center on mobile, consistent sizing */
+  .benefit-card {
+    text-align: center;
+  }
+  .benefit-icon {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Smooth gradient mesh on mobile — scale up so colors blend softly */
+  .mesh-canvas,
+  .hero-bg-canvas,
+  .proof-bg-canvas {
+    width: 300%;
+    height: 300%;
+    top: -100%;
+    left: -100%;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2564,7 +2683,8 @@ html.nav-open .nav-overlay {
 
   .hero-actions .btn {
     width: 100%;
-    max-width: 300px;
+    max-width: none;
+    justify-content: space-between;
   }
 
   .stats-grid { grid-template-columns: 1fr; gap: 24px; }

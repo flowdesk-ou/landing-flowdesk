@@ -297,9 +297,9 @@
       [w * 0.35, h * 0.42 + d2 * h],
     ], (c) => {
       const grad = c.createLinearGradient(0, h * 0.5, w * 0.6, h);
-      grad.addColorStop(0, '#0e1538');
-      grad.addColorStop(0.5, '#111a45');
-      grad.addColorStop(1, '#0c1232');
+      grad.addColorStop(0, '#141d4a');
+      grad.addColorStop(0.5, '#1a2558');
+      grad.addColorStop(1, '#141d4a');
       c.fillStyle = grad;
       c.fillRect(0, 0, w, h);
     }, blur);
@@ -316,7 +316,7 @@
       [w * 0.45, eY - h * 0.02 + d3 * h],
       [w * 0.72, eY - h * 0.08 + d1 * h],
     ], (c) => {
-      // Vertical: teal → white (same palette as hero) but lower opacity
+      // Vertical: teal → white — full intensity
       const vGrad = c.createLinearGradient(0, eY - h * 0.08, 0, h);
       vGrad.addColorStop(0, '#5ba39a');
       vGrad.addColorStop(0.1, '#78b8af');
@@ -327,22 +327,22 @@
       vGrad.addColorStop(0.9, '#ffffff');
       vGrad.addColorStop(1, '#ecf0f2');
       c.fillStyle = vGrad;
-      c.globalAlpha = 0.35;
+      c.globalAlpha = 0.65;
       c.fillRect(0, 0, w, h);
       c.globalAlpha = 1;
 
       // Horizontal: teal push on left (flipped from hero)
       const hGrad = c.createLinearGradient(0, 0, w, 0);
-      hGrad.addColorStop(0, 'rgba(130, 218, 210, 0.12)');
-      hGrad.addColorStop(0.25, 'rgba(155, 230, 222, 0.14)');
-      hGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.02)');
-      hGrad.addColorStop(0.8, 'rgba(170, 185, 195, 0.08)');
-      hGrad.addColorStop(1, 'rgba(85, 165, 158, 0.06)');
+      hGrad.addColorStop(0, 'rgba(130, 218, 210, 0.2)');
+      hGrad.addColorStop(0.25, 'rgba(155, 230, 222, 0.22)');
+      hGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.04)');
+      hGrad.addColorStop(0.8, 'rgba(170, 185, 195, 0.12)');
+      hGrad.addColorStop(1, 'rgba(85, 165, 158, 0.1)');
       c.fillStyle = hGrad;
       c.fillRect(0, 0, w, h);
     }, blur);
 
-    // PLANE: Lower-right darker area
+    // PLANE: Lower-right subtle depth
     softPlane([
       [w * 0.5, h * 1.1],
       [w * 1.15, h * 1.1],
@@ -350,49 +350,49 @@
       [w * (0.7 + d3), h * (0.78 + d1)],
     ], (c) => {
       const grad = c.createLinearGradient(w * 0.6, h, w, h * 0.7);
-      grad.addColorStop(0, 'rgba(6, 8, 22, 0.6)');
-      grad.addColorStop(0.6, 'rgba(8, 12, 28, 0.3)');
+      grad.addColorStop(0, 'rgba(6, 8, 22, 0.3)');
+      grad.addColorStop(0.6, 'rgba(8, 12, 28, 0.15)');
       grad.addColorStop(1, 'rgba(10, 14, 32, 0)');
       c.fillStyle = grad;
       c.fillRect(0, 0, w, h);
     }, blur * 0.8);
 
-    // Navy overlay — pushes everything darker, text reads easily
-    ctx.fillStyle = 'rgba(8, 12, 34, 0.55)';
+    // Navy overlay — minimal tint for text readability
+    ctx.fillStyle = 'rgba(8, 12, 34, 0.15)';
     ctx.fillRect(0, 0, w, h);
 
-    // GLOW: White focal point — right-center (reduced)
+    // GLOW: White focal point — right-center
     glow(ctx,
       w * (0.7 + d1 * 0.5), h * (0.48 + d2 * 0.5),
-      w * 0.2, h * 0.15,
+      w * 0.25, h * 0.2,
       [
-        [0, 'rgba(255, 255, 255, 0.35)'],
-        [0.25, 'rgba(252, 255, 253, 0.2)'],
-        [0.55, 'rgba(220, 240, 235, 0.08)'],
+        [0, 'rgba(255, 255, 255, 0.4)'],
+        [0.25, 'rgba(252, 255, 253, 0.25)'],
+        [0.55, 'rgba(220, 240, 235, 0.1)'],
         [1, 'rgba(8, 12, 34, 0)'],
       ],
       -0.15 + d3
     );
 
-    // GLOW: Bright teal — left-center (reduced)
+    // GLOW: Bright teal — left-center
     glow(ctx,
       w * (0.28 + d3), h * (0.55 + d4),
-      w * 0.28, h * 0.22,
+      w * 0.32, h * 0.26,
       [
-        [0, 'rgba(195, 248, 240, 0.2)'],
-        [0.25, 'rgba(150, 228, 218, 0.12)'],
-        [0.55, 'rgba(100, 190, 182, 0.04)'],
+        [0, 'rgba(195, 248, 240, 0.3)'],
+        [0.25, 'rgba(150, 228, 218, 0.18)'],
+        [0.55, 'rgba(100, 190, 182, 0.06)'],
         [1, 'rgba(8, 12, 34, 0)'],
       ],
       0.1
     );
 
-    // GLOW: Bottom white (reduced)
+    // GLOW: Bottom white
     glow(ctx,
       w * (0.55 + d1 * 0.3), h * 0.96,
       w * 0.55, h * 0.18,
       [
-        [0, 'rgba(255, 255, 255, 0.25)'],
+        [0, 'rgba(255, 255, 255, 0.3)'],
         [0.35, 'rgba(242, 248, 247, 0.12)'],
         [0.7, 'rgba(200, 218, 215, 0.04)'],
         [1, 'rgba(8, 12, 34, 0)'],

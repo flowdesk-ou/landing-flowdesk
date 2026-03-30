@@ -338,7 +338,13 @@
     "pages.demo.expect.step2": "I show you how Flowdesk handles it",
     "pages.demo.expect.step3": "Ask anything you want",
     "pages.demo.alt.title": "Prefer email or phone?",
-    "pages.demo.alt.text": "No problem. Reach out directly and we'll find a time that works."
+    "pages.demo.alt.text": "No problem. Reach out directly and we'll find a time that works.",
+    "pages.demo.contact.title": "Write to us directly",
+    "pages.demo.contact.text": "If the calendar doesn't work, briefly describe your workshop and we'll find a time.",
+    "pages.demo.contact.name": "Name",
+    "pages.demo.contact.email": "Email",
+    "pages.demo.contact.message": "Message",
+    "pages.demo.contact.send": "Send"
   },
   "et": {
     "nav.features": "Funktsionaalsus",
@@ -679,7 +685,13 @@
     "pages.demo.expect.step2": "Näitan, kuidas Flowdesk seda lahendab",
     "pages.demo.expect.step3": "Küsi mida tahad",
     "pages.demo.alt.title": "Eelistad e-maili või telefoni?",
-    "pages.demo.alt.text": "Pole probleemi. Võta otse ühendust ja leiame sobiva aja."
+    "pages.demo.alt.text": "Pole probleemi. Võta otse ühendust ja leiame sobiva aja.",
+    "pages.demo.contact.title": "Kirjuta meile otse",
+    "pages.demo.contact.text": "Kui kalender ei sobi, kirjelda lühidalt oma töökoda ja leiame aja.",
+    "pages.demo.contact.name": "Nimi",
+    "pages.demo.contact.email": "E-mail",
+    "pages.demo.contact.message": "Sõnum",
+    "pages.demo.contact.send": "Saada"
   }
 }
 
