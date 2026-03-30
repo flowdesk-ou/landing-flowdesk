@@ -1,0 +1,11 @@
+{
+  "planPath": "docs/plans/2026-03-25-about-page-redesign.md",
+  "tasks": [
+    {"id": 0, "subject": "Task 1: Update translations.json with all new About page keys", "status": "pending"},
+    {"id": 1, "subject": "Task 2: Rewrite about.html structure", "status": "pending", "blockedBy": [0]},
+    {"id": 2, "subject": "Task 3: Add new About page CSS — metrics bar and impact cards", "status": "pending", "blockedBy": [1]},
+    {"id": 3, "subject": "Task 4: Add responsive styles for new About page sections", "status": "pending", "blockedBy": [2]},
+    {"id": 4, "subject": "Task 5: Final review and cleanup", "status": "pending", "blockedBy": [3]}
+  ],
+  "lastUpdated": "2026-03-25T12:00:00Z"
+}

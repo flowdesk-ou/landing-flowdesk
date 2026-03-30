@@ -1,0 +1,14 @@
+{
+  "planPath": "docs/plans/2026-03-30-pricing-page-redesign.md",
+  "tasks": [
+    {"id": 1, "subject": "Task 1: Update Hero Section", "status": "pending"},
+    {"id": 2, "subject": "Task 2: Restructure Baas (Standard) Pricing Card", "status": "pending", "blockedBy": [1]},
+    {"id": 3, "subject": "Task 3: Restructure Enterprise Pricing Card", "status": "pending", "blockedBy": [1]},
+    {"id": 4, "subject": "Task 4: Add Stats Bar (Social Proof)", "status": "pending", "blockedBy": [2, 3]},
+    {"id": 5, "subject": "Task 5: Build Categorized Features Section", "status": "pending", "blockedBy": [4]},
+    {"id": 6, "subject": "Task 6: Expand Value Reframe Section", "status": "pending", "blockedBy": [5]},
+    {"id": 7, "subject": "Task 7: Reorder FAQ and Update Bottom CTA", "status": "pending", "blockedBy": [6]},
+    {"id": 8, "subject": "Task 8: Final Cleanup and Cross-Browser Check", "status": "pending", "blockedBy": [7]}
+  ],
+  "lastUpdated": "2026-03-30T00:00:00Z"
+}
