@@ -2224,6 +2224,7 @@ html.nav-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: 20px;
+  text-align: left;
 }
 
 .form-row {
@@ -2264,6 +2265,10 @@ html.nav-open { overflow: hidden; }
 
 .form-field textarea {
   resize: vertical;
+}
+
+.demo-contact-form .btn {
+  align-self: flex-end;
 }
 
 @media (max-width: 480px) {
