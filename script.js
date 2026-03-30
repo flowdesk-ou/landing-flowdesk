@@ -339,44 +339,7 @@ if (document.readyState === 'loading') {
   i18n.init();
 }
 
-// ============================================
-// Contact Form Handler
-// ============================================
-async function sendContactEmail(toEmail) {
-  const res = await fetch('./contact.php', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: toEmail })
-  });
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(text || `Contact error ${res.status}`);
-  }
-  return res.json();
-}
-
-async function handleSubmit(e) {
-  e.preventDefault();
-  const email = e.currentTarget.querySelector('input[type="email"]').value.trim();
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (!email || !emailRegex.test(email)) {
-    alert('Please enter a valid email.');
-    return;
-  }
-  try {
-    await sendContactEmail(email);
-    e.currentTarget.reset();
-    alert('Thanks! Please check your inbox for a confirmation.');
-  } catch (err) {
-    console.error('Contact form error:', err);
-    alert('Thanks! We\'ll reach out shortly.');
-  }
-}
-
-document.querySelectorAll('form').forEach((f) => {
-  f.addEventListener('submit', handleSubmit);
-});
+// Forms submit natively to contact.php — no JS interception needed.
 
 // ============================================
 // Dynamic Pricing Calculator

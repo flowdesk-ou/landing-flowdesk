@@ -71,6 +71,7 @@
   <main>
     <!-- Page Hero -->
     <section class="page-hero" data-header-theme="dark">
+      <canvas class="mesh-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <h1 data-i18n="pages.demo.hero.title">Vaata Flowdeski töös</h1>
         <p data-i18n="pages.demo.hero.subtitle">15 minutit, mis võivad muuta su töökoja tööd</p>
@@ -95,7 +96,7 @@
               </div>
               <div class="demo-step">
                 <span class="demo-step-number">3</span>
-                <p data-i18n="pages.demo.expect.step3">Küsi mida tahad — survet ei ole</p>
+                <p data-i18n="pages.demo.expect.step3">Küsi mida tahad</p>
               </div>
             </div>
           </div>
@@ -103,28 +104,36 @@
           <!-- Right: Calendly embed -->
           <div class="demo-calendly">
             <div class="calendly-inline-widget" data-url="https://calendly.com/aigarsild/30min"
-              style="min-width:280px;height:100%;"></div>
+              style="min-width:280px;height:700px;"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Alternative Contact -->
+    <!-- Contact Form -->
     <section class="section section--surface reveal" data-header-theme="light">
       <div class="container">
-        <div class="demo-alt">
-          <h3 data-i18n="pages.demo.alt.title">Eelistad e-maili või telefoni?</h3>
-          <p data-i18n="pages.demo.alt.text">Pole probleemi. Võta otse ühendust ja leiame sobiva aja.</p>
+        <div class="demo-contact">
+          <h2 data-i18n="pages.demo.contact.title">Kirjuta meile otse</h2>
+          <p data-i18n="pages.demo.contact.text">Kui kalender ei sobi, kirjelda lühidalt oma töökoda ja leiame aja.</p>
+          <form class="demo-contact-form" action="./contact.php" method="POST">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name" data-i18n="pages.demo.contact.name">Nimi</label>
+                <input type="text" id="contact-name" name="name" required />
+              </div>
+              <div class="form-field">
+                <label for="contact-email" data-i18n="pages.demo.contact.email">E-mail</label>
+                <input type="email" id="contact-email" name="email" required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="contact-message" data-i18n="pages.demo.contact.message">Sõnum</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Nt. rattapood, 3 inimest, tahaks näha lao ja arvete poolt"></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary" data-i18n="pages.demo.contact.send">Saada</button>
+          </form>
         </div>
-      </div>
-    </section>
-
-    <!-- Bottom CTA -->
-    <section class="section cta-band reveal" data-header-theme="dark">
-      <div class="container cta-inner">
-        <h2 data-i18n="pages.features.bottomCta.title">Vaata kõike päriselt</h2>
-        <p class="lead" data-i18n="pages.features.bottomCta.text">15-minutiline tutvustus, kohandatud su töökojale.</p>
-        <a href="./demo.html" class="btn btn--primary" data-i18n="pages.features.bottomCta.button">Broneeri demo</a>
       </div>
     </section>
   </main>
@@ -163,6 +172,7 @@
     </div>
   </footer>
 
+  <script src="./gradient-mesh.js"></script>
   <script src="./script.js"></script>
   <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>

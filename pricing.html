@@ -71,9 +71,10 @@
   <main>
     <!-- Page Hero -->
     <section class="page-hero" data-header-theme="dark">
+      <canvas class="mesh-canvas" aria-hidden="true"></canvas>
       <div class="container">
-        <h1 data-i18n="pages.pricing.hero.title">Lihtne hinnakiri. Üllatusi ei ole.</h1>
-        <p data-i18n="pages.pricing.hero.subtitle">Üks kindel hind asukoha kohta. Kõik kaasas.</p>
+        <h1 data-i18n="pages.pricing.hero.title">Üks hind. Kõik kaasas.</h1>
+        <p data-i18n="pages.pricing.hero.subtitle">Pole kasutajapõhiseid tasusid ega peidetud lisakulusid. €75/kuu asukoha kohta.</p>
       </div>
     </section>
 
@@ -81,67 +82,157 @@
     <section class="section reveal" data-header-theme="light">
       <div class="container">
         <div class="pricing-cards-grid">
-          <!-- Standard Card -->
+          <!-- Baas Card -->
           <div class="pricing-card pricing-card--standard">
-            <h3 data-i18n="pages.pricing.standard.title">Standard</h3>
-            <div class="pricing-card-price" data-i18n="pages.pricing.standard.price">&euro;75</div>
+            <div class="pricing-card-header">
+              <h3 data-i18n="pages.pricing.standard.title">Baas</h3>
+              <span class="pricing-badge" data-i18n="pages.pricing.standard.badge">14 päeva tasuta</span>
+            </div>
+            <p class="pricing-card-subtitle" data-i18n="pages.pricing.standard.subtitle">Kõik-ühes töökoja ja müügi haldus – valmis skaleerimiseks.</p>
+            <div class="pricing-card-price">&euro;75</div>
             <div class="pricing-card-period" data-i18n="pages.pricing.standard.period">/kuu asukoha kohta</div>
             <ul class="features-list">
-              <li data-i18n="pages.pricing.standard.f1">Kõik funktsioonid kaasas</li>
-              <li data-i18n="pages.pricing.standard.f2">Piiramatu arv kasutajaid</li>
-              <li data-i18n="pages.pricing.standard.f3">100 SMS/kuus kaasa arvatud</li>
-              <li data-i18n="pages.pricing.standard.f4">Lisa-SMS &euro;0.10/tk</li>
-              <li data-i18n="pages.pricing.standard.f5">E-posti tugi</li>
-              <li data-i18n="pages.pricing.standard.f6">14 päeva tasuta, kaarti pole vaja</li>
+              <li><strong data-i18n="pages.pricing.standard.f1name">Töökoja haldus</strong> <span data-i18n="pages.pricing.standard.f1desc">(kanban, töölehed, staatused, vastutaja/töölised)</span></li>
+              <li><strong data-i18n="pages.pricing.standard.f2name">Kliendid ja ajalugu</strong> <span data-i18n="pages.pricing.standard.f2desc">(varasemad tööd, märkmed)</span></li>
+              <li><strong data-i18n="pages.pricing.standard.f3name">Pakkumised, kviitungid/arved</strong></li>
+              <li><strong data-i18n="pages.pricing.standard.f4name">Lao- ja tootearvestus</strong> <span data-i18n="pages.pricing.standard.f4desc">(laoseis, liikumised, müük)</span></li>
+              <li><strong data-i18n="pages.pricing.standard.f5name">Planeerimine ja koormuse ülevaade</strong> <span data-i18n="pages.pricing.standard.f5desc">(tööde maht, tiimi võimekus)</span></li>
+              <li><strong data-i18n="pages.pricing.standard.f6name">Rollid ja õigused + tegevuslogi</strong></li>
+              <li><strong data-i18n="pages.pricing.standard.f7name">Teavitused ja automaatsed olekumuutused</strong> <span data-i18n="pages.pricing.standard.f7desc">(nt "valmis", "ootab varuosa")</span></li>
+              <li><strong data-i18n="pages.pricing.standard.f8name">Ärianalüütika</strong> <span data-i18n="pages.pricing.standard.f8desc">(jälgi tulemuslikkust igal hetkel)</span></li>
+              <li><strong data-i18n="pages.pricing.standard.f9name">Kliendibaas</strong> <span data-i18n="pages.pricing.standard.f9desc">(loo/seadista erinevaid kliendiprogramme)</span></li>
+              <li><strong data-i18n="pages.pricing.standard.f10name">Lojaalsusprogramm</strong> <span data-i18n="pages.pricing.standard.f10desc">(loo/seadista lojaalsusprogramme)</span></li>
             </ul>
+            <p class="pricing-card-vat" data-i18n="pages.pricing.standard.vat">Hinnale lisandub käibemaks</p>
             <a href="./demo.html" class="btn btn--accent" data-i18n="pages.pricing.standard.cta">Broneeri demo</a>
           </div>
 
           <!-- Enterprise Card -->
           <div class="pricing-card pricing-card--enterprise">
-            <h3 data-i18n="pages.pricing.enterprise.title">Enterprise</h3>
-            <div class="pricing-card-price" data-i18n="pages.pricing.enterprise.price">Kohandatud</div>
+            <div class="pricing-card-header">
+              <h3 data-i18n="pages.pricing.enterprise.title">Enterprise</h3>
+            </div>
+            <p class="pricing-card-subtitle" data-i18n="pages.pricing.enterprise.desc">Säilita kasumlikkus ka kasvades, tänu detailsele protsessikontrollile ja paindlikele, edasijõudnud kohandamisvõimalustele.</p>
+
+            <div class="enterprise-divider"></div>
+
+            <p class="enterprise-audience" data-i18n="pages.pricing.enterprise.audience">Suurematele tiimidele ja keerukamatele protsessidele.</p>
+
+            <p class="enterprise-includes-label" data-i18n="pages.pricing.enterprise.includesLabel">Kõik Baas plaanis, lisaks:</p>
             <ul class="features-list">
-              <li data-i18n="pages.pricing.enterprise.f1">Mitme asukoha haldus (5+)</li>
-              <li data-i18n="pages.pricing.enterprise.f2">Prioriteetne tugi</li>
-              <li data-i18n="pages.pricing.enterprise.f3">Kohandatud integratsioonid</li>
-              <li data-i18n="pages.pricing.enterprise.f4">Eraldi onboarding</li>
-              <li data-i18n="pages.pricing.enterprise.f5">SLA garantii</li>
+              <li data-i18n="pages.pricing.enterprise.f1">Mitme filiaali / mitme üksuse haldus</li>
+              <li data-i18n="pages.pricing.enterprise.f2">SSO (Single Sign-On), kasutajate provisioning</li>
+              <li data-i18n="pages.pricing.enterprise.f3">Kohandatud integratsioonid ja erilahendused (raamatupidamine, POS, e-pood jne)</li>
+              <li data-i18n="pages.pricing.enterprise.f4">SLA, prioriteetne tugi, eraldi onboarding ja koolitus</li>
+              <li data-i18n="pages.pricing.enterprise.f5">Täiendavad turva- ja vastavusnõuded (auditid, poliitikad)</li>
             </ul>
-            <a href="mailto:info@flowdesk.ee" class="btn btn--outline"
-              data-i18n="pages.pricing.enterprise.cta">Võta ühendust</a>
+
+            <p class="enterprise-highlight" data-i18n="pages.pricing.enterprise.highlight">Selle valikuga saab töötukassa toetust</p>
+
+            <div class="enterprise-divider"></div>
+
+            <div class="enterprise-features-row">
+              <div class="enterprise-feature-block">
+                <img src="./assets/icons/pilvepohine.svg" alt="" class="enterprise-feature-icon" aria-hidden="true" />
+                <div>
+                  <strong data-i18n="pages.pricing.enterprise.block1title">Eraldatud pilvepõhine andmebaas</strong>
+                  <p data-i18n="pages.pricing.enterprise.block1desc">Jälgi tulemuslikkust igal hetkel</p>
+                </div>
+              </div>
+              <div class="enterprise-feature-block">
+                <img src="./assets/icons/turvaline.svg" alt="" class="enterprise-feature-icon" aria-hidden="true" />
+                <div>
+                  <strong data-i18n="pages.pricing.enterprise.block2title">Turvaline andmehaldus</strong>
+                  <p data-i18n="pages.pricing.enterprise.block2desc">Loo/seadista erinevaid kliendiprogramme</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="enterprise-divider"></div>
+
+            <div class="enterprise-price-block">
+              <div class="pricing-card-price" data-i18n="pages.pricing.enterprise.price">Custom</div>
+              <a href="mailto:info@flowdesk.ee" class="btn btn--outline" data-i18n="pages.pricing.enterprise.cta">Võta ühendust</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Value Reframe -->
-    <section class="section section--surface reveal" data-header-theme="light">
+    <!-- Stats Bar -->
+    <section class="section section--surface stats-bar reveal" data-header-theme="light">
       <div class="container">
-        <div class="value-section">
-          <p class="value-quote" data-i18n="pages.pricing.value.text">Üks ununenud remont siin, üks kaotatud klient seal. &euro;75 on vähem kui ühe kaotatud töö hind.</p>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label" data-i18n="pages.pricing.stats.jobs">töötellimust täidetud</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100 000&euro;+</span>
+            <span class="stat-label" data-i18n="pages.pricing.stats.revenue">käive läbi Flowdeski</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label" data-i18n="pages.pricing.stats.customers">klienti hallatud</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- What's Included -->
+    <!-- What's Included — Checklist -->
     <section class="section reveal" data-header-theme="light">
       <div class="container">
         <h2 data-i18n="pages.pricing.includes.title">Kõik kaasas</h2>
-        <ul class="includes-grid">
-          <li data-i18n="pages.pricing.includes.i1">Töölehed ja kanban</li>
-          <li data-i18n="pages.pricing.includes.i2">Arved ja arveldamine</li>
-          <li data-i18n="pages.pricing.includes.i3">Laohaldus</li>
-          <li data-i18n="pages.pricing.includes.i4">Broneeringud ja kalender</li>
-          <li data-i18n="pages.pricing.includes.i5">Kliendibaas</li>
-          <li data-i18n="pages.pricing.includes.i6">Kliendiportaal</li>
-          <li data-i18n="pages.pricing.includes.i7">Analüütika ja aruandlus</li>
-          <li data-i18n="pages.pricing.includes.i8">SMS-teavitused</li>
-          <li data-i18n="pages.pricing.includes.i9">QR-koodi skaneerimine</li>
-          <li data-i18n="pages.pricing.includes.i10">Tiimihaldus</li>
-          <li data-i18n="pages.pricing.includes.i11">Vahetuste graafik</li>
-          <li data-i18n="pages.pricing.includes.i12">Mitmekeelne (ET/EN)</li>
-        </ul>
+        <div class="includes-checklist">
+          <span class="includes-category" data-i18n="pages.pricing.cat1.label">Töökorraldus</span>
+          <ul class="includes-list">
+            <li data-i18n="pages.pricing.cat1.f1title">Töölehed ja kanban</li>
+            <li data-i18n="pages.pricing.cat1.f2title">Tiimihaldus</li>
+            <li data-i18n="pages.pricing.cat1.f3title">Vahetuste graafik</li>
+            <li data-i18n="pages.pricing.cat1.f4title">Broneeringud ja kalender</li>
+          </ul>
+          <span class="includes-category" data-i18n="pages.pricing.cat2.label">Kliendid ja suhtlus</span>
+          <ul class="includes-list">
+            <li data-i18n="pages.pricing.cat2.f1title">Kliendibaas</li>
+            <li data-i18n="pages.pricing.cat2.f2title">Kliendiportaal</li>
+            <li data-i18n="pages.pricing.cat2.f3title">SMS-teavitused</li>
+          </ul>
+          <span class="includes-category" data-i18n="pages.pricing.cat3.label">Raha ja laoseis</span>
+          <ul class="includes-list">
+            <li data-i18n="pages.pricing.cat3.f1title">Arved ja arveldamine</li>
+            <li data-i18n="pages.pricing.cat3.f2title">Laohaldus</li>
+            <li data-i18n="pages.pricing.cat3.f3title">Analüütika ja aruandlus</li>
+          </ul>
+          <span class="includes-category" data-i18n="pages.pricing.cat4.label">Muu</span>
+          <ul class="includes-list">
+            <li data-i18n="pages.pricing.cat4.f1title">QR-koodi skaneerimine</li>
+            <li data-i18n="pages.pricing.cat4.f2title">Mitmekeelne (ET/EN)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Reframe: Without vs. With -->
+    <section class="section section--surface reveal" data-header-theme="light">
+      <div class="container">
+        <div class="value-comparison">
+          <div class="value-col value-col--without">
+            <h3 data-i18n="pages.pricing.value.withoutTitle">Ilma Flowdeskita</h3>
+            <ul>
+              <li data-i18n="pages.pricing.value.without1">Unustatud remont = kaotatud tulu</li>
+              <li data-i18n="pages.pricing.value.without2">Excel + paber + WhatsApp + eraldi arved</li>
+              <li data-i18n="pages.pricing.value.without3">Iga lisakasutaja = lisakulu</li>
+            </ul>
+          </div>
+          <div class="value-col value-col--with">
+            <h3 data-i18n="pages.pricing.value.withTitle">Flowdeskiga</h3>
+            <ul>
+              <li data-i18n="pages.pricing.value.with1">Iga töö jälgitud, midagi ei unune</li>
+              <li data-i18n="pages.pricing.value.with2">Kõik ühes kohas, €75/kuu</li>
+              <li data-i18n="pages.pricing.value.with3">Piiramatu arv kasutajaid, tasuta</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -152,25 +243,7 @@
           <h2 data-i18n="pages.pricing.faq.title">Küsimused hindade kohta</h2>
         </div>
         <div class="faq-accordion">
-          <!-- FAQ Item 1 -->
-          <article class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span class="faq-question-text" data-i18n="pages.pricing.faq.q1">Mis on "asukoht"?</span>
-              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-content">
-                <p data-i18n="pages.pricing.faq.a1">Asukoht on üks füüsiline töökoda või poe aadress. Kui sul on kaks
-                  poodi eri kohtades, on see kaks asukohta.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- FAQ Item 2 -->
+          <!-- FAQ: Cancel anytime (conversion blocker #1) -->
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q2">Kas saan igal ajal tühistada?</span>
@@ -188,7 +261,7 @@
             </div>
           </article>
 
-          <!-- FAQ Item 3 -->
+          <!-- FAQ: After trial (conversion blocker #2) -->
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q3">Mis juhtub pärast 14-päevast
@@ -207,7 +280,25 @@
             </div>
           </article>
 
-          <!-- FAQ Item 4 -->
+          <!-- FAQ: What is a location -->
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span class="faq-question-text" data-i18n="pages.pricing.faq.q1">Mis on "asukoht"?</span>
+              <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p data-i18n="pages.pricing.faq.a1">Asukoht on üks füüsiline töökoda või poe aadress. Kui sul on kaks
+                  poodi eri kohtades, on see kaks asukohta.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- FAQ: SMS billing -->
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span class="faq-question-text" data-i18n="pages.pricing.faq.q4">Kuidas SMS arveldamine töötab?</span>
@@ -284,9 +375,11 @@
 
     <!-- Bottom CTA Band -->
     <section class="cta-band reveal" data-header-theme="dark">
+      <canvas class="mesh-canvas" aria-hidden="true"></canvas>
       <div class="container cta-inner">
         <h2 data-i18n="pages.pricing.bottomCta.title">Alusta 14-päevast tasuta prooviperioodi</h2>
         <a href="./demo.html" class="btn btn--accent" data-i18n="pages.pricing.bottomCta.button">Broneeri demo</a>
+        <p class="cta-reassurance" data-i18n="pages.pricing.bottomCta.reassurance">Krediitkaarti pole vaja. Tühista igal ajal.</p>
       </div>
     </section>
   </main>
@@ -325,6 +418,7 @@
     </div>
   </footer>
 
+  <script src="./gradient-mesh.js"></script>
   <script src="./script.js"></script>
 </body>
 

@@ -72,6 +72,7 @@
   <main>
     <!-- Page Hero -->
     <section class="page-hero" data-header-theme="dark">
+      <canvas class="mesh-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <h1 data-i18n="pages.features.hero.title">Kõik, mida su töökoda vajab</h1>
         <p class="page-hero-subtitle" data-i18n="pages.features.hero.subtitle">Vastuvõtust arveni, üks platvorm teeb kõik ära.</p>
@@ -88,7 +89,10 @@
           </div>
           <div class="feature-media feature-media--screen feature-media--wide">
             <img src="./assets/screen-back.svg" alt="" class="screen-back" aria-hidden="true" />
-            <video src="./assets/kanban2.mp4" autoplay muted loop playsinline class="feature-video" aria-label="Ticket workflow demo" tabindex="0" role="button"></video>
+            <video autoplay muted loop playsinline class="feature-video" aria-label="Ticket workflow demo" tabindex="0" role="button">
+              <source src="./assets/kanban2.webm" type="video/webm" />
+              <source src="./assets/kanban2.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
@@ -103,7 +107,10 @@
             <p data-i18n="pages.features.customers.text">Täielik teenuste ajalugu, kliendiportaal ja automaatsed kaardid — vähem kõnesid sulle.</p>
           </div>
           <div class="feature-media feature-media--screen">
-            <video src="./assets/klient.mov" autoplay muted loop playsinline class="feature-video" aria-label="Customer management demo" tabindex="0" role="button"></video>
+            <video autoplay muted loop playsinline class="feature-video" aria-label="Customer management demo" tabindex="0" role="button">
+              <source src="./assets/klient.webm" type="video/webm" />
+              <source src="./assets/klient.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
@@ -118,7 +125,10 @@
             <p data-i18n="pages.features.analytics.text">Käive, tulemuslikkus ja prognoosid — päeva, nädala või kuu kaupa.</p>
           </div>
           <div class="feature-media feature-media--screen feature-media--wide">
-            <video src="./assets/analytics.mov" autoplay muted loop playsinline class="feature-video" aria-label="Analytics dashboard demo" tabindex="0" role="button"></video>
+            <video autoplay muted loop playsinline class="feature-video" aria-label="Analytics dashboard demo" tabindex="0" role="button">
+              <source src="./assets/analytics.webm" type="video/webm" />
+              <source src="./assets/analytics.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
@@ -133,7 +143,10 @@
             <p data-i18n="pages.features.receipts.text">Koosta arved kataloogist, prindi või saada SMS — valmis.</p>
           </div>
           <div class="feature-media feature-media--screen">
-            <video src="./assets/arved.mov" autoplay muted loop playsinline class="feature-video" aria-label="Invoicing demo" tabindex="0" role="button"></video>
+            <video autoplay muted loop playsinline class="feature-video" aria-label="Invoicing demo" tabindex="0" role="button">
+              <source src="./assets/arved.webm" type="video/webm" />
+              <source src="./assets/arved.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
@@ -170,6 +183,7 @@
 
     <!-- Bottom CTA Band -->
     <section class="cta-band reveal" data-header-theme="dark">
+      <canvas class="mesh-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <h2 data-i18n="pages.features.bottomCta.title">Vaata kõike päriselt</h2>
         <p data-i18n="pages.features.bottomCta.text">15-minutiline tutvustus, kohandatud su töökojale.</p>
@@ -200,6 +214,7 @@
     </div>
   </footer>
 
+  <script src="./gradient-mesh.js"></script>
   <script src="./script.js"></script>
 </body>
 

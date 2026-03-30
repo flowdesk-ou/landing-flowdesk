@@ -1,53 +1,50 @@
 <?php
-// Simple contact endpoint
-// NOTE: Update $to to your actual inbox address.
-
-header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
+// Contact form handler
+// Receives name, email, message via POST, sends email, redirects to success page.
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   http_response_code(405);
-  echo json_encode(['ok' => false, 'error' => 'Method not allowed']);
-  exit;
-}
-
-// Support JSON or form POST
-$raw = file_get_contents('php://input');
-$data = [];
-if (!empty($raw) && strpos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== false) {
-  $data = json_decode($raw, true) ?: [];
-}
-
-$email = isset($data['email']) ? $data['email'] : ($_POST['email'] ?? '');
-$email = filter_var($email, FILTER_SANITIZE_EMAIL);
-
-if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-  http_response_code(400);
-  echo json_encode(['ok' => false, 'error' => 'Invalid email']);
+  echo 'Method not allowed';
   exit;
 }
 
 require_once 'config.php';
 
-$to = $CONTACT_EMAIL; // recipient address
+// Sanitize inputs
+$name    = trim($_POST['name'] ?? '');
+$email   = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
+$message = trim($_POST['message'] ?? '');
+$referer = $_SERVER['HTTP_REFERER'] ?? 'direct';
+
+// Validate required fields
+if (!$name || !$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+  // Redirect back with error
+  $back = $referer ?: './index.html';
+  header('Location: ' . $back);
+  exit;
+}
+
+// Build email
+$to      = $CONTACT_EMAIL;
 $subject = $CONTACT_SUBJECT;
-$message = "New contact request from: {$email}\n" .
-           'Time: ' . date('c') . "\n" .
-           'Page: ' . ($_SERVER['HTTP_REFERER'] ?? 'unknown');
+
+$body  = "Nimi: {$name}\n";
+$body .= "E-mail: {$email}\n";
+if ($message) {
+  $body .= "Sõnum:\n{$message}\n";
+}
+$body .= "\n---\n";
+$body .= "Aeg: " . date('d.m.Y H:i') . "\n";
+$body .= "Leht: {$referer}\n";
 
 $headers = [];
-$headers[] = 'From: Flowdesk <no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '>';
+$headers[] = 'From: Flowdesk <no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'flowdesk.ee') . '>';
 $headers[] = 'Reply-To: ' . $email;
 $headers[] = 'MIME-Version: 1.0';
 $headers[] = 'Content-Type: text/plain; charset=UTF-8';
 
-$sent = @mail($to, $subject, $message, implode("\r\n", $headers));
+@mail($to, $subject, $body, implode("\r\n", $headers));
 
-if ($sent) {
-  echo json_encode(['ok' => true]);
-} else {
-  http_response_code(500);
-  echo json_encode(['ok' => false, 'error' => 'Mail delivery failed']);
-}
-
-
+// Always redirect to success page
+header('Location: ./success.html');
+exit;

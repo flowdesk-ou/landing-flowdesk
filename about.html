@@ -70,42 +70,144 @@
   <div class="nav-overlay" aria-hidden="true"></div>
 
   <main>
-    <!-- Page Hero -->
-    <section class="page-hero reveal" data-header-theme="dark">
+    <!-- Section 1: Hero -->
+    <section class="page-hero" data-header-theme="dark">
+      <canvas class="mesh-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <h1 data-i18n="pages.about.hero.title">Ehitatud töökoja omaniku poolt, töökoja omanikele</h1>
+        <p class="page-hero-subtitle" data-i18n="pages.about.hero.subtitle">Flowdesk sündis päris töökoja vajadustest.</p>
       </div>
     </section>
 
-    <!-- Story Section -->
-    <section class="story-section reveal" data-header-theme="light">
+    <!-- Section 2: Founder Story (photo left, text right) -->
+    <section class="section about-story reveal" data-header-theme="light">
       <div class="container">
-        <h2 data-i18n="pages.about.story.title">Lugu</h2>
-        <p data-i18n="pages.about.story.p1">Ma olen Aigar. Juhin Tallinnas jalgratta töökoda nimega Kauplusrattapood. Mõned aastad tagasi oli mu töökoda segaduses. Tööd kirjutatud paberilipikutele. Kliendi andmed laiali WhatsAppi vestlustes. Unustasin remonditöid, kaotasin varuosade tellimused silmist ja veetsin õhtud paberimajandusega.</p>
-        <p data-i18n="pages.about.story.p2">Otsisin tarkvara, mis aitaks, aga kõik oli kas liiga keeruline, liiga kallis või ehitatud tööstustele, millel polnud remonditöökojaga midagi pistmist. Nii hakkasin ise ehitama.</p>
-        <p data-i18n="pages.about.story.p3">Flowdesk sai alguse lihtsast kanban-tahvlist jalgrattaremontide jälgimiseks. Siis tulid arved, ladu, kliendikaardid, broneeringud, analüütika. Iga funktsioon on olemas sellepärast, et mul oli seda enda töökojasse esmalt vaja.</p>
+        <div class="feature-row">
+          <div class="about-collage">
+            <img src="./assets/workshop-mechanics.webp" alt="Mehaanikud töös" class="about-collage-img about-collage-img--1" />
+            <img src="./assets/workshop-bike.webp" alt="Jalgratas remondis" class="about-collage-img about-collage-img--2" />
+            <img src="./assets/workshop-storefront.webp" alt="Kauplusrattapood" class="about-collage-img about-collage-img--3" />
+          </div>
+          <div class="feature-text">
+            <h3 data-i18n="pages.about.story.title">Lugu</h3>
+            <p data-i18n="pages.about.story.p1">Trello, Google Sheets, paar Exceli tabelit. Nii haldab enamik väikseid teenindusettevõtteid oma tööd ja alguses piisab sellest täiesti.</p>
+            <p data-i18n="pages.about.story.p2">Aga mingil hetkel märkad, et kulutad rohkem aega tööriistadele kui tööle. Arved ühes kohas, ajakava teises, laoseis kolmandas. Tööd on vaja jälgida, aga ühtset pilti pole kuskilt võtta.</p>
+            <p data-i18n="pages.about.story.p3">Ma olen arendaja. Ma nägin, et need asjad saavad olla ühes kohas. Hakkasin ehitama — alguses kanban-tahvel remontide jaoks. Siis arved. Ladu. Kliendikaardid. Broneeringud. Analüütika.</p>
+            <p data-i18n="pages.about.story.p4">Kõik tekkis sellest, et mul oli seda ise vaja.</p>
+            <p data-i18n-html="pages.about.story.p5"><strong>Nii sündis Flowdesk.</strong></p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Proof Section -->
-    <section class="section section--surface about-proof reveal" data-header-theme="light">
+    <!-- Section 3: Metrics Bar with workshop background -->
+    <section class="section about-metrics-collage reveal" data-header-theme="dark">
+      <div class="collage-overlay"></div>
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="metrics-row">
+          <div class="metric">
+            <span class="metric-value" data-i18n="pages.about.metrics.revenue">€50k → €100k</span>
+            <span class="metric-label" data-i18n="pages.about.metrics.revenueLabel">Käive kasv</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-i18n="pages.about.metrics.efficiency">4x</span>
+            <span class="metric-label" data-i18n="pages.about.metrics.efficiencyLabel">Efektiivsuse kasv</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-i18n="pages.about.metrics.lost">0</span>
+            <span class="metric-label" data-i18n="pages.about.metrics.lostLabel">Kaotatud tööd</span>
+          </div>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 9V5a3 3 0 0 0-6 0v1m0 0H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h4 data-i18n="pages.about.impact.mechanics.title">Mehaanikud armastasid seda</h4>
+            <p data-i18n="pages.about.impact.mechanics.text">Kõik organiseeritud, iga töö jälgitav</p>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4 data-i18n="pages.about.impact.queue.title">Järjekorrad lühenesid</h4>
+            <p data-i18n="pages.about.impact.queue.text">Kiirem vastuvõtt ja töö väljastamine</p>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4 data-i18n="pages.about.impact.professional.title">Kliendid tundsid professionaalsust</h4>
+            <p data-i18n="pages.about.impact.professional.text">Kõik kirjas, mitte midagi ei lähe kaduma</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Values -->
+    <section class="section about-values reveal" data-header-theme="light">
       <div class="container">
-        <h2 data-i18n="pages.about.proof.title">Tulemus</h2>
-        <p data-i18n="pages.about.proof.p1">Pärast Flowdeski kasutuselevõttu Kauplusrattapoes kasvas meie käive 50 000 eurolt üle 100 000 euro. Mitte sellepärast, et saime üleöö rohkem kliente, vaid sest lõpetasime tööde kaotamise, hakkasime kõike jälgima ja saime lõpuks teha otsuseid päris numbrite põhjal.</p>
-        <a href="https://kauplusrattapood.ee" target="_blank" rel="noopener" data-i18n="pages.about.proof.link">Vaata päris poodi: kauplusrattapood.ee</a>
+        <h2 class="section-heading" data-i18n="pages.about.values.title">Mida me usume</h2>
+        <div class="feature-grid feature-grid--4">
+          <div class="feature-card feature-card--dark">
+            <img src="./assets/icons/kiire seadsitada.svg" alt="" class="feature-card-icon" />
+            <h4 data-i18n="pages.about.values.simplicity.title">Lihtsus</h4>
+            <p data-i18n="pages.about.values.simplicity.text">Pole vaja IT-osakonda. Kui sa oskad telefoni kasutada, oskad ka Flowdeski.</p>
+          </div>
+          <div class="feature-card feature-card--dark">
+            <img src="./assets/icons/vahem andmete sisestamist.svg" alt="" class="feature-card-icon" />
+            <h4 data-i18n="pages.about.values.practical.title">Praktilisus</h4>
+            <p data-i18n="pages.about.values.practical.text">Iga funktsioon on olemas, sest keegi seda päriselt vajas. Mitte ühtegi lisa niisama.</p>
+          </div>
+          <div class="feature-card feature-card--dark">
+            <img src="./assets/icons/hinnapoliitika.svg" alt="" class="feature-card-icon" />
+            <h4 data-i18n="pages.about.values.affordable.title">Taskukohasus</h4>
+            <p data-i18n="pages.about.values.affordable.text">Korrastatud töökoda ei peaks maksma kuuekohalise eelarvega projekti.</p>
+          </div>
+          <div class="feature-card feature-card--dark">
+            <img src="./assets/ladu-icon.svg" alt="" class="feature-card-icon feature-card-icon--sm" />
+            <h4 data-i18n="pages.about.values.workshop.title">Ehitatud töökojast</h4>
+            <p data-i18n="pages.about.values.workshop.text">Testitud päris klientide, päris remontide ja päris segadusega.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Mission Section -->
-    <section class="mission-section reveal" data-header-theme="light">
+    <!-- Section 5: Team -->
+    <section class="section section--surface about-team reveal" data-header-theme="light">
       <div class="container">
-        <h2 data-i18n="pages.about.mission.title">Missioon</h2>
-        <p data-i18n="pages.about.mission.p1">Tahan tuua sama muutuse igasse remondi- ja teenindustöökotta. Sul ei peaks vaja olema IT-osakonda ega kuuekohalise eelarvega projekti, et korrastatud töökoda pidada. Flowdesk on ehitatud lihtsaks, praktiliseks ja taskukohaseks.</p>
+        <h2 class="section-heading" data-i18n="pages.about.team.title">Meeskond</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <img src="./assets/team-aigar-placeholder.svg" alt="Aigar Sild" class="team-photo" />
+            <h4 data-i18n="pages.about.team.aigar.name">Aigar Sild</h4>
+            <p data-i18n="pages.about.team.aigar.role">Asutaja & toode</p>
+          </div>
+          <div class="team-member">
+            <img src="./assets/team-caspar-placeholder.svg" alt="Caspar Ruul" class="team-photo" />
+            <h4 data-i18n="pages.about.team.caspar.name">Caspar Ruul</h4>
+            <p data-i18n="pages.about.team.caspar.role">Arendus & DevOps</p>
+          </div>
+          <div class="team-member">
+            <img src="./assets/team-rivo-placeholder.svg" alt="Rivo Pärna" class="team-photo" />
+            <h4 data-i18n="pages.about.team.rivo.name">Rivo Pärna</h4>
+            <p data-i18n="pages.about.team.rivo.role">Müük & kasv</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Bottom CTA Band -->
+    <!-- Section: Vision -->
+    <section class="section about-vision reveal" data-header-theme="light">
+      <div class="container">
+        <h2 data-i18n="pages.about.vision.title">Kuhu me liigume</h2>
+        <p data-i18n="pages.about.vision.p1">Tahame tuua sama muutuse igasse remondi- ja teenindustöökotta. Lihtsad tööriistad, aus hind, IT-osakonda pole vaja.</p>
+      </div>
+    </section>
+
+    <!-- Section 7: Bottom CTA -->
     <section class="cta-band reveal" data-header-theme="dark">
+      <canvas class="mesh-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <h2 data-i18n="pages.about.cta.title">Lase mul näidata, mida Flowdesk su töökoja jaoks teha saab</h2>
         <a href="./demo.html" class="btn btn--accent" data-i18n="pages.about.cta.button">Broneeri demo</a>
@@ -135,6 +237,7 @@
     </div>
   </footer>
 
+  <script src="./gradient-mesh.js"></script>
   <script src="./script.js"></script>
 </body>
 
