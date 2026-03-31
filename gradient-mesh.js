@@ -59,7 +59,9 @@
     const d3 = Math.sin(t * 0.00018 + 1) * 0.015;
     const d4 = Math.cos(t * 0.00022 + 2) * 0.015;
 
-    const blur = Math.max(12, w * 0.018); // responsive blur
+    // Scale blur up when canvas is CSS-oversized (e.g. 300% on mobile)
+    const cssScale = Math.max(1, w / window.innerWidth);
+    const blur = Math.max(18, w * 0.022) * cssScale;
 
     // ========== BASE ==========
     ctx.fillStyle = '#080c22';
@@ -290,7 +292,8 @@
   const d4 = (Math.random() - 0.5) * 0.03;
 
   function paintScene(w, h) {
-    const blur = Math.max(12, w * 0.018);
+    const cssScale = Math.max(1, w / window.innerWidth);
+    const blur = Math.max(18, w * 0.022) * cssScale;
 
     // Same dark navy base
     ctx.fillStyle = '#080c22';
@@ -512,7 +515,8 @@
     var d3 = (Math.random() - 0.5) * 0.03;
 
     function paintMesh(w, h) {
-      var blur = Math.max(12, w * 0.018);
+      var cssScale = Math.max(1, w / window.innerWidth);
+      var blur = Math.max(18, w * 0.022) * cssScale;
 
       ctx.fillStyle = '#080c22';
       ctx.fillRect(0, 0, w, h);
