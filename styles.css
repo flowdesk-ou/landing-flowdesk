@@ -1306,11 +1306,20 @@ html.nav-open { overflow: hidden; }
   max-width: 720px;
 }
 
+@media (max-width: 768px) {
+  .pricing-teaser--grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
 .pricing-teaser-title {
   font-family: 'Poppins', system-ui, sans-serif;
   font-size: var(--text-h3);
   font-weight: 900;
   margin-bottom: 8px;
+  color: var(--primary);
 }
 
 .pricing-teaser-card {
@@ -1326,7 +1335,7 @@ html.nav-open { overflow: hidden; }
   font-family: 'Poppins', system-ui, sans-serif;
   font-size: var(--text-h1);
   font-weight: 800;
-  color: var(--ink);
+  color: var(--primary);
   line-height: 1;
   margin-bottom: 4px;
 }
