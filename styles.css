@@ -1299,6 +1299,20 @@ html.nav-open { overflow: hidden; }
   margin: 0 auto;
 }
 
+.pricing-teaser--grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 720px;
+}
+
+.pricing-teaser-title {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: var(--text-h3);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
 .pricing-teaser-card {
   background: linear-gradient(180deg, rgba(255,255,255,0.25) -13%, rgba(255,255,255,0.89) 83%);
   border: 1px solid var(--white);
@@ -1684,9 +1698,9 @@ html.nav-open { overflow: hidden; }
    ============================================ */
 .pricing-cards-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 32px;
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -1697,6 +1711,12 @@ html.nav-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.pricing-card--base {
+  background: linear-gradient(180deg, rgba(255,255,255,0.7) -2.66%, #FFFFFF 56.28%);
+  border: 1px solid var(--white);
+  box-shadow: var(--shadow-card);
 }
 
 .pricing-card--standard {
@@ -2596,6 +2616,8 @@ html.nav-open { overflow: hidden; }
   .hero-title { font-size: var(--text-h2); }
   .rotating-text { height: 1.4em; }
   .rotating-text .word { font-size: var(--text-h2); }
+
+  .pricing-teaser--grid { grid-template-columns: 1fr; max-width: 400px; }
 
   /* Feature rows stack */
   .feature-row {
