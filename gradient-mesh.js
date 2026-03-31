@@ -215,13 +215,20 @@
     ctx.fillRect(0, 0, w, h * 0.32);
   }
 
+  let lastW = 0, lastH = 0;
+
   function draw(time) {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (w === 0 || h === 0) { requestAnimationFrame(draw); return; }
 
-    canvas.width = w;
-    canvas.height = h;
+    if (w !== lastW || h !== lastH) {
+      canvas.width = w;
+      canvas.height = h;
+      lastW = w;
+      lastH = h;
+    }
+    ctx.clearRect(0, 0, w, h);
     paintScene(w, h, time);
     requestAnimationFrame(draw);
   }
@@ -276,12 +283,13 @@
     ctx.restore();
   }
 
-  function paintScene(w, h, t) {
-    const d1 = Math.sin(t * 0.0003 + 4) * 0.02;
-    const d2 = Math.cos(t * 0.00025 + 5) * 0.02;
-    const d3 = Math.sin(t * 0.0002 + 6) * 0.015;
-    const d4 = Math.cos(t * 0.00028 + 7) * 0.015;
+  // Random drift set once on page load
+  const d1 = (Math.random() - 0.5) * 0.04;
+  const d2 = (Math.random() - 0.5) * 0.04;
+  const d3 = (Math.random() - 0.5) * 0.03;
+  const d4 = (Math.random() - 0.5) * 0.03;
 
+  function paintScene(w, h) {
     const blur = Math.max(12, w * 0.018);
 
     // Same dark navy base
@@ -436,18 +444,18 @@
     ctx.fillRect(0, h * 0.7, w, h * 0.3);
   }
 
-  function draw(time) {
+  function render() {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    if (w === 0 || h === 0) { requestAnimationFrame(draw); return; }
+    if (w === 0 || h === 0) return;
 
     canvas.width = w;
     canvas.height = h;
-    paintScene(w, h, time);
-    requestAnimationFrame(draw);
+    paintScene(w, h);
   }
 
-  requestAnimationFrame(draw);
+  render();
+  window.addEventListener('resize', render);
 })();
 
 // ============================================
@@ -498,10 +506,12 @@
       ctx.restore();
     }
 
-    function paintMesh(w, h, t) {
-      var d1 = Math.sin(t * 0.00025) * 0.02;
-      var d2 = Math.cos(t * 0.0002) * 0.02;
-      var d3 = Math.sin(t * 0.00018 + 1) * 0.015;
+    // Random drift set once on page load, unique per canvas
+    var d1 = (Math.random() - 0.5) * 0.04;
+    var d2 = (Math.random() - 0.5) * 0.04;
+    var d3 = (Math.random() - 0.5) * 0.03;
+
+    function paintMesh(w, h) {
       var blur = Math.max(12, w * 0.018);
 
       ctx.fillStyle = '#080c22';
@@ -591,16 +601,16 @@
       ctx.fillRect(0, 0, w, h * 0.32);
     }
 
-    function draw(time) {
+    function render() {
       var w = canvas.clientWidth;
       var h = canvas.clientHeight;
-      if (w === 0 || h === 0) { requestAnimationFrame(draw); return; }
+      if (w === 0 || h === 0) return;
       canvas.width = w;
       canvas.height = h;
-      paintMesh(w, h, time);
-      requestAnimationFrame(draw);
+      paintMesh(w, h);
     }
 
-    requestAnimationFrame(draw);
+    render();
+    window.addEventListener('resize', render);
   });
 })();
