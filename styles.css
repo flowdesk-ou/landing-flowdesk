@@ -2667,7 +2667,8 @@ html.nav-open { overflow: hidden; }
     margin-right: auto;
   }
 
-  /* Smooth gradient mesh on mobile — scale up so colors blend softly */
+  /* Smooth gradient mesh on mobile — scale up and apply CSS blur
+     as fallback for browsers that don't support ctx.filter */
   .mesh-canvas,
   .hero-bg-canvas,
   .proof-bg-canvas {
@@ -2675,6 +2676,7 @@ html.nav-open { overflow: hidden; }
     height: 300%;
     top: -100%;
     left: -100%;
+    filter: blur(12px);
   }
 }
 
