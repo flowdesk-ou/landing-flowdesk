@@ -183,7 +183,7 @@ const i18n = {
   // Load translations from JSON file
   async loadTranslations() {
     try {
-      const res = await fetch('./assets/translations.json');
+      const res = await fetch('./assets/translations.json?v=' + Date.now());
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       this.translations = await res.json();
       console.log('Translations loaded:', Object.keys(this.translations));

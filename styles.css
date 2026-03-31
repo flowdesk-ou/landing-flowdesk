@@ -2617,8 +2617,6 @@ html.nav-open { overflow: hidden; }
   .rotating-text { height: 1.4em; }
   .rotating-text .word { font-size: var(--text-h2); }
 
-  .pricing-teaser--grid { grid-template-columns: 1fr; max-width: 400px; }
-
   /* Feature rows stack */
   .feature-row {
     grid-template-columns: 1fr;
