@@ -749,10 +749,10 @@ html.nav-open { overflow: hidden; }
 /* Shared gradient mesh canvas */
 .mesh-canvas {
   position: absolute;
-  top: -50%;
-  left: -20%;
-  width: 140%;
-  height: 200%;
+  top: -60%;
+  left: -30%;
+  width: 160%;
+  height: 220%;
   z-index: 0;
   pointer-events: none;
   filter: blur(16px);
@@ -760,10 +760,10 @@ html.nav-open { overflow: hidden; }
 
 .hero-bg-canvas {
   position: absolute;
-  top: -50%;
-  left: -20%;
-  width: 140%;
-  height: 200%;
+  top: -60%;
+  left: -30%;
+  width: 160%;
+  height: 220%;
   z-index: 0;
   pointer-events: none;
   filter: blur(16px);
@@ -1244,10 +1244,10 @@ html.nav-open { overflow: hidden; }
 /* Gradient mesh canvas background for proof section — oversized to hide dark edges */
 .proof-bg-canvas {
   position: absolute;
-  top: -50%;
+  top: -60%;
   left: -30%;
   width: 160%;
-  height: 200%;
+  height: 220%;
   z-index: 0;
   pointer-events: none;
   filter: blur(16px);
@@ -2679,6 +2679,10 @@ html.nav-open { overflow: hidden; }
     height: 300%;
     top: -100%;
     left: -100%;
+    width: 400%;
+    height: 400%;
+    top: -150%;
+    left: -150%;
     filter: blur(40px);
   }
 }
