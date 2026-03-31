@@ -755,6 +755,7 @@ html.nav-open { overflow: hidden; }
   height: 200%;
   z-index: 0;
   pointer-events: none;
+  filter: blur(16px);
 }
 
 .hero-bg-canvas {
@@ -765,6 +766,7 @@ html.nav-open { overflow: hidden; }
   height: 200%;
   z-index: 0;
   pointer-events: none;
+  filter: blur(16px);
 }
 
 .hero-content {
@@ -1248,6 +1250,7 @@ html.nav-open { overflow: hidden; }
   height: 200%;
   z-index: 0;
   pointer-events: none;
+  filter: blur(16px);
 }
 
 .proof-strip {
@@ -2676,7 +2679,7 @@ html.nav-open { overflow: hidden; }
     height: 300%;
     top: -100%;
     left: -100%;
-    filter: blur(12px);
+    filter: blur(40px);
   }
 }
 
