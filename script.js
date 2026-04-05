@@ -476,12 +476,12 @@ if (document.readyState === 'loading') {
   // Click on any .feature-video to open lightbox
   document.querySelectorAll('.feature-video').forEach(function (video) {
     video.addEventListener('click', function () {
-      openLightbox(video.src);
+      openLightbox(video.currentSrc);
     });
     video.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openLightbox(video.src);
+        openLightbox(video.currentSrc);
       }
     });
   });
