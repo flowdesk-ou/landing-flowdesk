@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /success.html
+Disallow: /contact.php
+Disallow: /config.php
+
+Sitemap: https://www.flowdesk.ee/sitemap.xml

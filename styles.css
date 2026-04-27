@@ -719,7 +719,10 @@ html.nav-open { overflow: hidden; }
   min-height: 100vh;
   padding: calc(var(--header-h) + 60px) 20px 0;
   padding-bottom: 0;
-  background-color: var(--ink);
+  background:
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(78, 106, 255, 0.4) 0%, rgba(78, 106, 255, 0) 70%),
+    radial-gradient(ellipse 101% 54% at 112% 101%, rgba(16, 185, 129, 1) 0%, rgba(16, 185, 129, 0) 89%),
+    linear-gradient(173deg, #F5F7FB 0%, #3B54E0 50%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -727,46 +730,14 @@ html.nav-open { overflow: hidden; }
   overflow: hidden;
 }
 
-/* Noise texture overlay */
+/* Soft accent-green radial glow behind the headline */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('./assets/noise.svg');
-  background-size: 600px 500px;
-  opacity: 0.3;
-  mix-blend-mode: hard-light;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Remove the old white gradient fade at bottom */
-.hero::after {
-  display: none;
-}
-
-/* Gradient mesh canvas background — oversized to hide dark edges */
-/* Shared gradient mesh canvas */
-.mesh-canvas {
-  position: absolute;
-  top: -60%;
-  left: -30%;
-  width: 160%;
-  height: 220%;
+  background: radial-gradient(ellipse 60% 45% at 50% 30%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
   z-index: 0;
   pointer-events: none;
-  filter: blur(16px);
-}
-
-.hero-bg-canvas {
-  position: absolute;
-  top: -60%;
-  left: -30%;
-  width: 160%;
-  height: 220%;
-  z-index: 0;
-  pointer-events: none;
-  filter: blur(16px);
 }
 
 .hero-content {
@@ -785,12 +756,11 @@ html.nav-open { overflow: hidden; }
   line-height: 1.15;
   margin-bottom: 24px;
   letter-spacing: -0.02em;
-  text-shadow: var(--shadow-text);
 }
 
 .hero-subtitle {
   font-size: var(--text-h6);
-  color: rgba(255,255,255,0.8);
+  color: rgba(255, 255, 255, 0.9);
   line-height: 1.5;
   margin-bottom: 32px;
   font-weight: 400;
@@ -818,10 +788,6 @@ html.nav-open { overflow: hidden; }
   white-space: nowrap;
   line-height: 1.6;
   color: var(--white);
-  text-shadow:
-    0 2px 4px rgba(15,22,41,0.3),
-    0 4px 8px rgba(15,22,41,0.2),
-    0 0 30px rgba(78,106,255,0.3);
   opacity: 0;
   animation: fadeWord 9s ease-in-out infinite both;
 }
@@ -841,26 +807,58 @@ html.nav-open { overflow: hidden; }
 
 .hero-actions {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
+}
+
+.hero-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--white);
+  font-weight: 600;
+  font-size: var(--text-base);
+  text-decoration: none;
+  padding: 8px 4px;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.hero-secondary-link::after {
+  content: '→';
+  transition: transform var(--transition);
+}
+
+.hero-secondary-link:hover {
+  color: var(--accent-hover);
+}
+
+.hero-secondary-link:hover::after {
+  transform: translateX(3px);
+}
+
+.hero-trust {
+  margin-top: 16px;
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
 }
 
 .hero-proof {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--white);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 24px;
   letter-spacing: 0.02em;
   padding: 8px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--ink-light);
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--ink);
 }
 
 /* Flat star icon */
@@ -1238,19 +1236,9 @@ html.nav-open { overflow: hidden; }
   align-items: center;
   position: relative;
   overflow: hidden;
-  background: var(--ink);
-}
-
-/* Gradient mesh canvas background for proof section — oversized to hide dark edges */
-.proof-bg-canvas {
-  position: absolute;
-  top: -60%;
-  left: -30%;
-  width: 160%;
-  height: 220%;
-  z-index: 0;
-  pointer-events: none;
-  filter: blur(16px);
+  background:
+    radial-gradient(ellipse 200% 84% at 150% 38%, rgba(78, 106, 255, 1) 0%, rgba(78, 106, 255, 0) 77%),
+    linear-gradient(170deg, #0F1629 0%, #3B54E0 50%);
 }
 
 .proof-strip {
@@ -1497,6 +1485,16 @@ html.nav-open { overflow: hidden; }
   text-align: center;
   position: relative;
   overflow: hidden;
+  background: var(--ink);
+}
+
+.cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 50%, var(--ink-light) 0%, var(--ink) 70%);
+  z-index: 0;
+  pointer-events: none;
 }
 
 /* CTA card */
@@ -1574,6 +1572,17 @@ html.nav-open { overflow: hidden; }
   color: var(--white);
   text-align: center;
   padding: 120px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.success-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, var(--ink-light) 0%, var(--ink) 70%);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .success-page .container {
@@ -1680,6 +1689,16 @@ html.nav-open { overflow: hidden; }
   overflow: hidden;
   padding: calc(var(--header-h) + 64px) 0 64px;
   text-align: center;
+  background: var(--ink);
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% 40%, var(--ink-light) 0%, var(--ink) 70%);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .page-hero .container {
@@ -2703,21 +2722,6 @@ html.nav-open { overflow: hidden; }
     margin-right: auto;
   }
 
-  /* Smooth gradient mesh on mobile — scale up and apply CSS blur
-     as fallback for browsers that don't support ctx.filter */
-  .mesh-canvas,
-  .hero-bg-canvas,
-  .proof-bg-canvas {
-    width: 300%;
-    height: 300%;
-    top: -100%;
-    left: -100%;
-    width: 400%;
-    height: 400%;
-    top: -150%;
-    left: -150%;
-    filter: blur(40px);
-  }
 }
 
 @media (max-width: 480px) {

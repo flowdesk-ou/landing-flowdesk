@@ -1,0 +1,26 @@
+# ============================================
+# Flowdesk — server config
+# ============================================
+
+# Default charset
+AddDefaultCharset UTF-8
+
+# ----- Canonical host: redirect apex (flowdesk.ee) to www.flowdesk.ee -----
+# Also forces HTTPS in one hop. Must run before other rewrites.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # If host is not www.flowdesk.ee, redirect 301 to canonical host on https
+  RewriteCond %{HTTP_HOST} !^www\.flowdesk\.ee$ [NC]
+  RewriteRule ^(.*)$ https://www.flowdesk.ee/$1 [R=301,L]
+
+  # If on canonical host but not https, force https
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://www.flowdesk.ee/$1 [R=301,L]
+</IfModule>
+
+# ----- Correct content types for SEO files -----
+<IfModule mod_mime.c>
+  AddType text/xml .xml
+  AddType text/plain .txt
+</IfModule>

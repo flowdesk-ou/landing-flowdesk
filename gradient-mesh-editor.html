@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Gradient Mesh Editor</title>
+<style>
+  :root {
+    --bg: #0e1538;
+    --panel: #141e4a;
+    --panel-2: #1a2658;
+    --border: #2a3670;
+    --text: #e6e9f5;
+    --muted: #9aa3c4;
+    --accent: #4e6aff;
+    --danger: #e05a6b;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; }
+
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 460px;
+    height: 100vh;
+  }
+
+  /* Preview */
+  .preview-pane {
+    position: relative;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .preview-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .preview-toolbar h1 { font-size: 14px; margin: 0; font-weight: 600; }
+  .preview-toolbar .spacer { flex: 1; }
+  .toggle-group {
+    display: inline-flex;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .toggle-group button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .toggle-group button.active { background: var(--accent); color: white; }
+
+  .preview-stage {
+    flex: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+    min-height: 0;
+  }
+  .preview-canvas {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 80px 20px 0;
+    text-align: center;
+    pointer-events: none;
+  }
+  .hero-overlay.show { display: flex; }
+  .hero-overlay .proof {
+    font-size: 13px;
+    color: rgba(15, 22, 41, 0.7);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .hero-overlay h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    color: #0e1538;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    max-width: 720px;
+  }
+  .hero-overlay h2 .accent { color: var(--accent); }
+  .hero-overlay p {
+    font-size: 16px;
+    color: rgba(15, 22, 41, 0.75);
+    max-width: 540px;
+    margin: 0 0 24px;
+  }
+  .hero-overlay .cta {
+    background: #0e1538;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* Controls */
+  .controls-pane {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .controls-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .controls-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .css-output-pane {
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    background: var(--panel-2);
+    max-height: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .css-output-pane .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .css-output-pane h3 { font-size: 12px; margin: 0; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .css-output-pane pre {
+    margin: 0;
+    background: #0a1130;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #cdd5ff;
+    overflow: auto;
+    max-height: 160px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    white-space: pre;
+  }
+
+  .section {
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 10px;
+    font-weight: 600;
+  }
+
+  .card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .card-header .title { font-weight: 600; font-size: 12px; display: flex; align-items: center; gap: 8px; }
+  .card-header .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .card-actions { display: flex; gap: 4px; }
+  .icon-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    padding: 0;
+  }
+  .icon-btn:hover { background: var(--bg); color: var(--text); }
+  .icon-btn.danger:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+  .field input[type="number"], .field input[type="text"], .field select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+    width: 100%;
+    font-family: inherit;
+  }
+  .field input[type="color"] {
+    width: 100%;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    cursor: pointer;
+    padding: 2px;
+  }
+  .field input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+  .range-row { display: flex; align-items: center; gap: 8px; }
+  .range-row input[type="range"] { flex: 1; }
+  .range-row input[type="number"] { width: 64px; }
+
+  .btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn.secondary:hover { background: var(--bg); }
+  .btn.full { width: 100%; }
+  .btn.copy-toast { background: #16a34a; }
+
+  .stop-row {
+    display: grid;
+    grid-template-columns: 50px 1fr 64px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .stop-row input[type="color"] { height: 28px; }
+
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+    margin-bottom: 8px;
+  }
+  .brand-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.1s ease;
+  }
+  .brand-swatch:hover { transform: scale(1.15); }
+  .brand-swatch.active {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .stop-swatches {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+
+  .empty-state {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 16px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: 50vh 1fr; }
+    .controls-pane { border-left: none; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Preview -->
+  <section class="preview-pane">
+    <div class="preview-toolbar">
+      <h1>Gradient Mesh Editor</h1>
+      <div class="spacer"></div>
+      <div class="toggle-group" id="modeToggle">
+        <button data-mode="generic" class="active">Generic</button>
+        <button data-mode="hero">As hero</button>
+      </div>
+    </div>
+    <div class="preview-stage">
+      <div class="preview-canvas" id="previewCanvas"></div>
+      <div class="hero-overlay" id="heroOverlay">
+        <p class="proof">14 päeva tasuta · Seadista 5 minutiga</p>
+        <h2>Lihtne ja mugav <span class="accent">teenusehaldus</span></h2>
+        <p>Töölaud teenusettevõttele. Tööd, ladu, kliendid ja arved — kõik ühes vaates.</p>
+        <span class="cta">Alusta tasuta</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <aside class="controls-pane">
+    <div class="controls-header">
+      <button class="btn secondary" id="loadHero">Load current hero</button>
+      <button class="btn secondary" id="resetBtn">Reset</button>
+      <button class="btn secondary" id="clearLayers">Clear layers</button>
+    </div>
+    <div class="controls-scroll">
+      <!-- Base linear gradient -->
+      <div class="section">
+        <h2 class="section-title">Base linear gradient</h2>
+        <div class="card">
+          <div class="field">
+            <label>Angle</label>
+            <div class="range-row">
+              <input type="range" id="baseAngle" min="0" max="360" step="1">
+              <input type="number" id="baseAngleNum" min="0" max="360" step="1">
+            </div>
+          </div>
+          <div id="baseStops" style="margin-top: 12px;"></div>
+          <button class="btn secondary full" id="addStop" style="margin-top: 8px;">+ Add color stop</button>
+        </div>
+      </div>
+
+      <!-- Radial layers -->
+      <div class="section">
+        <h2 class="section-title">Radial layers <span style="color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0;">(top of list = top of stack)</span></h2>
+        <div id="layers"></div>
+        <button class="btn full" id="addLayer">+ Add radial layer</button>
+      </div>
+    </div>
+
+    <div class="css-output-pane">
+      <div class="row">
+        <h3>Generated CSS</h3>
+        <button class="btn" id="copyBtn">Copy CSS</button>
+      </div>
+      <pre id="cssOutput"></pre>
+    </div>
+  </aside>
+</div>
+
+<script>
+// ---------- Default / hero preset ----------
+const HERO_PRESET = {
+  base: {
+    angle: 180,
+    stops: [
+      { color: '#cfeee4', pos: 0 },
+      { color: '#d6f0e7', pos: 50 },
+      { color: '#d8f1ea', pos: 100 }
+    ]
+  },
+  layers: [
+    { shape: 'ellipse', w: 55, h: 45, x: 18,  y: -5, color: '#0f1629', opacity: 0.55, falloff: 70 },
+    { shape: 'ellipse', w: 60, h: 70, x: 100, y: 30, color: '#0f1629', opacity: 0.50, falloff: 70 },
+    { shape: 'ellipse', w: 50, h: 50, x: 95,  y: 80, color: '#1e2947', opacity: 0.35, falloff: 75 },
+    { shape: 'ellipse', w: 70, h: 55, x: 25,  y: 90, color: '#10b981', opacity: 0.28, falloff: 75 }
+  ]
+};
+
+const BRAND_COLORS = [
+  { name: 'Primary',       hex: '#4E6AFF' },
+  { name: 'Primary hover', hex: '#3B54E0' },
+  { name: 'Accent',        hex: '#10B981' },
+  { name: 'Accent hover',  hex: '#0EA472' },
+  { name: 'Ink',           hex: '#0F1629' },
+  { name: 'Ink light',     hex: '#1A2440' },
+  { name: 'Surface',       hex: '#F5F7FB' },
+  { name: 'Mint 1',        hex: '#CFEEE4' },
+  { name: 'Mint 2',        hex: '#D6F0E7' },
+  { name: 'Mint 3',        hex: '#D8F1EA' },
+  { name: 'White',         hex: '#FFFFFF' }
+];
+
+function swatchRowHTML(target, i, currentColor) {
+  const cur = (currentColor || '').toLowerCase();
+  return `<div class="swatch-row">${BRAND_COLORS.map(c => `
+    <button type="button" class="brand-swatch${c.hex.toLowerCase() === cur ? ' active' : ''}"
+      style="background:${c.hex};"
+      data-brand-color="${c.hex}"
+      data-brand-target="${target}"
+      data-brand-i="${i}"
+      title="${c.name} ${c.hex}"></button>
+  `).join('')}</div>`;
+}
+
+const STORAGE_KEY = 'gradient-mesh-editor-state-v1';
+
+let state = loadState() || clone(HERO_PRESET);
+
+// ---------- Helpers ----------
+function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+
+function hexToRgba(hex, alpha) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.substring(0, 2), 16);
+  const g = parseInt(h.substring(2, 4), 16);
+  const b = parseInt(h.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function buildLayerCSS(layer) {
+  const colorStart = hexToRgba(layer.color, layer.opacity);
+  const colorEnd = hexToRgba(layer.color, 0);
+  return `radial-gradient(${layer.shape} ${layer.w}% ${layer.h}% at ${layer.x}% ${layer.y}%, ${colorStart} 0%, ${colorEnd} ${layer.falloff}%)`;
+}
+
+function buildBaseCSS(base) {
+  const stops = base.stops
+    .slice()
+    .sort((a, b) => a.pos - b.pos)
+    .map(s => `${s.color} ${s.pos}%`)
+    .join(', ');
+  return `linear-gradient(${base.angle}deg, ${stops})`;
+}
+
+function buildFullCSS() {
+  const parts = state.layers.map(buildLayerCSS);
+  parts.push(buildBaseCSS(state.base));
+  return parts.join(',\n  ');
+}
+
+function buildCSSDeclaration() {
+  return `background:\n  ${buildFullCSS()};`;
+}
+
+// ---------- Render: preview + CSS output ----------
+function renderPreview() {
+  const canvas = document.getElementById('previewCanvas');
+  canvas.style.background = buildFullCSS();
+  document.getElementById('cssOutput').textContent = buildCSSDeclaration();
+}
+
+// ---------- Render: base stops ----------
+function renderBase() {
+  document.getElementById('baseAngle').value = state.base.angle;
+  document.getElementById('baseAngleNum').value = state.base.angle;
+
+  const wrap = document.getElementById('baseStops');
+  wrap.innerHTML = '';
+  state.base.stops.forEach((stop, i) => {
+    const row = document.createElement('div');
+    row.className = 'stop-row';
+    row.innerHTML = `
+      <input type="number" min="0" max="100" step="1" value="${stop.pos}" data-stop-pos="${i}">
+      <input type="color" value="${stop.color}" data-stop-color="${i}">
+      <button class="icon-btn danger" data-stop-remove="${i}" title="Remove">×</button>
+    `;
+    wrap.appendChild(row);
+
+    const swatches = document.createElement('div');
+    swatches.className = 'stop-swatches';
+    swatches.innerHTML = swatchRowHTML('stop', i, stop.color);
+    wrap.appendChild(swatches);
+  });
+}
+
+// ---------- Render: radial layers ----------
+function renderLayers() {
+  const wrap = document.getElementById('layers');
+  wrap.innerHTML = '';
+  if (state.layers.length === 0) {
+    wrap.innerHTML = '<div class="empty-state">No radial layers. Add one to start.</div>';
+    return;
+  }
+  state.layers.forEach((layer, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="title">
+          <span class="swatch" style="background:${hexToRgba(layer.color, layer.opacity)};"></span>
+          Layer ${i + 1}
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" data-up="${i}" title="Move up">↑</button>
+          <button class="icon-btn" data-down="${i}" title="Move down">↓</button>
+          <button class="icon-btn" data-dup="${i}" title="Duplicate">⎘</button>
+          <button class="icon-btn danger" data-del="${i}" title="Delete">×</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Shape</label>
+          <select data-prop="shape" data-i="${i}">
+            <option value="ellipse" ${layer.shape === 'ellipse' ? 'selected' : ''}>Ellipse</option>
+            <option value="circle" ${layer.shape === 'circle' ? 'selected' : ''}>Circle</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Color</label>
+          <input type="color" value="${layer.color}" data-prop="color" data-i="${i}">
+        </div>
+      </div>
+      ${swatchRowHTML('layer', i, layer.color)}
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label>Width %</label>
+          <div class="range-row">
+            <input type="range" min="0" max="200" step="1" value="${layer.w}" data-prop="w" data-i="${i}">
+            <input type="number" value="${layer.w}" data-prop="w" data-i="${i}">
+          </div>
+        </div>
+        <div class="field">
+          <label>Height %</label>
+          <div class="range-row">
+            <input type="range" min="0" max="200" step="1" value="${layer.h}" data-prop="h" data-i="${i}">
+            <input type="number" value="${layer.h}" data-prop="h" data-i="${i}">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label>Position X %</label>
+          <div class="range-row">
+            <input type="range" min="-50" max="150" step="1" value="${layer.x}" data-prop="x" data-i="${i}">
+            <input type="number" value="${layer.x}" data-prop="x" data-i="${i}">
+          </div>
+        </div>
+        <div class="field">
+          <label>Position Y %</label>
+          <div class="range-row">
+            <input type="range" min="-50" max="150" step="1" value="${layer.y}" data-prop="y" data-i="${i}">
+            <input type="number" value="${layer.y}" data-prop="y" data-i="${i}">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label>Opacity</label>
+          <div class="range-row">
+            <input type="range" min="0" max="1" step="0.01" value="${layer.opacity}" data-prop="opacity" data-i="${i}">
+            <input type="number" min="0" max="1" step="0.01" value="${layer.opacity}" data-prop="opacity" data-i="${i}">
+          </div>
+        </div>
+        <div class="field">
+          <label>Falloff %</label>
+          <div class="range-row">
+            <input type="range" min="0" max="100" step="1" value="${layer.falloff}" data-prop="falloff" data-i="${i}">
+            <input type="number" value="${layer.falloff}" data-prop="falloff" data-i="${i}">
+          </div>
+        </div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function renderAll() {
+  renderBase();
+  renderLayers();
+  renderPreview();
+  saveState();
+}
+
+// ---------- Event handlers ----------
+function onLayerInput(e) {
+  const target = e.target;
+  const prop = target.dataset.prop;
+  const i = target.dataset.i;
+  if (prop == null || i == null) return;
+  const idx = parseInt(i, 10);
+  let val = target.value;
+  if (['w', 'h', 'x', 'y', 'falloff'].includes(prop)) val = parseFloat(val);
+  if (prop === 'opacity') val = parseFloat(val);
+  state.layers[idx][prop] = val;
+
+  // Sync paired inputs (range <-> number) for the same prop+index
+  document.querySelectorAll(`[data-prop="${prop}"][data-i="${i}"]`).forEach(el => {
+    if (el !== target) el.value = val;
+  });
+
+  renderPreview();
+  // Update swatch color on color/opacity changes without full re-render
+  if (prop === 'color' || prop === 'opacity') {
+    const swatch = document.querySelectorAll('.card .swatch')[idx];
+    if (swatch) swatch.style.background = hexToRgba(state.layers[idx].color, state.layers[idx].opacity);
+  }
+  saveState();
+}
+
+function onLayerAction(e) {
+  const t = e.target.closest('button');
+  if (!t) return;
+
+  if (t.dataset.up != null) {
+    const i = parseInt(t.dataset.up, 10);
+    if (i > 0) [state.layers[i - 1], state.layers[i]] = [state.layers[i], state.layers[i - 1]];
+    renderAll();
+  } else if (t.dataset.down != null) {
+    const i = parseInt(t.dataset.down, 10);
+    if (i < state.layers.length - 1) [state.layers[i + 1], state.layers[i]] = [state.layers[i], state.layers[i + 1]];
+    renderAll();
+  } else if (t.dataset.dup != null) {
+    const i = parseInt(t.dataset.dup, 10);
+    state.layers.splice(i + 1, 0, clone(state.layers[i]));
+    renderAll();
+  } else if (t.dataset.del != null) {
+    const i = parseInt(t.dataset.del, 10);
+    state.layers.splice(i, 1);
+    renderAll();
+  }
+}
+
+function onBaseInput(e) {
+  const t = e.target;
+  if (t.id === 'baseAngle' || t.id === 'baseAngleNum') {
+    state.base.angle = parseInt(t.value, 10);
+    document.getElementById('baseAngle').value = state.base.angle;
+    document.getElementById('baseAngleNum').value = state.base.angle;
+    renderPreview();
+    saveState();
+    return;
+  }
+  if (t.dataset.stopPos != null) {
+    const i = parseInt(t.dataset.stopPos, 10);
+    state.base.stops[i].pos = parseInt(t.value, 10);
+    renderPreview(); saveState();
+  } else if (t.dataset.stopColor != null) {
+    const i = parseInt(t.dataset.stopColor, 10);
+    state.base.stops[i].color = t.value;
+    renderPreview(); saveState();
+  }
+}
+
+function onBaseAction(e) {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.stopRemove != null) {
+    const i = parseInt(t.dataset.stopRemove, 10);
+    if (state.base.stops.length > 2) {
+      state.base.stops.splice(i, 1);
+      renderBase(); renderPreview(); saveState();
+    }
+  }
+}
+
+function onBrandSwatchClick(e) {
+  const sw = e.target.closest('.brand-swatch');
+  if (!sw) return;
+  const color = sw.dataset.brandColor;
+  const target = sw.dataset.brandTarget;
+  const i = parseInt(sw.dataset.brandI, 10);
+  if (target === 'layer') state.layers[i].color = color;
+  else if (target === 'stop') state.base.stops[i].color = color;
+  renderAll();
+}
+
+// ---------- Wire up ----------
+document.getElementById('layers').addEventListener('input', onLayerInput);
+document.getElementById('layers').addEventListener('change', onLayerInput);
+document.getElementById('layers').addEventListener('click', (e) => {
+  if (e.target.closest('.brand-swatch')) return onBrandSwatchClick(e);
+  onLayerAction(e);
+});
+
+document.getElementById('baseStops').addEventListener('input', onBaseInput);
+document.getElementById('baseStops').addEventListener('change', onBaseInput);
+document.getElementById('baseStops').addEventListener('click', (e) => {
+  if (e.target.closest('.brand-swatch')) return onBrandSwatchClick(e);
+  onBaseAction(e);
+});
+
+document.getElementById('baseAngle').addEventListener('input', onBaseInput);
+document.getElementById('baseAngleNum').addEventListener('input', onBaseInput);
+
+document.getElementById('addLayer').addEventListener('click', () => {
+  state.layers.unshift({
+    shape: 'ellipse', w: 50, h: 50, x: 50, y: 50,
+    color: '#4e6aff', opacity: 0.4, falloff: 70
+  });
+  renderAll();
+});
+
+document.getElementById('addStop').addEventListener('click', () => {
+  const last = state.base.stops[state.base.stops.length - 1];
+  state.base.stops.push({ color: last.color, pos: Math.min(100, last.pos + 10) });
+  renderBase(); renderPreview(); saveState();
+});
+
+document.getElementById('loadHero').addEventListener('click', () => {
+  state = clone(HERO_PRESET);
+  renderAll();
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Reset to hero preset? Current changes will be lost.')) {
+    state = clone(HERO_PRESET);
+    renderAll();
+  }
+});
+
+document.getElementById('clearLayers').addEventListener('click', () => {
+  state.layers = [];
+  renderAll();
+});
+
+document.getElementById('copyBtn').addEventListener('click', async (e) => {
+  try {
+    await navigator.clipboard.writeText(buildCSSDeclaration());
+    const btn = e.target;
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copy-toast');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copy-toast'); }, 1200);
+  } catch {
+    alert('Copy failed — select the CSS and copy manually.');
+  }
+});
+
+document.getElementById('modeToggle').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-mode]');
+  if (!btn) return;
+  document.querySelectorAll('#modeToggle button').forEach(b => b.classList.toggle('active', b === btn));
+  document.getElementById('heroOverlay').classList.toggle('show', btn.dataset.mode === 'hero');
+});
+
+// Initial paint
+renderAll();
+</script>
+</body>
+</html>

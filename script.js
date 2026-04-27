@@ -194,22 +194,22 @@ const i18n = {
     }
   },
 
-  // Detect preferred language from multiple sources
+  // Detect preferred language. Estonian is the default and the indexed
+  // language for flowdesk.ee — never auto-switch based on browser locale,
+  // only on explicit user action (URL param or saved preference).
   detectLanguage() {
     // 1. Check URL parameter (?lang=en)
     const urlParams = new URLSearchParams(window.location.search);
     const urlLang = urlParams.get('lang');
     if (urlLang && this.translations[urlLang]) return urlLang;
 
-    // 2. Check localStorage for saved preference
+    // 2. Check localStorage for previously chosen preference
     const savedLang = localStorage.getItem('flowdesk_lang');
     if (savedLang && this.translations[savedLang]) return savedLang;
 
-    // 3. Check browser language
-    const browserLang = navigator.language.split('-')[0];
-    if (this.translations[browserLang]) return browserLang;
-
-    // 4. Return default
+    // 3. Default — Estonian. Browser language is intentionally ignored so
+    // the canonical Estonian content stays consistent for crawlers and for
+    // first-time visitors landing from organic search.
     return this.defaultLang;
   },
 
