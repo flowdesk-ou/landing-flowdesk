@@ -41,8 +41,9 @@ if (!$name || !$email || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$company
   exit;
 }
 
-// Build email
-$to      = $CONTACT_EMAIL;
+// Build email. Quiz leads go to the shared business inbox (not the
+// personal $CONTACT_EMAIL that the main contact form uses).
+$to      = 'info@flowdesk.ee';
 $subject = "Sobivustest: {$score}% — {$tierLbl} ({$company})";
 
 $body  = "Uus sobivustesti lead\n";
