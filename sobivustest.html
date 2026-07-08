@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="et">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sobivustest — kas Flowdesk sobib Sinu ettevõttele? | Flowdesk</title>
+  <meta name="description"
+    content="Vasta 5 kiirele küsimusele ja testi 1 minutiga, millises ulatuses katab Flowdesk Sinu töökoja või teenusettevõtte vajadused. Kohene sobivusprotsent ja personaalne soovitus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favv.svg" />
+  <link rel="canonical" href="https://flowdesk.ee/sobivustest.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Flowdesk" />
+  <meta property="og:locale" content="et_EE" />
+  <meta property="og:title" content="Sobivustest — kas Flowdesk sobib Sinu ettevõttele?" />
+  <meta property="og:description"
+    content="Vasta 5 kiirele küsimusele ja testi 1 minutiga, kui hästi Flowdesk katab Sinu ettevõtte vajadused." />
+  <meta property="og:url" content="https://flowdesk.ee/sobivustest.html" />
+  <meta property="og:image" content="https://flowdesk.ee/assets/socimage.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./quiz.css" />
+</head>
+
+<body data-page="sobivustest">
+  <!-- Minimal campaign header: logo, language switch and a single CTA. -->
+  <header class="site-header header-on-light">
+    <div class="container header-inner">
+      <a href="./index.html" class="logo" data-qi18n="chrome.backToSite" title="Flowdesk.ee">
+        <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="logo-mark" />
+      </a>
+      <div class="header-right" style="margin-left:auto;">
+        <div class="lang-dropdown">
+          <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Vaheta keelt / Switch language">
+            <span class="lang-label">Eng</span>
+          </button>
+          <ul class="lang-menu" role="menu">
+            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti">Est</button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English">Eng</button></li>
+          </ul>
+        </div>
+        <a href="https://app.flowdesk.ee/onboarding" class="header-cta" data-qi18n="chrome.cta">Alusta tasuta</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="quiz-page">
+    <div class="quiz-shell">
+      <div id="quiz-root"><!-- funnel rendered by quiz.js --></div>
+      <noscript>
+        <div class="quiz-card">
+          <p data-qi18n="chrome.noscript">Testi läbimiseks palun luba brauseris JavaScript.</p>
+        </div>
+      </noscript>
+    </div>
+  </main>
+
+  <!-- Footer stays hidden during the funnel; quiz.js reveals it on the result screen. -->
+  <footer class="site-footer quiz-footer" hidden>
+    <div class="container footer-top">
+      <div class="footer-left">
+        <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />
+        <p class="footer-tagline" data-qi18n="chrome.footerTagline">Broneeringud, töölehed, laoseis ja analüütika — kõik ühes kohas.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <div class="footer-copy">Flowdesk 2026</div>
+    </div>
+  </footer>
+
+  <script src="./assets/quiz-copy.js"></script>
+  <script src="./assets/quiz.js"></script>
+</body>
+
+</html>
