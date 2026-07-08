@@ -148,7 +148,7 @@ window.QUIZ_COPY = {
         heading: 'Tõenäoliselt vajad teistsugust lahendust',
         body: 'Tundub, et Sinu ettevõtte struktuur või vajadused (nt raske tootmine või spetsiifiline rätseplahendus) nõuavad keerukamat ERP-süsteemi, mitte teenindusele suunatud lihtsat töölauda. See on täiesti okei — aitan Sul leida õige suuna ja võtan Sinuga ühendust, et koos parim lahendus üles leida.',
         primary: 'Broneeri tasuta konsultatsioon',
-        primaryHref: 'mailto:aigarsild@gmail.com?subject=Sobivustest%20%E2%80%94%20ERP%20konsultatsioon',
+        primaryHref: 'mailto:info@flowdesk.ee?subject=Sobivustest%20%E2%80%94%20ERP%20konsultatsioon',
         secondary: null,
         secondaryHref: null
       },
@@ -289,7 +289,7 @@ window.QUIZ_COPY = {
         heading: 'You likely need a different kind of solution',
         body: 'It looks like your company’s structure or needs (e.g. heavy manufacturing or a specific custom build) call for a more complex ERP system rather than a simple service-focused board. That’s completely fine — I’ll help you find the right direction and get in touch to figure out the best solution together.',
         primary: 'Book a free consultation',
-        primaryHref: 'mailto:aigarsild@gmail.com?subject=Business-fit%20test%20%E2%80%94%20ERP%20consultation',
+        primaryHref: 'mailto:info@flowdesk.ee?subject=Business-fit%20test%20%E2%80%94%20ERP%20consultation',
         secondary: null,
         secondaryHref: null
       },
