@@ -147,6 +147,8 @@
     if (q.type === 'multi') wrap.appendChild(el('p', { class: 'quiz-q-multi' }, t().nav.multiHint));
 
     const opts = el('div', { class: 'quiz-options' });
+    let locked = false; // guards single-select against a double-advance
+
     q.options.forEach(opt => {
       const selected = q.type === 'multi'
         ? (answers[q.id] || []).includes(opt.id)
@@ -163,7 +165,25 @@
       btn.appendChild(mark);
       btn.appendChild(body);
 
-      btn.addEventListener('click', () => selectOption(q, opt.id, qi));
+      // Update selection IN PLACE (toggle classes) rather than re-rendering
+      // the card — a re-render would replay the card's fade-in and flash.
+      btn.addEventListener('click', () => {
+        if (q.type === 'multi') {
+          const list = answers[q.id] || [];
+          const idx = list.indexOf(opt.id);
+          if (idx >= 0) { list.splice(idx, 1); btn.classList.remove('is-selected'); }
+          else { list.push(opt.id); btn.classList.add('is-selected'); }
+          answers[q.id] = list;
+          setNextEnabled(list.length > 0);
+        } else {
+          if (locked) return;
+          locked = true;
+          answers[q.id] = opt.id;
+          opts.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          setTimeout(() => advance(qi), 260);
+        }
+      });
       opts.appendChild(btn);
     });
     wrap.appendChild(opts);
@@ -181,26 +201,18 @@
       class: 'btn btn--accent quiz-next' + (answered ? '' : ' is-disabled'),
       type: 'button'
     }, t().nav.next);
-    if (answered) next.addEventListener('click', () => advance(qi));
+    next.addEventListener('click', () => {
+      if (!next.classList.contains('is-disabled')) advance(qi);
+    });
     navRow.appendChild(next);
     wrap.appendChild(navRow);
 
-    root.appendChild(wrap);
-  }
-
-  function selectOption(q, optId, qi) {
-    if (q.type === 'multi') {
-      const list = answers[q.id] || [];
-      const idx = list.indexOf(optId);
-      if (idx >= 0) list.splice(idx, 1); else list.push(optId);
-      answers[q.id] = list;
-      renderQuestion(qi); // re-render to update selection + enable Next
-    } else {
-      answers[q.id] = optId;
-      // Snappy single-select: brief highlight, then auto-advance
-      renderQuestion(qi);
-      setTimeout(() => advance(qi), 260);
+    // Toggles the Next button without re-rendering (used by multi-select).
+    function setNextEnabled(enabled) {
+      next.classList.toggle('is-disabled', !enabled);
     }
+
+    root.appendChild(wrap);
   }
 
   function advance(qi) {
