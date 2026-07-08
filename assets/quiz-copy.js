@@ -7,6 +7,9 @@
 
    Max attainable: Q1 30 + Q2 20 + Q3 15 + Q4 25 + Q5 10 = 100.
    Q4 is multi-select (+5 per pick) and is capped at 25 in the engine.
+   Q4 options also carry `solves` — the Flowdesk feature that
+   addresses that bottleneck, echoed back on the result screen so
+   the recommendation feels personal (identity over numbers).
    ============================================================ */
 window.QUIZ_COPY = {
   // ---------- ESTONIAN ----------
@@ -14,7 +17,7 @@ window.QUIZ_COPY = {
     langLabelOther: 'Eng',
     chrome: {
       cta: 'Alusta tasuta',
-      backToSite: '← Flowdesk.ee',
+      nav: { features: 'Funktsionaalsus', pricing: 'Hinnakiri', about: 'Meist', menu: 'Menüü' },
       footerTagline: 'Broneeringud, töölehed, laoseis ja analüütika — kõik ühes kohas.',
       noscript: 'Testi läbimiseks palun luba brauseris JavaScript.'
     },
@@ -22,26 +25,26 @@ window.QUIZ_COPY = {
     // Step 1 — the "hook" / intro screen
     intro: {
       eyebrow: 'Ärisobivuse test · 1 minut',
-      title: 'Kas Sinu töökoda või teenusettevõte on digitaliseerimiseks valmis?',
-      subtitle: 'Vasta 5 kiirele küsimusele ja testi 1 minuti jooksul, millises ulatuses katab Flowdesk Sinu ettevõtte vajadused.',
+      title: 'Kas Flowdesk sobib Sinu ettevõttele?',
+      subtitle: 'Vasta 5 kiirele küsimusele ja näe kohe, kui hästi Flowdesk katab Sinu töökoja või teenusettevõtte vajadused.',
       bullets: [
-        '5 kiiret valikvastust',
-        'Kohene sobivusprotsent',
-        'Personaalne soovitus'
+        '5 kiiret valikvastust — pikki tekstivälju pole',
+        'Kohene sobivusprotsent ja personaalne soovitus',
+        'Tasuta, ilma kohustusteta'
       ],
-      start: 'Alusta testi'
+      trust: 'Ehitatud Eesti töökodadele ja teenusettevõtetele.',
+      start: 'Alusta testi',
+      startMeta: 'Võtab ~1 minuti'
     },
 
     // Progress + navigation
-    of: 'küsimus',
+    of: 'Küsimus',
     nav: { back: 'Tagasi', next: 'Edasi', multiHint: 'Vali kõik, mis kehtivad' },
-    weight: 'Kaal',
 
     // Step 2 — the five questions
     questions: [
       {
         id: 'valdkond',
-        weight: 30,
         title: 'Mis on Sinu ettevõtte peamine tegevusvaldkond?',
         hint: 'Flowdesk on ehitatud spetsiaalselt teenindusele.',
         type: 'single',
@@ -55,7 +58,6 @@ window.QUIZ_COPY = {
       },
       {
         id: 'haldus',
-        weight: 20,
         title: 'Kuidas te praegu igapäevaseid töid, kliente ja ladu haldate?',
         hint: 'Siin otsime „valu", mida Flowdesk lahendab — andmete killustatust.',
         type: 'single',
@@ -68,7 +70,6 @@ window.QUIZ_COPY = {
       },
       {
         id: 'tootajad',
-        weight: 15,
         title: 'Mitu töötajat (tarkvara kasutajat) teil igapäevaselt on?',
         hint: 'Flowdesk on loodud VKE-dele — väikese ja keskmise suurusega ettevõtetele.',
         type: 'single',
@@ -81,22 +82,20 @@ window.QUIZ_COPY = {
       },
       {
         id: 'pudelikaelad',
-        weight: 25,
         title: 'Millised on Sinu ettevõtte suurimad igapäevased pudelikaelad?',
         hint: 'Vali kõik, mis kehtivad — iga valik lisab sobivust.',
         type: 'multi',
         options: [
-          { id: 'kliendiinfo', label: 'Kliendiinfo ja tööde ajalugu ei ole ühest kohast kättesaadav', points: 5 },
-          { id: 'arveldamine', label: 'Arveldamine võtab kaua, ununeb või tuleb teha käsitööna teises programmis', points: 5 },
-          { id: 'laoseis', label: 'Laoseis ei vasta tegelikkusele, inventuur on piin', points: 5 },
-          { id: 'ylevaade', label: 'Puudub visuaalne ülevaade, millises staadiumis töö on', points: 5 },
-          { id: 'topelt', label: 'Andmete mitmekordne sisestamine tekitab vigu ja raiskab aega', points: 5 },
-          { id: 'analuutika', label: 'Ei ole reaalajas analüütikat käibe ega tiimi koormuse kohta', points: 5 }
+          { id: 'kliendiinfo', label: 'Kliendiinfo ja tööde ajalugu ei ole ühest kohast kättesaadav', points: 5, solves: 'Kliendikaardid ja tööde ajalugu ühes vaates' },
+          { id: 'arveldamine', label: 'Arveldamine võtab kaua, ununeb või tuleb teha käsitööna teises programmis', points: 5, solves: 'Arved otse töölehelt, paari klikiga' },
+          { id: 'laoseis', label: 'Laoseis ei vasta tegelikkusele, inventuur on piin', points: 5, solves: 'Reaalajas laoseis ja lihtsam inventuur' },
+          { id: 'ylevaade', label: 'Puudub visuaalne ülevaade, millises staadiumis töö on', points: 5, solves: 'Kanban-töölaud näitab iga töö staadiumit' },
+          { id: 'topelt', label: 'Andmete mitmekordne sisestamine tekitab vigu ja raiskab aega', points: 5, solves: 'Andmed sisestad korra — edasi liiguvad ise' },
+          { id: 'analuutika', label: 'Ei ole reaalajas analüütikat käibe ega tiimi koormuse kohta', points: 5, solves: 'Reaalajas analüütika käibe ja koormuse kohta' }
         ]
       },
       {
         id: 'oluline',
-        weight: 10,
         title: 'Mis on Sinu jaoks uue tarkvara juures kõige olulisem?',
         hint: '',
         type: 'single',
@@ -111,16 +110,17 @@ window.QUIZ_COPY = {
 
     // Step 3 — analysing + lead-capture gate
     gate: {
-      analyzing: 'Analüüsime andmeid…',
-      ready: 'Sinu ettevõtte sobivuse profiil on valmis!',
-      lead: 'Sisesta oma andmed ja vaata tulemust:',
+      analyzing: 'Analüüsime Sinu vastuseid…',
+      ready: 'Sinu sobivusprofiil on valmis!',
+      lead: 'Sisesta oma andmed ja näe tulemust ning personaalset soovitust:',
       name: 'Nimi',
       email: 'E-posti aadress',
       company: 'Ettevõtte nimi',
       phone: 'Telefon',
       optional: 'valikuline',
-      submit: 'Vaata tulemust ja saa detailne raport',
-      privacy: 'Me ei jaga Sinu andmeid kolmandate osapooltega.'
+      emailError: 'Palun sisesta korrektne e-posti aadress',
+      submit: 'Näita mu tulemust',
+      privacy: 'Me ei jaga Sinu andmeid kolmandate osapooltega. Ei rämpsposti.'
     },
 
     // Step 4 — result screens keyed by tier
@@ -128,7 +128,7 @@ window.QUIZ_COPY = {
       perfect: {
         badge: 'Ideaalne sobivus',
         heading: 'Flowdesk sobib Sinu ettevõttele',
-        body: 'Teie peamised pudelikaelad ja tööprotsessid on täpselt need, mille lahendamiseks Flowdesk on ehitatud. Sa ei vaja rasket IT-projekti, vaid lihtsat lahendust, mille saad käima minutitega.',
+        body: 'Sinu tööprotsessid ja pudelikaelad on täpselt need, mille lahendamiseks Flowdesk on ehitatud. Sa ei vaja rasket IT-projekti — vaid lihtsat lahendust, mille saad käima minutitega.',
         primary: 'Alusta 14 päeva tasuta',
         primaryHref: 'https://app.flowdesk.ee/onboarding',
         secondary: 'Vaata funktsionaalsust',
@@ -137,7 +137,7 @@ window.QUIZ_COPY = {
       strong: {
         badge: 'Tugev potentsiaal',
         heading: 'Flowdesk katab suurema osa Sinu vajadustest',
-        body: 'Kanban-töölaud ja arveldamine katavad enamiku Sinu vajadustest, kuigi mõned spetsiifilisemad ootused võivad nõuda tööprotsessi kerget kohandamist. Oleme digitaliseerinud mitmeid sarnaseid ettevõtteid — võtame Sinuga ühendust, et arutada parimat lahendust.',
+        body: 'Kanban-töölaud ja arveldamine katavad enamiku Sinu vajadustest, kuigi mõned spetsiifilisemad ootused võivad nõuda tööprotsessi kerget kohandamist. Oleme digitaliseerinud mitmeid sarnaseid ettevõtteid — võtame Sinuga ühendust, et leida parim lahendus.',
         primary: 'Proovi 14 päeva tasuta',
         primaryHref: 'https://app.flowdesk.ee/onboarding',
         secondary: 'Vaata funktsionaalsust',
@@ -146,12 +146,13 @@ window.QUIZ_COPY = {
       weak: {
         badge: 'Nõrk sobivus',
         heading: 'Tõenäoliselt vajad teistsugust lahendust',
-        body: 'Tundub, et Sinu ettevõtte struktuur või vajadused (nt raske tootmine või spetsiifiline rätseplahendus) nõuavad keerukamat ERP-süsteemi, mitte teenindusele suunatud lihtsat töölauda. See on täiesti okei — aitan Sul leida õige suuna. Võtan Sinuga ühendust, et koos parim lahendus üles leida.',
+        body: 'Tundub, et Sinu ettevõtte struktuur või vajadused (nt raske tootmine või spetsiifiline rätseplahendus) nõuavad keerukamat ERP-süsteemi, mitte teenindusele suunatud lihtsat töölauda. See on täiesti okei — aitan Sul leida õige suuna ja võtan Sinuga ühendust, et koos parim lahendus üles leida.',
         primary: 'Broneeri tasuta konsultatsioon',
         primaryHref: 'mailto:aigarsild@gmail.com?subject=Sobivustest%20%E2%80%94%20ERP%20konsultatsioon',
         secondary: null,
         secondaryHref: null
       },
+      solvesIntro: 'Flowdesk lahendab just need pudelikaelad, mille Sa välja tõid:',
       fitLabel: 'sobivus',
       restart: 'Tee test uuesti'
     }
@@ -162,31 +163,31 @@ window.QUIZ_COPY = {
     langLabelOther: 'Est',
     chrome: {
       cta: 'Start free',
-      backToSite: '← Flowdesk.ee',
+      nav: { features: 'Features', pricing: 'Pricing', about: 'About', menu: 'Menu' },
       footerTagline: 'Bookings, work orders, inventory and analytics — all in one place.',
       noscript: 'Please enable JavaScript to take the test.'
     },
 
     intro: {
       eyebrow: 'Business-fit test · 1 minute',
-      title: 'Is your workshop or service business ready to go digital?',
-      subtitle: 'Answer 5 quick questions and find out in one minute how well Flowdesk covers your company’s needs.',
+      title: 'Is Flowdesk a fit for your business?',
+      subtitle: 'Answer 5 quick questions and see instantly how well Flowdesk covers your workshop or service business.',
       bullets: [
-        '5 quick multiple-choice questions',
-        'Instant fit score',
-        'Personal recommendation'
+        '5 quick multiple-choice questions — no long text fields',
+        'Instant fit score and a personal recommendation',
+        'Free, no commitment'
       ],
-      start: 'Start the test'
+      trust: 'Built for workshops and service businesses.',
+      start: 'Start the test',
+      startMeta: 'Takes ~1 minute'
     },
 
-    of: 'question',
+    of: 'Question',
     nav: { back: 'Back', next: 'Next', multiHint: 'Select all that apply' },
-    weight: 'Weight',
 
     questions: [
       {
         id: 'valdkond',
-        weight: 30,
         title: 'What is your company’s main line of business?',
         hint: 'Flowdesk is built specifically for service businesses.',
         type: 'single',
@@ -200,7 +201,6 @@ window.QUIZ_COPY = {
       },
       {
         id: 'haldus',
-        weight: 20,
         title: 'How do you currently manage daily jobs, clients and inventory?',
         hint: 'Here we look for the “pain” Flowdesk solves — fragmented data.',
         type: 'single',
@@ -213,7 +213,6 @@ window.QUIZ_COPY = {
       },
       {
         id: 'tootajad',
-        weight: 15,
         title: 'How many employees (software users) do you have day to day?',
         hint: 'Flowdesk is built for SMEs — small and medium-sized businesses.',
         type: 'single',
@@ -226,22 +225,20 @@ window.QUIZ_COPY = {
       },
       {
         id: 'pudelikaelad',
-        weight: 25,
         title: 'What are your company’s biggest daily bottlenecks?',
         hint: 'Select all that apply — each one adds to your fit.',
         type: 'multi',
         options: [
-          { id: 'kliendiinfo', label: 'Client info and job history aren’t available from one place', points: 5 },
-          { id: 'arveldamine', label: 'Invoicing takes too long, gets forgotten or is done by hand elsewhere', points: 5 },
-          { id: 'laoseis', label: 'Stock levels don’t match reality, stocktaking is painful', points: 5 },
-          { id: 'ylevaade', label: 'No visual overview of what stage each job is in', points: 5 },
-          { id: 'topelt', label: 'Entering data multiple times causes errors and wastes time', points: 5 },
-          { id: 'analuutika', label: 'No real-time analytics on revenue or team workload', points: 5 }
+          { id: 'kliendiinfo', label: 'Client info and job history aren’t available from one place', points: 5, solves: 'Client cards and job history in one view' },
+          { id: 'arveldamine', label: 'Invoicing takes too long, gets forgotten or is done by hand elsewhere', points: 5, solves: 'Invoices straight from the work order, in a few clicks' },
+          { id: 'laoseis', label: 'Stock levels don’t match reality, stocktaking is painful', points: 5, solves: 'Real-time stock levels and easier stocktaking' },
+          { id: 'ylevaade', label: 'No visual overview of what stage each job is in', points: 5, solves: 'A Kanban board shows every job’s stage' },
+          { id: 'topelt', label: 'Entering data multiple times causes errors and wastes time', points: 5, solves: 'Enter data once — it flows onward by itself' },
+          { id: 'analuutika', label: 'No real-time analytics on revenue or team workload', points: 5, solves: 'Real-time analytics on revenue and workload' }
         ]
       },
       {
         id: 'oluline',
-        weight: 10,
         title: 'What matters most to you in new software?',
         hint: '',
         type: 'single',
@@ -256,22 +253,23 @@ window.QUIZ_COPY = {
 
     gate: {
       analyzing: 'Analysing your answers…',
-      ready: 'Your company’s fit profile is ready!',
-      lead: 'Enter your details to see the result:',
+      ready: 'Your fit profile is ready!',
+      lead: 'Enter your details to see the result and a personal recommendation:',
       name: 'Name',
       email: 'Email address',
       company: 'Company name',
       phone: 'Phone',
       optional: 'optional',
-      submit: 'See the result and get a detailed report',
-      privacy: 'We never share your data with third parties.'
+      emailError: 'Please enter a valid email address',
+      submit: 'Show my result',
+      privacy: 'We never share your data with third parties. No spam.'
     },
 
     results: {
       perfect: {
         badge: 'Perfect fit',
         heading: 'Flowdesk is a great match for your business',
-        body: 'Your main bottlenecks and workflows are exactly what Flowdesk was built to solve. You don’t need a heavy IT project — just a simple solution you can get running in minutes.',
+        body: 'Your workflows and bottlenecks are exactly what Flowdesk was built to solve. You don’t need a heavy IT project — just a simple solution you can get running in minutes.',
         primary: 'Start 14 days free',
         primaryHref: 'https://app.flowdesk.ee/onboarding',
         secondary: 'See the features',
@@ -280,7 +278,7 @@ window.QUIZ_COPY = {
       strong: {
         badge: 'Strong potential',
         heading: 'Flowdesk covers most of your needs',
-        body: 'The Kanban board and invoicing cover most of what you need, though a few more specific expectations may call for light workflow adjustments. We’ve digitalised many similar businesses — we’ll get in touch to discuss the best setup for you.',
+        body: 'The Kanban board and invoicing cover most of what you need, though a few more specific expectations may call for light workflow adjustments. We’ve digitalised many similar businesses — we’ll get in touch to find the best setup for you.',
         primary: 'Try 14 days free',
         primaryHref: 'https://app.flowdesk.ee/onboarding',
         secondary: 'See the features',
@@ -295,6 +293,7 @@ window.QUIZ_COPY = {
         secondary: null,
         secondaryHref: null
       },
+      solvesIntro: 'Flowdesk tackles exactly the bottlenecks you flagged:',
       fitLabel: 'fit',
       restart: 'Retake the test'
     }

@@ -6,13 +6,22 @@
    Only the funnel-specific components live here.
    ============================================================ */
 
+/* Solid, legible sticky header once the user scrolls off the light top.
+   (This page has no script.js; quiz.js toggles .is-scrolled.) */
+body[data-page="sobivustest"] .site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid rgba(15, 24, 41, 0.08);
+}
+
 /* Full-height brand gradient stage — the signature hero look */
 .quiz-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(var(--header-h) + 32px) 20px 48px;
+  padding: calc(var(--header-h) + 40px) 20px 72px;
   background: radial-gradient(102.71% 126.37% at 15.53% 3.68%,
     #FFFFFF 0%, #ACBDFB 29.57%, #101833 97.12%);
   position: relative;
@@ -114,7 +123,26 @@
   font-size: 0.85rem;
   font-weight: 700;
 }
-.quiz-start { width: 100%; justify-content: center; }
+.quiz-start-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.quiz-start { justify-content: center; }
+.quiz-start-meta { font-size: 0.85rem; color: var(--text-muted); }
+.quiz-intro-trust {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.quiz-intro-trust::before {
+  content: '★';
+  color: var(--primary);
+}
 
 /* ---- Progress ------------------------------------------------ */
 .quiz-progress { margin-bottom: 28px; }
@@ -293,6 +321,8 @@
   transition: border-color 0.15s ease;
 }
 .quiz-field input:focus { outline: none; border-color: var(--primary); }
+.quiz-field.is-invalid input { border-color: #F65164; background: rgba(246, 81, 100, 0.04); }
+.quiz-field-error { font-size: 0.78rem; color: #D63B4E; font-weight: 500; }
 .quiz-submit { width: 100%; justify-content: center; margin-top: 6px; }
 .quiz-submit.is-loading { opacity: 0.7; pointer-events: none; }
 .quiz-privacy {
@@ -368,6 +398,33 @@
   max-width: 480px;
   margin: 0 auto 28px;
 }
+/* Personalised proof — the user's bottlenecks echoed as solved features */
+.quiz-solves {
+  text-align: left;
+  background: rgba(78, 124, 255, 0.05);
+  border: 1px solid rgba(78, 124, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin: 0 auto 28px;
+  max-width: 480px;
+}
+.quiz-solves-intro {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.quiz-solves-list { display: flex; flex-direction: column; gap: 10px; }
+.quiz-solves-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+.quiz-solves-list .quiz-tick { width: 22px; height: 22px; margin-top: 1px; }
+
 .quiz-result-cta {
   display: flex;
   flex-wrap: wrap;
@@ -387,9 +444,6 @@
   text-underline-offset: 3px;
 }
 .quiz-restart:hover { color: var(--ink); }
-
-/* ---- Minimal footer for the campaign page -------------------- */
-.quiz-footer .footer-top { justify-content: center; text-align: center; }
 
 /* ---- Responsive ---------------------------------------------- */
 @media (max-width: 560px) {

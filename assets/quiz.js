@@ -111,9 +111,14 @@
     c.bullets.forEach(b => list.appendChild(el('li', null, `<span class="quiz-tick">✓</span>${b}`)));
     wrap.appendChild(list);
 
+    const startRow = el('div', { class: 'quiz-start-row' });
     const start = el('button', { class: 'btn btn--accent btn--lg quiz-start', type: 'button' }, c.start);
     start.addEventListener('click', () => { stepIndex = 1; render(); });
-    wrap.appendChild(start);
+    startRow.appendChild(start);
+    if (c.startMeta) startRow.appendChild(el('span', { class: 'quiz-start-meta' }, c.startMeta));
+    wrap.appendChild(startRow);
+
+    if (c.trust) wrap.appendChild(el('p', { class: 'quiz-intro-trust' }, c.trust));
 
     root.appendChild(wrap);
   }
@@ -127,12 +132,14 @@
     const total = questions().length;
     const wrap = el('div', { class: 'quiz-card' });
 
-    // progress
+    // Progress — shows position only. We deliberately do NOT expose the
+    // internal question weights: mid-quiz should feel like progress, not a
+    // graded test (research: identity/value framing beats scoring mechanics).
     const prog = el('div', { class: 'quiz-progress' });
     prog.appendChild(el('div', { class: 'quiz-progress-bar' },
-      `<span style="width:${Math.round((qi) / total * 100)}%"></span>`));
+      `<span style="width:${Math.round((qi + 1) / total * 100)}%"></span>`));
     prog.appendChild(el('div', { class: 'quiz-progress-label' },
-      `${t().of} ${qi + 1}/${total} · ${t().weight} ${q.weight}%`));
+      `${t().of} ${qi + 1}/${total}`));
     wrap.appendChild(prog);
 
     wrap.appendChild(el('h2', { class: 'quiz-q-title' }, q.title));
@@ -222,34 +229,73 @@
       wrap.appendChild(el('p', { class: 'quiz-q-hint' }, c.lead));
 
       const form = el('form', { class: 'quiz-form', novalidate: 'novalidate' });
-      form.appendChild(field('name', c.name, 'text', true));
-      form.appendChild(field('email', c.email, 'email', true));
-      form.appendChild(field('company', c.company, 'text', true));
-      form.appendChild(field('phone', `${c.phone} <span class="quiz-optional">(${c.optional})</span>`, 'tel', false));
+      form.appendChild(field('name', c.name, 'text', true, { autocomplete: 'name' }));
+      const emailField = field('email', c.email, 'email', true, { autocomplete: 'email', inputmode: 'email' }, c.emailError);
+      form.appendChild(emailField);
+      form.appendChild(field('company', c.company, 'text', true, { autocomplete: 'organization' }));
+      form.appendChild(field('phone', `${c.phone} <span class="quiz-optional">(${c.optional})</span>`, 'tel', false, { autocomplete: 'tel', inputmode: 'tel' }));
 
       const submit = el('button', { class: 'btn btn--accent btn--lg quiz-submit', type: 'submit' }, c.submit);
       form.appendChild(submit);
       form.appendChild(el('p', { class: 'quiz-privacy' }, c.privacy));
 
+      wireEmailValidation(emailField);
       form.addEventListener('submit', onLeadSubmit);
       wrap.appendChild(form);
+      form.querySelector('input')?.focus();
     }, 1400);
   }
 
-  function field(name, labelHtml, type, required) {
+  function field(name, labelHtml, type, required, attrs, errorMsg) {
     const f = el('div', { class: 'quiz-field' });
     const label = el('label', { for: `q-${name}` });
     label.innerHTML = labelHtml;
-    const input = el('input', { id: `q-${name}`, name: name, type: type });
+    const input = el('input', Object.assign({ id: `q-${name}`, name: name, type: type }, attrs || {}));
     if (required) input.required = true;
     f.appendChild(label);
     f.appendChild(input);
+    if (errorMsg) {
+      const err = el('span', { class: 'quiz-field-error' }, errorMsg);
+      err.hidden = true;
+      f.appendChild(err);
+    }
     return f;
+  }
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Inline validation micro-interaction: flag a bad email only after the
+  // user leaves the field, and clear the flag as soon as it becomes valid.
+  function wireEmailValidation(fieldEl) {
+    const input = fieldEl.querySelector('input');
+    const err = fieldEl.querySelector('.quiz-field-error');
+    const setState = () => {
+      const val = input.value.trim();
+      const ok = val === '' || EMAIL_RE.test(val);
+      fieldEl.classList.toggle('is-invalid', !ok);
+      if (err) err.hidden = ok;
+    };
+    input.addEventListener('blur', setState);
+    input.addEventListener('input', () => {
+      if (fieldEl.classList.contains('is-invalid')) setState();
+    });
   }
 
   function onLeadSubmit(e) {
     e.preventDefault();
     const form = e.currentTarget;
+
+    // Surface our inline email error first (friendlier than the native bubble),
+    // then fall back to native validation for the other required fields.
+    const emailField = form.querySelector('#q-email').closest('.quiz-field');
+    const emailVal = form.querySelector('#q-email').value.trim();
+    if (!EMAIL_RE.test(emailVal)) {
+      emailField.classList.add('is-invalid');
+      const err = emailField.querySelector('.quiz-field-error');
+      if (err) err.hidden = false;
+      form.querySelector('#q-email').focus();
+      return;
+    }
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
     const btn = form.querySelector('.quiz-submit');
@@ -307,6 +353,24 @@
     wrap.appendChild(el('h2', { class: 'quiz-result-heading' }, res.heading));
     wrap.appendChild(el('p', { class: 'quiz-result-body' }, res.body));
 
+    // Personalised proof — echo the user's own bottlenecks back as the
+    // Flowdesk features that solve them (identity over numbers). Only for
+    // fits worth pursuing; a weak fit isn't sent to the product.
+    if (resultTier !== 'weak') {
+      const solved = (answers.pudelikaelad || [])
+        .map(id => questions().find(q => q.id === 'pudelikaelad')
+          .options.find(o => o.id === id))
+        .filter(o => o && o.solves);
+      if (solved.length) {
+        const box = el('div', { class: 'quiz-solves' });
+        box.appendChild(el('p', { class: 'quiz-solves-intro' }, r.solvesIntro));
+        const ul = el('ul', { class: 'quiz-solves-list' });
+        solved.forEach(o => ul.appendChild(el('li', null, `<span class="quiz-tick">✓</span>${o.solves}`)));
+        box.appendChild(ul);
+        wrap.appendChild(box);
+      }
+    }
+
     const cta = el('div', { class: 'quiz-result-cta' });
     const primary = el('a', { class: 'btn btn--accent btn--lg', href: res.primaryHref }, res.primary);
     cta.appendChild(primary);
@@ -324,7 +388,6 @@
     wrap.appendChild(restart);
 
     root.appendChild(wrap);
-    revealFooter();
     // Animate the gauge fill after paint
     requestAnimationFrame(() => setGauge(resultScore));
   }
@@ -362,10 +425,37 @@
     requestAnimationFrame(tick);
   }
 
-  // Footer stays hidden during the funnel, appears with the result
-  function revealFooter() {
-    const footer = document.querySelector('.quiz-footer');
-    if (footer) footer.hidden = false;
+  // ============================================================
+  //  Site chrome behaviour — mobile nav (self-contained, no script.js)
+  // ============================================================
+  function initMobileNav() {
+    const nav = document.querySelector('.main-nav');
+    const toggle = document.querySelector('.nav-toggle');
+    const overlay = document.querySelector('.nav-overlay');
+    if (!nav || !toggle) return;
+
+    const setOpen = open => {
+      nav.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('nav-open', open);
+      if (overlay) overlay.setAttribute('aria-hidden', String(!open));
+    };
+    toggle.addEventListener('click', () => {
+      setOpen(nav.getAttribute('aria-expanded') !== 'true');
+    });
+    if (overlay) overlay.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    // Close the menu after tapping a nav link
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  }
+
+  // Subtle solid header once the user scrolls off the light top of the page.
+  function initHeaderScroll() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   // ============================================================
@@ -403,6 +493,8 @@
 
   // ---- boot ------------------------------------------------------
   initLangControls();
+  initMobileNav();
+  initHeaderScroll();
   applyChrome();
   render();
 })();
