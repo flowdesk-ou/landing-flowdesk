@@ -17,6 +17,13 @@ AddDefaultCharset UTF-8
   # If on canonical host but not https, force https
   RewriteCond %{HTTPS} !=on
   RewriteRule ^(.*)$ https://flowdesk.ee/$1 [R=301,L]
+
+  # English business-fit quiz: expose a clean public URL while keeping the
+  # implementation as a static HTML file.
+  RewriteCond %{THE_REQUEST} \s/+businessfit\.html(?:[?\s]) [NC]
+  RewriteRule ^businessfit\.html$ /businessfit [R=301,L]
+  RewriteRule ^businessfit/$ /businessfit [R=301,L]
+  RewriteRule ^businessfit$ businessfit.html [L]
 </IfModule>
 
 # ----- Correct content types for SEO files -----

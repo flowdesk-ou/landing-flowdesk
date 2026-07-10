@@ -1,7 +1,7 @@
 /* ============================================================
    Flowdesk Business-Fit Quiz — engine
    ------------------------------------------------------------
-   Self-contained funnel controller for sobivustest.html.
+   Self-contained funnel controller for sobivustest.html and businessfit.html.
    Renders every screen from window.QUIZ_COPY (see quiz-copy.js),
    scores the answers, gates the result behind a lead form and
    posts the lead to quiz.php.
@@ -17,8 +17,13 @@
   const LEAD_ENDPOINT = './quiz.php';
   const Q4_CAP = 25; // multi-select bottleneck question is capped at 25%
 
-  // Language: reuse the site-wide preference key so the toggle feels native.
-  let lang = localStorage.getItem('flowdesk_lang') === 'en' ? 'en' : 'et';
+  // Each localized URL owns its default language. Fall back to the site-wide
+  // preference only if this script is embedded on a page without a default.
+  const pageLang = document.body.dataset.defaultLang;
+  let lang = (pageLang === 'et' || pageLang === 'en')
+    ? pageLang
+    : (localStorage.getItem('flowdesk_lang') === 'en' ? 'en' : 'et');
+  localStorage.setItem('flowdesk_lang', lang);
 
   // Funnel state
   let stepIndex = 0;                 // 0 = intro, 1..N = questions, then gate, then result
@@ -475,10 +480,9 @@
   // ============================================================
   function setLang(next) {
     if (next !== 'et' && next !== 'en') return;
-    lang = next;
-    localStorage.setItem('flowdesk_lang', lang);
-    applyChrome();
-    render();
+    if (next === lang) return;
+    localStorage.setItem('flowdesk_lang', next);
+    window.location.assign(next === 'en' ? './businessfit' : './sobivustest.html');
   }
 
   function initLangControls() {
