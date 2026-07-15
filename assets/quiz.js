@@ -84,6 +84,9 @@
       path.forEach(p => { val = val && val[p]; });
       if (typeof val === 'string') node.textContent = val;
     });
+    // Header CTA points to the language-specific onboarding landing page
+    const headerCta = document.querySelector('.header-cta');
+    if (headerCta && t().chrome.ctaHref) headerCta.setAttribute('href', t().chrome.ctaHref);
     // Language dropdown label shows the *other* language
     document.querySelectorAll('.lang-button .lang-label').forEach(l => {
       l.textContent = t().langLabelOther;
