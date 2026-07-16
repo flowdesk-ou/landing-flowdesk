@@ -17,7 +17,6 @@ window.QUIZ_COPY = {
     langLabelOther: 'Eng',
     chrome: {
       cta: 'Alusta tasuta',
-      ctaHref: 'https://app.flowdesk.ee/onboarding',
       nav: { features: 'Funktsionaalsus', pricing: 'Hinnakiri', about: 'Meist', menu: 'Menüü' },
       footerTagline: 'Broneeringud, töölehed, laoseis ja analüütika — kõik ühes kohas.',
       noscript: 'Testi läbimiseks palun luba brauseris JavaScript.'
@@ -164,7 +163,6 @@ window.QUIZ_COPY = {
     langLabelOther: 'Est',
     chrome: {
       cta: 'Start free',
-      ctaHref: 'https://flowdesk.ee/en/onboarding',
       nav: { features: 'Features', pricing: 'Pricing', about: 'About', menu: 'Menu' },
       footerTagline: 'Bookings, work orders, inventory and analytics — all in one place.',
       noscript: 'Please enable JavaScript to take the test.'
@@ -273,7 +271,7 @@ window.QUIZ_COPY = {
         heading: 'Flowdesk is a great match for your business',
         body: 'Your workflows and bottlenecks are exactly what Flowdesk was built to solve. You don’t need a heavy IT project — just a simple solution you can get running in minutes.',
         primary: 'Start 14 days free',
-        primaryHref: 'https://flowdesk.ee/en/onboarding',
+        primaryHref: 'https://app.flowdesk.ee/onboarding',
         secondary: 'See the features',
         secondaryHref: './features.html'
       },
@@ -282,7 +280,7 @@ window.QUIZ_COPY = {
         heading: 'Flowdesk covers most of your needs',
         body: 'The Kanban board and invoicing cover most of what you need, though a few more specific expectations may call for light workflow adjustments. We’ve digitalised many similar businesses — we’ll get in touch to find the best setup for you.',
         primary: 'Try 14 days free',
-        primaryHref: 'https://flowdesk.ee/en/onboarding',
+        primaryHref: 'https://app.flowdesk.ee/onboarding',
         secondary: 'See the features',
         secondaryHref: './features.html'
       },
