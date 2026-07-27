@@ -52,7 +52,7 @@ window.QUIZ_COPY = {
           { id: 'remont', label: 'Remont, hooldus, paigaldus', note: 'nt autotöökoda, seadmete hooldus', points: 30 },
           { id: 'rent', label: 'Toote- või seadmerent', points: 25 },
           { id: 'jaemyyk', label: 'Jaemüük koos teenindusega', note: 'nt rattapood, arvutipood', points: 25 },
-          { id: 'tootmine', label: 'Klassikaline/suurtootmine või ehitus', note: 'Võib vajada suuremat MES/ERP süsteemi', points: 5 },
+          { id: 'tootmine', label: 'Tootmine, ehitus, kinnisvaraarendus jne', note: 'Võib vajada suuremat MES/ERP süsteemi', points: 5 },
           { id: 'ekaubandus', label: 'Puhas e-kaubandus või kontoriteenused', note: 'nt raamatupidamine jms', points: 0 }
         ]
       },
@@ -62,22 +62,22 @@ window.QUIZ_COPY = {
         hint: 'Siin otsime „valu", mida Flowdesk lahendab — andmete killustatust.',
         type: 'single',
         options: [
-          { id: 'paber', label: 'Paberil, Excelis, valgel tahvlil või peast', note: 'Kõige suurem potentsiaal digitaliseerimiseks', points: 20 },
+          { id: 'paber', label: 'Paberil, Excelis, valgel tahvlil või peast', points: 20 },
           { id: 'mitu', label: 'Mitme erineva programmiga, mis omavahel ei suhtle', points: 20 },
           { id: 'vana', label: 'Spetsiaalse, kuid vananenud või keerulise tarkvaraga', points: 10 },
-          { id: 'erp', label: 'Kaasaegse ERP-iga (nt Business Central, SAP) ja oleme rahul', points: 0 }
+          { id: 'erp', label: 'Kaasaegse ERP-iga (nt Business Central, SAP)', points: 0 }
         ]
       },
       {
         id: 'tootajad',
         title: 'Mitu töötajat (tarkvara kasutajat) teil igapäevaselt on?',
-        hint: 'Flowdesk on loodud VKE-dele — väikese ja keskmise suurusega ettevõtetele.',
+        hint: '',
         type: 'single',
         options: [
-          { id: '1-3', label: '1–3', note: 'Väikeettevõte, vajab kohest lihtsust', points: 10 },
-          { id: '4-15', label: '4–15', note: 'Tüüpiline Flowdeski sihtklient', points: 15 },
-          { id: '16-50', label: '16–50', note: 'Skaleeruv ettevõte, kus reaalajas info on elupäästja', points: 15 },
-          { id: '50+', label: '50+', note: 'Võib sobida, aga sageli on vaja juba keerukamaid lahendusi', points: 5 }
+          { id: '1-3', label: '1–3', points: 10 },
+          { id: '4-15', label: '4–15', points: 15 },
+          { id: '16-50', label: '16–50', points: 15 },
+          { id: '50+', label: '50+', points: 5 }
         ]
       },
       {
@@ -101,9 +101,9 @@ window.QUIZ_COPY = {
         type: 'single',
         options: [
           { id: 'lihtsus', label: 'Lihtsus ja kiirus', note: 'ei mingit IT-projekti ega nädalasi koolitusi', points: 10 },
-          { id: 'seadmed', label: 'Kasutatavus igas seadmes — piisab brauserist', note: 'mobiil, tahvel, arvuti', points: 10 },
+          { id: 'seadmed', label: 'Kasutatavus igas seadmes', note: 'mobiil, tahvel, arvuti', points: 10 },
           { id: 'hind', label: 'Fikseeritud hind ja läbipaistvus', note: 'pole varjatud tasusid', points: 10 },
-          { id: 'ratsep', label: 'Erisoovideni kohandatav keerukas rätsepalahendus', note: 'Flowdesk on pigem valmistoode', points: 0 }
+          { id: 'ratsep', label: 'Erisoovideni kohandatav keerukas rätsepalahendus', note: 'Teie ettevõtte jaoks ehitatud erilahendus', points: 0 }
         ]
       }
     ],
