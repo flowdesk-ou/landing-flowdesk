@@ -31,3 +31,35 @@ AddDefaultCharset UTF-8
   AddType text/xml .xml
   AddType text/plain .txt
 </IfModule>
+
+# ----- Keep non-web files out of the public web root -----
+# The deploy resets the web root to match the git repo, so every tracked
+# file is served unless denied here. Markdown docs, planning notes and the
+# agent config are repo content, not pages.
+
+# Markdown anywhere (DEPLOY.md, DESIGN-SYSTEM.md, docs/*.md, outreach/*.md)
+<FilesMatch "\.md$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Dotfiles that git tracks (.gitignore and friends)
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Whole directories that hold no public assets — 404 rather than 403 so we
+# don't advertise that they exist. Also covers docs/*.tasks.json.
+RedirectMatch 404 ^/(docs|outreach)(/|$)
+RedirectMatch 404 ^/\.(claude|cursor|git)(/|$)
