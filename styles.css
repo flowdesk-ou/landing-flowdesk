@@ -1108,6 +1108,100 @@ html.nav-open { overflow: hidden; }
 .feature-card--dark p { color: rgba(255,255,255,0.65); }
 .feature-card--dark .feature-card-icon { filter: brightness(0) invert(1); }
 
+/* ============================================
+   Capability Grid (grouped feature lists)
+   Two columns of left-aligned cards, each with a
+   lead line and a checked list of what's included.
+   ============================================ */
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.capability-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 36px 32px;
+  text-align: left;
+}
+
+.capability-card-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 18px;
+}
+
+.capability-card h3 {
+  font-size: var(--text-h6);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+/* The lead line — one sentence of why this group matters */
+.capability-lead {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.capability-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.capability-list li {
+  position: relative;
+  padding-left: 26px;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* Same accent check bullet as the pricing feature lists */
+.capability-list li::before {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 15px;
+  height: 15px;
+  background: var(--accent);
+  border-radius: 50%;
+  background-image: url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6L5 9L10 3' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Closing strip — the smaller details, three across */
+.capability-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 24px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(15,22,41,0.1);
+}
+
+.capability-strip h4 {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.capability-strip p {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
 .about-values .section-heading {
   margin-bottom: 40px;
 }
@@ -2684,6 +2778,17 @@ html.nav-open { overflow: hidden; }
   .feature-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .capability-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .capability-card { padding: 28px 24px; }
+  .capability-strip {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 32px;
   }
 
   .demo-layout { grid-template-columns: 1fr; gap: 40px; }

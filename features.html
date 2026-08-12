@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Flowdesk funktsioonid — tööd, ladu, kliendid, arved ja broneeringud</title>
   <meta name="description"
-    content="Kanban-tahvel, töölehed, kliendikaardid, laoseis, arved, broneeringud ja analüütika. Kõik teenindusettevõtte töö ühes vaates." />
+    content="Kanban-tahvel, töölehed, kliendikaardid, laoseis, arved, broneeringud, analüütika ja AI-abiline. Kõik teenindusettevõtte töö ühes vaates." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="et_EE" />
   <meta property="og:title" content="Flowdesk funktsioonid — tööd, ladu, kliendid, arved ja broneeringud" />
   <meta property="og:description"
-    content="Kanban-tahvel, töölehed, kliendikaardid, laoseis, arved, broneeringud ja analüütika. Kõik teenindusettevõtte töö ühes vaates." />
+    content="Kanban-tahvel, töölehed, kliendikaardid, laoseis, arved, broneeringud, analüütika ja AI-abiline. Kõik teenindusettevõtte töö ühes vaates." />
   <meta property="og:url" content="https://flowdesk.ee/features.html" />
   <meta property="og:image" content="https://flowdesk.ee/assets/socimage.png" />
   <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Flowdesk funktsioonid — tööd, ladu, kliendid, arved ja broneeringud" />
   <meta name="twitter:description"
-    content="Kanban-tahvel, töölehed, kliendikaardid, laoseis, arved, broneeringud ja analüütika. Kõik teenindusettevõtte töö ühes vaates." />
+    content="Kanban-tahvel, töölehed, kliendikaardid, laoseis, arved, broneeringud, analüütika ja AI-abiline. Kõik teenindusettevõtte töö ühes vaates." />
   <meta name="twitter:image" content="https://flowdesk.ee/assets/socimage.png" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
@@ -85,7 +85,7 @@
     <section class="page-hero" data-header-theme="dark">
       <div class="container">
         <h1 data-i18n="pages.features.hero.title">Kõik, mida su töökoda vajab</h1>
-        <p class="page-hero-subtitle" data-i18n="pages.features.hero.subtitle">Vastuvõtust arveni, üks platvorm teeb kõik ära.</p>
+        <p class="page-hero-subtitle" data-i18n="pages.features.hero.subtitle">Töö tuleb sisse hommikul, arve läheb välja õhtul. Vahepeal ei pea midagi ümber kirjutama.</p>
       </div>
     </section>
 
@@ -162,24 +162,132 @@
       </div>
     </section>
 
-    <!-- Compact Feature Grid: Inventory, Bookings, Team -->
-    <section class="section reveal" data-header-theme="light">
+    <!-- Full capability breakdown: eight areas + closing detail strip -->
+    <section id="koik-funktsioonid" class="section reveal" data-header-theme="light">
       <div class="container">
-        <div class="feature-grid">
-          <div class="feature-card">
-            <img src="./assets/ladu-icon.svg" alt="" class="feature-card-icon" />
-            <h4 data-i18n="pages.features.inventory.title">Ladu</h4>
-            <p data-i18n="pages.features.inventory.text">Laoseis uueneb automaatselt, hoiatused kui midagi otsa saab.</p>
+        <div class="section-header">
+          <h2 data-i18n="pages.features.all.title">Kõik, mis sees on</h2>
+          <p data-i18n="pages.features.all.lead">Vastuvõtust arveni. Ükski asi ei ela eraldi tabelis.</p>
+        </div>
+
+        <div class="capability-grid">
+          <!-- Jobs -->
+          <div class="capability-card">
+            <img src="./assets/icons/igale teenusele.svg" alt="" class="capability-card-icon" />
+            <h3 data-i18n="pages.features.cap.jobs.title">Tööde haldus</h3>
+            <p class="capability-lead" data-i18n="pages.features.cap.jobs.lead">Üks vaade, kus näed korraga, mis ootab, mis on töös ja mis valmis.</p>
+            <ul class="capability-list">
+              <li data-i18n="pages.features.cap.jobs.i1">Kanban-tahvel lohistamisega, omad tulbad ja juhitud staatusevahetused — süsteem küsib õigel hetkel, kas klienti teavitada.</li>
+              <li data-i18n="pages.features.cap.jobs.i2">Automaatika tulba kaupa: kui töö jõuab staatusesse või lahkub sealt, läheb kliendile SMS või e-kiri ise.</li>
+              <li data-i18n="pages.features.cap.jobs.i3">Töölehel on kõik koos — pildid, märkmed, varuosad ja read ning kogu muudatuste ajalugu.</li>
+              <li data-i18n="pages.features.cap.jobs.i4">Saada kliendile SMS või e-kiri otse töölehelt. Iga sõnum jääb alles.</li>
+              <li data-i18n="pages.features.cap.jobs.i5">Salvestatud vaated — su enda filtrid tööde nimekirjast.</li>
+              <li data-i18n="pages.features.cap.jobs.i6">QR-kood sildil: skaneeri töökojas, näed detaile ja muudad staatust kohapeal.</li>
+            </ul>
           </div>
-          <div class="feature-card">
-            <img src="./assets/icons/kiire seadsitada.svg" alt="" class="feature-card-icon" />
-            <h4 data-i18n="pages.features.bookings.title">Broneeringud</h4>
-            <p data-i18n="pages.features.bookings.text">Planeeri ajad, muuda broneering tööleheks ühe klikiga.</p>
+
+          <!-- Bookings & team planning -->
+          <div class="capability-card">
+            <img src="./assets/icons/kiire seadsitada.svg" alt="" class="capability-card-icon" />
+            <h3 data-i18n="pages.features.cap.bookings.title">Broneeringud ja tiimi plaan</h3>
+            <p class="capability-lead" data-i18n="pages.features.cap.bookings.lead">Kes millal tööl on ja millised ajad on juba võetud.</p>
+            <ul class="capability-list">
+              <li data-i18n="pages.features.cap.bookings.i1">Broneeringute kalender, mis hoiatab kattuvate aegade eest.</li>
+              <li data-i18n="pages.features.cap.bookings.i2">Vahetuste graafik koos kuu tundidega inimese kohta.</li>
+              <li data-i18n="pages.features.cap.bookings.i3">Vastuvõtuvorm, mille väljad paned ise paika iga seadmetüübi jaoks.</li>
+            </ul>
           </div>
-          <div class="feature-card">
-            <img src="./assets/icons/kliendi lojaalsus.svg" alt="" class="feature-card-icon" />
-            <h4 data-i18n="pages.features.team.title">Tiim</h4>
-            <p data-i18n="pages.features.team.text">Rollid, vahetused ja tulemuslikkus — igaüks näeb seda, mida peab.</p>
+
+          <!-- Invoicing -->
+          <div class="capability-card">
+            <img src="./assets/icons/hinnapoliitika.svg" alt="" class="capability-card-icon" />
+            <h3 data-i18n="pages.features.cap.money.title">Arved ja raha</h3>
+            <p class="capability-lead" data-i18n="pages.features.cap.money.lead">Arve valmib töölehelt ja numeratsioon on seadusega korras.</p>
+            <ul class="capability-list">
+              <li data-i18n="pages.features.cap.money.i1">PDF-arved järjestikuse numbriga, A4 või tšekiprinteri formaadis, kliendile e-postiga koos manusega.</li>
+              <li data-i18n="pages.features.cap.money.i2">Väljastuslehed vöötkoodiga.</li>
+              <li data-i18n="pages.features.cap.money.i3">Kiirmüük letis, kui klient tuleb ainult toodet ostma.</li>
+              <li data-i18n="pages.features.cap.money.i4">Maksmata tööd on alati näha — müügiülevaatest üks klikk iga avatud arveni.</li>
+              <li data-i18n="pages.features.cap.money.i5">Kaks vaadet rahale: mis on arveldatud ja mis on päriselt laekunud.</li>
+            </ul>
+          </div>
+
+          <!-- Products & equipment -->
+          <div class="capability-card">
+            <img src="./assets/ladu-icon.svg" alt="" class="capability-card-icon" />
+            <h3 data-i18n="pages.features.cap.products.title">Tooted ja seadmed</h3>
+            <p class="capability-lead" data-i18n="pages.features.cap.products.lead">Kataloog, laoseis ja teadmus, mis koguneb ise.</p>
+            <ul class="capability-list">
+              <li data-i18n="pages.features.cap.products.i1">Tootekataloog kategooriate, otsingu ja vöötkoodi lugemisega.</li>
+              <li data-i18n="pages.features.cap.products.i2">Seadmemudelite baas, kuhu varuosade ajalugu koguneb ise, kui töid lõpetad.</li>
+              <li data-i18n="pages.features.cap.products.i3">Määra oma seadmetüübid — rattad, suusad, mis iganes — igaühel oma vastuvõtuvorm.</li>
+            </ul>
+          </div>
+
+          <!-- Customers -->
+          <div class="capability-card">
+            <img src="./assets/icons/kliendi lojaalsus.svg" alt="" class="capability-card-icon" />
+            <h3 data-i18n="pages.features.cap.customers.title">Kliendid</h3>
+            <p class="capability-lead" data-i18n="pages.features.cap.customers.lead">Üks kliendikaart ja terve ajalugu selle taga.</p>
+            <ul class="capability-list">
+              <li data-i18n="pages.features.cap.customers.i1">Kliendibaas koos kogu teenuste ajalooga.</li>
+              <li data-i18n="pages.features.cap.customers.i2">Duplikaatide otsija ja ohutu liitmine ühe klikiga — ajalugu tuleb kaasa.</li>
+              <li data-i18n="pages.features.cap.customers.i3">Töölehte tehes pakub süsteem kliendi juba trükkimise ajal välja.</li>
+              <li data-i18n="pages.features.cap.customers.i4">Äriregistri päring täidab ettevõtte andmed ja kontrollib KMKR-numbri.</li>
+            </ul>
+          </div>
+
+          <!-- Analytics -->
+          <div class="capability-card">
+            <img src="./assets/icons/analytika.svg" alt="" class="capability-card-icon" />
+            <h3 data-i18n="pages.features.cap.insight.title">Ülevaade ärist</h3>
+            <p class="capability-lead" data-i18n="pages.features.cap.insight.lead">Numbrid, mille põhjal saab päriselt otsustada.</p>
+            <ul class="capability-list">
+              <li data-i18n="pages.features.cap.insight.i1">Käibe ülevaade, päevalogi, tiimi panus ja pakkumiste konversioon.</li>
+              <li data-i18n="pages.features.cap.insight.i2">Kuu eesmärgid koos edenemisega ja hooajalise tasuvuse hoiatused sinu enda kulude põhjal.</li>
+              <li data-i18n="pages.features.cap.insight.i3">Kogu tegevuse logi: umbes 35 sündmusetüüpi tööde, klientide, broneeringute, toodete, tiimi ja seadistuste kohta, 24 kuu ajalugu.</li>
+            </ul>
+          </div>
+
+          <!-- AI assistant -->
+          <div class="capability-card">
+            <img src="./assets/icons/vahem andmete sisestamist.svg" alt="" class="capability-card-icon" />
+            <h3 data-i18n="pages.features.cap.ai.title">AI-abiline</h3>
+            <p class="capability-lead" data-i18n="pages.features.cap.ai.lead">Küsi oma andmete kohta ja lase tal ka ise ära teha.</p>
+            <ul class="capability-list">
+              <li data-i18n="pages.features.cap.ai.i1">Vastab küsimustele sinu enda andmete põhjal: käive, järjekord, tiim, kliendid, broneeringud, tegevused.</li>
+              <li data-i18n="pages.features.cap.ai.i2">Teeb ka ise — loob töölehti ja broneeringuid, muudab staatusi, jagab töid, lisab märkmeid, kirjutab kiirmüügi sisse.</li>
+              <li data-i18n="pages.features.cap.ai.i3">Enne iga tegevust küsib kinnitust ja arvestab seda, mida kasutaja roll lubab.</li>
+            </ul>
+          </div>
+
+          <!-- Locations & team -->
+          <div class="capability-card">
+            <img src="./assets/icons/pilvepohine.svg" alt="" class="capability-card-icon" />
+            <h3 data-i18n="pages.features.cap.org.title">Mitu asukohta, üks süsteem</h3>
+            <p class="capability-lead" data-i18n="pages.features.cap.org.lead">Alustad ise, müügikõnet vahele ei jää.</p>
+            <ul class="capability-list">
+              <li data-i18n="pages.features.cap.org.i1">Avalik kuuesammuline registreerimine koos e-posti kinnitusega loob ettevõtte 1–10 asukohaga.</li>
+              <li data-i18n="pages.features.cap.org.i2">Asukoha vahetus käib hetkega.</li>
+              <li data-i18n="pages.features.cap.org.i3">Kutsed e-postiga, neli õiguste taset, liikmeid saab peatada ja tagasi lülitada.</li>
+              <li data-i18n="pages.features.cap.org.i4">Töölaual on alustamise kontrollnimekiri, et esimene nädal ei läheks otsimise peale.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Closing detail strip -->
+        <div class="capability-strip">
+          <div>
+            <h4 data-i18n="pages.features.cap.lang.title">Kolm keelt</h4>
+            <p data-i18n="pages.features.cap.lang.text">Eesti ja inglise keel täies mahus, vene keel umbes 83%. Keelt saab vahetada lennult.</p>
+          </div>
+          <div>
+            <h4 data-i18n="pages.features.cap.help.title">Abikeskus</h4>
+            <p data-i18n="pages.features.cap.help.text">18 sisulist artiklit kolmes keeles. Vastus on olemas ka siis, kui sa ei taha kirjutada.</p>
+          </div>
+          <div>
+            <h4 data-i18n="pages.features.cap.trial.title">14 päeva tasuta</h4>
+            <p data-i18n="pages.features.cap.trial.text">Proovid ilma kaardita. Pärast seda saadad aktiveerimissoovi ja arveldame käsitsi.</p>
           </div>
         </div>
       </div>
