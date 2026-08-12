@@ -223,6 +223,91 @@ Same voice. Short, useful, no filler.
 Subject line — "Töö #247 on valmis" not "Suurepärane uudis teie remondi kohta!"
 Body — state the fact, link to the thing, done.
 
+### Outreach & sales emails
+
+Cold outreach follows different rules than website copy. You don't know the reader. Respect that.
+
+**Never assume their current situation.** Don't assume they use spreadsheets, that their workflow is messy, or that they're a small team without proper tools. They might already have systems in place. They might be the CEO or an office assistant — you don't know. Use "teie" (formal), never "sina".
+
+**Lead with a goal, not a scenario.** Instead of painting a picture of their (assumed) pain, state a universal challenge that any growing service business recognizes. Keep it abstract enough to be true for everyone, specific enough to feel relevant.
+
+Wrong (too assuming): "Klient helistab ja küsib töö seisu. Keegi peab avama tabeli, otsima õige rea..."
+Wrong (too opinionated): "Paljud ettevõtted haldavad tööd mitme tööriista vahel — Trello, Google Sheets..."
+Right (goal-oriented): "Mida rohkem teenindusettevõte kasvab, seda raskem on hoida tervikpilti."
+
+The right version doesn't tell them what they're doing wrong. It names a challenge that comes with growth — something they can nod to regardless of their current setup.
+
+**Structure for cold email:**
+1. Open with a universal, goal-oriented challenge (1–2 sentences)
+2. Introduce Flowdesk as a system built for that challenge (1 sentence)
+3. List concrete capabilities — what the system does, not what the reader's problems are
+4. Brief social proof (who uses it, no made-up numbers)
+5. Clean CTA — invite them to respond or pass it on to the right person
+
+**Acknowledge you don't know them.** End with something like "Kui teema pakub huvi, vastake sellele meilile või edastage õigele inimesele." This respects that you might not be talking to the decision-maker and doesn't pressure anyone.
+
+**Never open with yourself or the product.** The first sentence must be about a challenge or goal the reader recognizes — not "Kirjutan, sest Flowdesk..." or "Flowdesk on...". Product introduction comes after the hook.
+
+**Subject lines should be goal-oriented, not clever.** State the challenge or ask a genuine question. No wordplay, no urgency tricks.
+
+Good: "Kuidas te teenindustööd täna haldate?"
+Good: "Teenindusettevõtte tervikpilt ühes kohas"
+Bad: "Kas teil on ka see üks Google Sheet, mida keegi ei mõista?"
+Bad: "Tere! Meil on teile midagi põnevat"
+
+**Group features by area, not by individual function.** A cold email isn't a feature page. Group related capabilities into 4–6 clear lines with bold category names. Each line should give enough detail to be concrete but not so much that it reads like documentation.
+
+Reference cold email (the gold standard):
+
+```
+Subject: Kuidas te teenindustööd täna haldate?
+
+Tere,
+
+Mida rohkem teenindusettevõte kasvab, seda raskem on hoida tervikpilti —
+tööd, kliendid, ladu, arved ja meeskonna koormus peavad kõik kuskil
+koos olema.
+
+Flowdesk on haldussüsteem, mis on ehitatud just selle jaoks:
+
+— Tööde haldus — kanban-tahvel, töölehed, staatused, vastutajad,
+  QR-koodiga tuvastus
+— Kliendid ja suhtlus — kliendikaardid koos ajalooga, kliendi portaal,
+  automaatsed SMS-teavitused
+— Ladu ja arveldus — reaalajas laoseis, tootekataloog, arved ja
+  hinnapakkumised paari klikiga
+— Meeskond ja planeerimine — vahetused, töökoormus, broneeringud ja
+  kalender
+— Analüütika — käive, tööde maht ja meeskonna tulemuslikkus reaalajas
+— AI-agendid — rutiinsete toimingute automatiseerimine
+
+Olenemata sellest, mis süsteeme te täna kasutate — Flowdeski eesmärk on
+koondada kogu ettevõtte töö ühte vaatesse. Piiramatu arv kasutajaid,
+hind asukoha põhine.
+
+Kasutavad töökojad, salongid, rendifirmad ja teised teenindusettevõtted
+üle Eesti.
+
+Kui teema pakub huvi, vastake sellele meilile või broneerige demo
+flowdesk.ee lehel. Saate 14 päeva tasuta proovida.
+
+Lugupidamisega,
+Aigar Sild
+Flowdesk asutaja
+flowdesk.ee
+```
+
+Why this works:
+- Opens with a universal growth challenge, not an assumed scenario
+- Doesn't presume the reader's tools, team size, or problems
+- Uses "teie" throughout — professional distance for unknown recipients
+- Features grouped by area with bold names — scannable but detailed
+- Each group has enough specifics (QR-koodid, SMS-teavitused, kliendi portaal) to show depth
+- AI-agendid as a separate line — it's a distinct selling point
+- Pricing model mentioned naturally (piiramatu kasutajaid, asukoha põhine)
+- "Olenemata sellest, mis süsteeme te täna kasutate" — explicitly respects their current setup
+- CTA doesn't pressure — offers two paths and no urgency
+
 ## The One Rule That Overrides Everything
 
 If you read the copy out loud and it sounds like an ad, rewrite it.
