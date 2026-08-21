@@ -1894,6 +1894,22 @@ html.nav-open { overflow: hidden; }
   white-space: nowrap;
 }
 
+/* Discounted price: struck-through list price before the current price, discount pill after it.
+   Used inside both .pricing-card-price (pricing page) and .pricing-teaser-price (homepage). */
+.pricing-price-old {
+  font-size: 0.5em;
+  font-weight: 600;
+  text-decoration: line-through;
+  opacity: 0.55;
+  margin-right: 0.25em;
+}
+
+.pricing-badge--discount {
+  font-family: 'Inter', system-ui, sans-serif;
+  vertical-align: middle;
+  margin-left: 12px;
+}
+
 .pricing-card-subtitle {
   font-size: 14px;
   color: var(--text-muted);
