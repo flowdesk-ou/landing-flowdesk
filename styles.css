@@ -1897,17 +1897,29 @@ html.nav-open { overflow: hidden; }
 /* Discounted price: struck-through list price before the current price, discount pill after it.
    Used inside both .pricing-card-price (pricing page) and .pricing-teaser-price (homepage). */
 .pricing-price-old {
-  font-size: 0.5em;
-  font-weight: 600;
+  font-size: 0.45em;
+  font-weight: 700;
+  color: var(--text-light);
   text-decoration: line-through;
-  opacity: 0.55;
-  margin-right: 0.25em;
+  text-decoration-thickness: 2px;
+  margin-right: 0.3em;
 }
 
+/* Solid, slightly tilted "sticker" so the discount reads at a glance */
 .pricing-badge--discount {
+  display: inline-block;
   font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: var(--accent);
+  padding: 6px 14px;
+  border-radius: 10px;
   vertical-align: middle;
-  margin-left: 12px;
+  margin-left: 14px;
+  transform: rotate(-4deg);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
 }
 
 .pricing-card-subtitle {
