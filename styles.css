@@ -61,7 +61,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
+  /* Anchor links jump straight to the target (no smooth scroll); offset keeps it clear of the fixed header */
   scroll-padding-top: var(--header-h);
 }
 
