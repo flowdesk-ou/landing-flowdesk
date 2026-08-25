@@ -44,9 +44,9 @@
   try { lang = localStorage.getItem('flowdesk_lang') || 'et'; } catch (e) {}
   var T = lang === 'en'
     ? { text: 'We use cookies to see how the site is used, so we can make Flowdesk better.',
-        accept: 'Accept', decline: 'Decline' }
+        accept: 'Accept', decline: 'Decline', more: 'Learn more' }
     : { text: 'Kasutame küpsiseid, et näha, kuidas lehte kasutatakse. Nii saame Flowdeski paremaks teha.',
-        accept: 'Nõustun', decline: 'Ei nõustu' };
+        accept: 'Nõustun', decline: 'Ei nõustu', more: 'Loe lähemalt' };
 
   function showBanner() {
     var style = document.createElement('style');
@@ -57,6 +57,7 @@
       'padding:16px;border-radius:14px;border:1px solid rgba(51,57,76,0.08);' +
       'box-shadow:0 12px 32px rgba(15,22,41,0.18)}' +
       '.cookie-banner p{margin:0 0 12px}' +
+      '.cookie-banner a{color:#4E6AFF;text-decoration:underline}' +
       '.cookie-banner-buttons{display:flex;gap:8px}' +
       '.cookie-banner button{font:inherit;font-weight:600;cursor:pointer;' +
       'padding:8px 16px;border-radius:999px;border:1px solid transparent}' +
@@ -72,7 +73,11 @@
     box.setAttribute('aria-live', 'polite');
 
     var p = document.createElement('p');
-    p.textContent = T.text;
+    p.textContent = T.text + ' ';
+    var more = document.createElement('a');
+    more.href = './privaatsus.html';
+    more.textContent = T.more;
+    p.appendChild(more);
 
     var buttons = document.createElement('div');
     buttons.className = 'cookie-banner-buttons';

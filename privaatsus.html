@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="et">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flowdesk — Privaatsus ja küpsised</title>
+  <meta name="description" content="Kuidas Flowdeski koduleht andmeid ja küpsiseid kasutab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favv.svg" />
+  <link rel="canonical" href="https://flowdesk.ee/privaatsus.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./assets/analytics.js"></script>
+</head>
+
+<body data-page="privacy">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="logo">
+        <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="logo-mark" />
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <ul id="nav-list">
+          <li><a href="./features.html" data-i18n="nav.features">Funktsionaalsus</a></li>
+          <li><a href="./pricing.html" data-i18n="nav.pricing">Hinnakiri</a></li>
+          <li><a href="./about.html" data-i18n="nav.about">Meist</a></li>
+          <li class="nav-lang">
+            <div class="lang-inline">
+              <button class="lang-item" data-lang="et" aria-label="Eesti">Est</button>
+              <button class="lang-item" data-lang="en" aria-label="English">Eng</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <div class="lang-dropdown">
+          <button class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
+            <span class="lang-label">Eng</span>
+          </button>
+          <ul class="lang-menu" role="menu">
+            <li role="menuitem"><button class="lang-item" data-lang="et" aria-label="Eesti">Est</button></li>
+            <li role="menuitem"><button class="lang-item" data-lang="en" aria-label="English">Eng</button></li>
+          </ul>
+        </div>
+        <a href="https://app.flowdesk.ee/onboarding" class="header-cta" data-i18n="nav.demo">Alusta tasuta</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only">Menu</span>
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <main>
+    <section class="page-hero" data-header-theme="dark">
+      <div class="container">
+        <h1 data-i18n="pages.privacy.hero.title">Privaatsus ja küpsised</h1>
+        <p data-i18n="pages.privacy.hero.subtitle">Kuidas Flowdeski koduleht sinu andmeid kasutab.</p>
+      </div>
+    </section>
+
+    <section class="section" data-header-theme="light">
+      <div class="container">
+        <div class="legal-content">
+          <h2 data-i18n="pages.privacy.general.title">Üldist</h2>
+          <p data-i18n="pages.privacy.general.p1">Seda kodulehte haldab Flowdesk (flowdesk.ee). Siin selgitame, milliseid andmeid koduleht kogub, milleks me neid kasutame ja millised valikud sul on. See teave puudutab kodulehte — Flowdeski rakenduses kehtivad eraldi kasutustingimused.</p>
+
+          <h2 data-i18n="pages.privacy.data.title">Milliseid andmeid me kogume</h2>
+          <p data-i18n="pages.privacy.data.p1">Kui saadad meile kontaktivormi kaudu sõnumi, salvestame sinu sisestatud andmed (nt nimi, e-posti aadress ja sõnumi sisu), et sulle vastata. Me ei kasuta neid andmeid muuks otstarbeks ega jaga neid kolmandate osapooltega.</p>
+
+          <h2 data-i18n="pages.privacy.cookies.title">Küpsised</h2>
+          <p data-i18n="pages.privacy.cookies.p1">Vajalikud küpsised ja brauseri salvestus hoiavad sinu keelevalikut ja küpsiste eelistust. Need on lehe toimimiseks vajalikud ega vaja eraldi nõusolekut.</p>
+          <p data-i18n="pages.privacy.cookies.p2">Analüütikaküpsiseid kasutame ainult siis, kui oled selleks nõusoleku andnud. Ilma nõusolekuta ühtegi analüütikaküpsist ei seata.</p>
+
+          <h2 data-i18n="pages.privacy.ga.title">Google Analytics</h2>
+          <p data-i18n="pages.privacy.ga.p1">Kasutame Google Analyticsit, et mõista, kuidas kodulehte kasutatakse — näiteks milliseid lehti külastatakse ja kust külastajad tulevad. See aitab meil lehte paremaks teha.</p>
+          <p data-i18n-html="pages.privacy.ga.p2">Andmeid töötleb Google. Kui nõusolekut pole antud, kogutakse statistikat ainult anonüümselt ja küpsisteta. Lähemalt saad lugeda <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google'i privaatsuspoliitikast</a>.</p>
+
+          <h2 data-i18n="pages.privacy.consent.title">Nõusoleku muutmine</h2>
+          <p data-i18n="pages.privacy.consent.p1">Võid oma valikut igal ajal muuta. Vajuta allolevat nuppu — leht laeb uuesti ja saad küpsiste kohta uuesti otsustada.</p>
+          <p><button type="button" id="reset-consent" class="btn btn--primary" data-i18n="pages.privacy.consent.button">Muuda küpsiste eelistusi</button></p>
+
+          <h2 data-i18n="pages.privacy.rights.title">Sinu õigused</h2>
+          <p data-i18n="pages.privacy.rights.p1">Sul on õigus küsida, milliseid andmeid me sinu kohta hoiame, ning nõuda nende parandamist või kustutamist. Selleks kirjuta meile aadressil info@flowdesk.ee.</p>
+
+          <h2 data-i18n="pages.privacy.changes.title">Muudatused</h2>
+          <p data-i18n="pages.privacy.changes.p1">Võime seda teavet aeg-ajalt uuendada. Viimati uuendatud: 25. august 2026.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer class="site-footer" data-header-theme="dark">
+    <div class="container footer-top">
+      <div class="footer-left">
+        <img src="./assets/flowdesk-white.svg" alt="Flowdesk" class="footer-logo" />
+        <p class="footer-tagline" data-i18n="footer.tagline">Broneeringud, töölehed, laoseis ja analüütika - kõik ühes
+          kohas.</p>
+      </div>
+      <div class="footer-right">
+        <a class="footer-contact" href="mailto:info@flowdesk.ee">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2 8 5 8-5"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>info@flowdesk.ee</span>
+        </a>
+        <a class="footer-contact" href="tel:+37256861763">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M22 17.5v2a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3.1 18.5 18.5 0 0 1-6-6A19 19 0 0 1 2.4 4.1 2 2 0 0 1 4.3 2h2a2 2 0 0 1 2 1.7c.1.8.3 1.6.6 2.3a2 2 0 0 1-.4 2.1l-1 1a16 16 0 0 0 6 6l1-1a2 2 0 0 1 2.1-.4c.7.3 1.5.5 2.3.6A2 2 0 0 1 22 17.5z"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>+372 5686 1763</span>
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <nav class="footer-links" aria-label="Tarkvara teemad" style="display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;justify-content:center;font-size:0.85rem;opacity:0.75;margin-bottom:0.75rem;">
+        <a href="./tookoja-tarkvara.html">Töökoja tarkvara</a>
+        <a href="./remonditookoja-tarkvara.html">Remonditöökoja tarkvara</a>
+        <a href="./teenindusettevotte-tarkvara.html">Teenindusettevõtte tarkvara</a>
+        <a href="./lao-ja-arvete-tarkvara.html">Lao ja arvete tarkvara</a>
+        <a href="./privaatsus.html">Privaatsus ja küpsised</a>
+      </nav>
+      <div class="footer-copy">Flowdesk 2026</div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+  <script>
+    // Clear the stored cookie choice so the consent banner shows again
+    document.getElementById('reset-consent').addEventListener('click', function () {
+      try { localStorage.removeItem('flowdesk_consent'); } catch (e) {}
+      window.location.reload();
+    });
+  </script>
+</body>
+
+</html>
